@@ -76,11 +76,46 @@ CRYPTO_WATCHLIST = [
     "AAVEUSD",
     "TAOUSD",
     "ARBUSD",
+    # 2026-11-29 (lakky, "add those"): volume CONSISTENCY, not the 100M average -
+    # median day >= 10M over 30 and 90 days, >= 80% of the last 30 days and >= 70% of
+    # the last 90 at that level (research/volume_consistency_audit.py, part
+    # vol-consistency), a Bitunix perp, no pump/dump chart and no candles messier
+    # than the worst live coin (research/candle_quality_audit.py, part candle-quality).
+    # Added 22 (tier = median day, M USDT): 50M TRUMP; 25M BCH XMR ONDO TRX ZRO XLM
+    # DOT; 10M ASTER PENGU APT SHIB ETHFI OP ETC FARTCOIN BONK FET ICP CRV AERO ATOM
+    # (the last five not on Delta). Left out: AKE QNT BTW PONS STRK USELESS WLFI XPL
+    # (messy candles / pump-dump), LTC HBAR TIA DASH VVV (a 10x+ volume day), PUMP LIT
+    # (no Bitunix perp). No live coin removed: all 22 are steady at 25M+.
+    "TRUMPUSD",
+    "BCHUSD",
+    "XMRUSD",
+    "ONDOUSD",
+    "TRXUSD",
+    "ZROUSD",
+    "XLMUSD",
+    "DOTUSD",
+    "ASTERUSD",
+    "PENGUUSD",
+    "APTUSD",
+    "1000SHIBUSD",
+    "ETHFIUSD",
+    "OPUSD",
+    "ETCUSD",
+    "FARTCOINUSD",
+    "1000BONKUSD",
+    "FETUSD",
+    "ICPUSD",
+    "CRVUSD",
+    "AEROUSD",
+    "ATOMUSD",
 ]
 
 # Crypto Bitunix lists but Delta does not. The 2026-10-13 six (W, OGN, DOS,
 # MAGIC, BAT, CT) all left in the 2026-10-16 volume cut, so it is empty.
-NOT_DELTA_LISTED_CRYPTO: set[str] = set()
+NOT_DELTA_LISTED_CRYPTO: set[str] = {
+    # 2026-11-29 additions with no Delta perp (CoinDCX + Bitunix only).
+    "FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD",
+}
 
 # Non-crypto contracts, kept apart from the crypto list.
 # XAUT replaced PAXG here: both are gold, and XAUT traded $3.0B over seven days
@@ -134,6 +169,24 @@ DELTA_LISTED_SYMBOLS = {
     "1000PEPEUSD", "ADAUSD",
     # 2026-11-14 top-30 additions; all six are live Delta perps (part top30).
     "AVAXUSD", "INJUSD", "FILUSD", "AAVEUSD", "TAOUSD", "ARBUSD",
+    # 2026-11-29 consistency additions that are live Delta perps (part vol-consistency).
+    "TRUMPUSD",
+    "BCHUSD",
+    "XMRUSD",
+    "ONDOUSD",
+    "TRXUSD",
+    "ZROUSD",
+    "XLMUSD",
+    "DOTUSD",
+    "ASTERUSD",
+    "PENGUUSD",
+    "APTUSD",
+    "1000SHIBUSD",
+    "ETHFIUSD",
+    "OPUSD",
+    "ETCUSD",
+    "FARTCOINUSD",
+    "1000BONKUSD",
 }
 
 DELTA_API_BASE_URL = "https://api.india.delta.exchange"

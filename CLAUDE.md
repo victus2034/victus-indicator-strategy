@@ -41,7 +41,7 @@ what was checked, what's next.
 
 All in `config.py`, which **is tracked in git**:
 
-- `WATCHLIST` — the 27 symbols scanned: 22 crypto, 3 xStocks (TSLA, SNDK, QQQ), XAUT + SLVON (64 on
+- `WATCHLIST` — the 49 symbols scanned: 44 crypto, 3 xStocks (TSLA, SNDK, QQQ), XAUT + SLVON (64 on
   2026-09-01, cut on Delta volume and again when CoinSwitch was dropped; 27 crypto added
   2026-10-13 (lakky): every CoinDCX USDT future with 24h volume >= 100M USDT that Bitunix
   lists, commodities left out - `research/coindcx_volume_probe.py`, part `coindcx`; same day
@@ -58,9 +58,14 @@ All in `config.py`, which **is tracked in git**:
   the market's top 30 by 30-day CoinDCX volume that Delta lists (`research/top30_brokers.py`, part `top30`) holds
   all 16; of the other 14 lakky added the 6 with a Bitunix perp and no pump/dump chart: AVAX, INJ, FIL, AAVE, TAO,
   ARB (82-115M a day). JCT, AKE, IRYS, BTW, AIN, INIT, TRUMP (pump/dump) and PUMP (no Bitunix) stay out. The live
-  CoinDCX bot trades their 1D TL alerts too; the fib/TL history from 1 Jun was rebuilt (part `fibtl-rebuild-apply`))
-- `DELTA_LISTED_SYMBOLS` — the 27 watchlist symbols Delta India lists. `WATCHLIST` equals it
-  plus `NOT_DELTA_LISTED_CRYPTO` (empty since 2026-10-16; such coins grade their daily backtest
+  CoinDCX bot trades their 1D TL alerts too; the fib/TL history from 1 Jun was rebuilt (part `fibtl-rebuild-apply`).
+  **2026-11-29 (lakky, "add those"): steady volume, not the 100M average** - median day >= 10M over 30 and 90 days on
+  CoinDCX or Delta, >= 80% of 30 / 70% of 90 days at it (`research/volume_consistency_audit.py`, part `vol-consistency`),
+  no pump/dump chart and no candles messier than the worst live coin (`research/candle_quality_audit.py`, part
+  `candle-quality`); 22 added (TRUMP BCH XMR ONDO TRX ZRO XLM DOT ASTER PENGU APT SHIB ETHFI OP ETC FARTCOIN BONK, and
+  FET ICP CRV AERO ATOM in `NOT_DELTA_LISTED_CRYPTO`), none removed. The live bot trades them too.)
+- `DELTA_LISTED_SYMBOLS` — the 44 watchlist symbols Delta India lists. `WATCHLIST` equals it
+  plus `NOT_DELTA_LISTED_CRYPTO` (5 coins since 2026-11-29, empty 2026-10-16 to then; such coins grade their daily backtest
   on the ccxt fallback venues). `entry_confirm.py` used to tag
   each ping with the venue ("Delta"); dropped 2026-10-08 (lakky) - its crypto prices come
   from Bitunix, so the tag read as the wrong source. Entry confirm watches only fib and

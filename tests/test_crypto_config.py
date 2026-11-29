@@ -17,7 +17,7 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            self.assertEqual(len(config.CRYPTO_WATCHLIST), 22)
+            self.assertEqual(len(config.CRYPTO_WATCHLIST), 44)
             self.assertLessEqual(len(config.CRYPTO_WATCHLIST), 100)
             self.assertEqual(
                 config.WATCHLIST,
@@ -41,8 +41,8 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            # FIL, AVAX, TAO and AAVE came back on 2026-11-14 (next test).
-            for symbol in ("QNTUSD", "RLCUSD", "STRKUSD", "BTWUSD", "ONDOUSD", "SOXLBUSD", "METAXUSD",
+            # FIL, AVAX, TAO and AAVE came back on 2026-11-14, ONDO on 2026-11-29.
+            for symbol in ("QNTUSD", "RLCUSD", "STRKUSD", "BTWUSD", "SOXLBUSD", "METAXUSD",
                            "NVDAXUSD", "MRVL/USDT:USDT"):
                 self.assertNotIn(symbol, config.WATCHLIST)
                 self.assertNotIn(symbol, config.DELTA_LISTED_SYMBOLS)
@@ -57,7 +57,26 @@ class CryptoConfigTests(unittest.TestCase):
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.DELTA_LISTED_SYMBOLS)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
-            for symbol in ("JCTUSD", "AKEUSD", "IRYSUSD", "BTWUSD", "AINUSD", "INITUSD", "TRUMPUSD", "PUMPUSD"):
+            for symbol in ("JCTUSD", "AKEUSD", "IRYSUSD", "BTWUSD", "AINUSD", "INITUSD", "PUMPUSD"):
+                self.assertNotIn(symbol, config.WATCHLIST)
+
+    def test_consistency_additions_2026_11_29(self):
+        # lakky, 2026-11-29: steady CoinDCX volume (median day >= 10M over 30 and 90
+        # days), Bitunix perp, no pump/dump or messy candles (part vol-consistency /
+        # candle-quality). Five are not on Delta; the messy ones stay out.
+        with patch.dict(os.environ, {}, clear=True):
+            import config
+
+            added = ["TRUMPUSD", "BCHUSD", "XMRUSD", "ONDOUSD", "TRXUSD", "ZROUSD", "XLMUSD", "DOTUSD",
+                     "ASTERUSD", "PENGUUSD", "APTUSD", "1000SHIBUSD", "ETHFIUSD", "OPUSD", "ETCUSD",
+                     "FARTCOINUSD", "1000BONKUSD", "FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD"]
+            for symbol in added:
+                self.assertIn(symbol, config.CRYPTO_WATCHLIST)
+                self.assertIn(symbol, config.BITUNIX_SYMBOLS)
+            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO,
+                             {"FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD"})
+            for symbol in ("AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD", "USELESSUSD", "WLFIUSD",
+                           "XPLUSD", "LTCUSD", "HBARUSD", "TIAUSD", "DASHUSD", "VVVUSD", "PUMPUSD", "LITUSD"):
                 self.assertNotIn(symbol, config.WATCHLIST)
 
     def test_non_delta_xstock_symbols_are_gone(self):
