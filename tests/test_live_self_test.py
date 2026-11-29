@@ -19,22 +19,23 @@ class FakeDcx:
         return {"id": "o1"}
 
     def positions(self):
+        if self.pos and self.stops:
+            self.pos["stop_loss_trigger"] = self.stops[0]["stop_price"]
         return {"B-XRP_USDT": self.pos} if self.pos else {}
 
     def set_stop(self, pid, stop):
         self.calls.append(("stop", stop))
-        self.stops = [{"id": "s1", "pair": "B-XRP_USDT", "order_type": "stop_market",
-                       "stop_price": stop if self.stop_ok else stop * 0.9}]
+        self.stops = [{"stop_price": stop if self.stop_ok else stop * 0.9}]   # read back on the position
 
     def open_orders(self):
-        return list(self.stops)
+        return []                            # CoinDCX lists no TP/SL order as "open"
 
     def exit(self, pid):
         self.calls.append(("exit", pid))
         self.pos, self.stops = None, []
 
     def cancel(self, oid):
-        self.stops = [o for o in self.stops if o["id"] != oid]
+        pass
 
 
 class SelfTest(unittest.TestCase):

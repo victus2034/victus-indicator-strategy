@@ -1061,7 +1061,11 @@ def self_test(symbol, ex=None, wait=5, price=None):
         return held()
 
     def stops():
-        return [o for o in ex.open_orders() if o.get("pair") == pair and "stop" in str(o.get("order_type", ""))]
+        """The position's stop as CoinDCX reads it back (a TP/SL order is "untriggered", not "open",
+        so the open-orders list never shows it - the first run on 29 Nov failed on that)."""
+        pos = held() or {}
+        got = [{"id": "position", "stop_price": pos.get("stop_loss_trigger"), "order_type": "stop_loss_trigger"}]
+        return got if pos.get("stop_loss_trigger") else []
 
     ins = ex.instrument(pair)
     least, tick = float(ins.get("min_quantity") or 0), float(ins.get("price_increment") or 0)
@@ -1088,17 +1092,17 @@ def self_test(symbol, ex=None, wait=5, price=None):
             time.sleep(wait)
             left = stops()
             step(name, len(left) == 1 and abs(float(left[0].get("stop_price") or 0) - want) <= tick,
-                 [(o.get("id"), o.get("stop_price"), o.get("order_type")) for o in left])
+                 f"wanted {want:g}, position reads {held()}")
     finally:
         pos = held()
         if pos:
             ex.exit(pos["id"])
         step("closed, flat", not wait_for(False))
         time.sleep(wait)
-        left = stops()
+        left = [o for o in ex.open_orders() if o.get("pair") == pair]
         for o in left:
             ex.cancel(o["id"])
-        step("no stop left behind", not left, len(left))
+        step("no order left behind", not left, len(left))
     print("SELF-TEST " + ("PASSED" if ok else "FAILED"))
     return ok
 
