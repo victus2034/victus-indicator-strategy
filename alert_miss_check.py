@@ -105,21 +105,33 @@ def main(argv=None):
     # alerts the scanner may still be about to send are not misses yet
     since, until = now - a.hours * 3600, now - 3600
     records = load_records(a.state_dir, since)
-    found = {}
+    found, failed = {}, []
     for symbol in config.CRYPTO_WATCHLIST:
         try:
             found[symbol] = [f for f in replay_alerts(symbol, now, since) if f[2] < until]
         except Exception as error:  # noqa: BLE001
             print(f"{symbol} failed: {error!r}")
+            failed.append(symbol)
     missed = misses(records, found)
     total = sum(len(v) for v in found.values())
-    print(f"replay {total} alerts, {len(records)} live records, {len(missed)} missed")
+    print(f"replay {total} alerts, {len(records)} live records, {len(missed)} missed, {len(failed)} coins not checked")
     for ts, symbol, kind, side in missed:
         print(f"  MISSED {ist(ts)} {symbol} {kind} {side}")
-    if missed and not a.dry_run:
-        if not scanner.send_discord_message(message(missed, a.hours), "DISCORD_STATUS_WEBHOOK_URL", ""):
+    text = report(missed, failed, a.hours)
+    if text and not a.dry_run:
+        if not scanner.send_discord_message(text, "DISCORD_STATUS_WEBHOOK_URL", ""):
             print("DISCORD_STATUS_WEBHOOK_URL not set: nothing posted")
     return 0
+
+
+def report(missed, failed, hours):
+    """The status message, or None. Coins whose replay failed are named too (weekly audit,
+    2026-11-29): with Bitunix down every coin failed and the check said "0 missed" in silence."""
+    parts = [message(missed, hours)] if missed else []
+    if failed:
+        names = ", ".join(scanner.alert_symbol(s) for s in failed[:10]) + (" ..." if len(failed) > 10 else "")
+        parts.append(f"⚠️ **Alert miss check** · {len(failed)} coin(s) could not be checked (candles failed): {names}")
+    return "\n".join(parts) or None
 
 
 if __name__ == "__main__":

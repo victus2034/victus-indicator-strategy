@@ -639,5 +639,11 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   (`DELTA_DOWN`, Delta-listed coins go to CoinDCX) with one warn line; with a Delta trade live it still fails loudly.
   The fix is a runner on an India IP (AWS Mumbai ap-south-1 with a static IP, added to both Delta keys and CoinDCX).
   `tests/test_live_delta_down.py`.
+- **First-reach alerts retry (weekly audit, 2026-11-29).** A "touched since the last check" level whose send failed
+  (Discord down, backoff, market held) was lost: `first_reach` marked its candle at once and the next pass no longer saw
+  it as fresh, so no alert and no record for the bot. Now the reach waits under `__reached_pending__` until `mark_sent`
+  (sent, seeded or recorded at night) settles it; a new candle ends it; a reach while the line is still in the band
+  settles silently. `alert_miss_check.py` also names coins it could not replay (it said "0 missed" with Bitunix down).
+  `tests/test_weekly_audit_2026_11_29.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

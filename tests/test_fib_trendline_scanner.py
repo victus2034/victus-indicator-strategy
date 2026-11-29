@@ -1086,6 +1086,7 @@ class FirstReachTests(unittest.TestCase):
         state = {}
         (_, key, text, _), = self.plan(state, fib=[fib])
         self.assertIn("touched since the last check", text)
+        fts.mark_sent(state, key, 0)
         self.assertEqual(self.plan(state, fib=[{**fib, "key": "fib|X|1d|1|0|110|2|L4"}, fib], now=86400 * 10 + 900)[0][1],
                          "fib|X|1d|1|0|110|2|L4")
         self.assertEqual(self.plan(state, fib=[{**fib, "fresh": False}], now=86400 * 10 + 900), [])

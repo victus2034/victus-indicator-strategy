@@ -454,6 +454,7 @@ def swept_reached(long_side, level, swept):
 
 
 REACHED_KEY = "__reached__"
+REACHED_PENDING_KEY = "__reached_pending__"
 
 
 def first_reach(state, item, now):
@@ -471,9 +472,22 @@ def first_reach(state, item, now):
     marks = state.setdefault(REACHED_KEY, {})
     for key in [k for k, v in marks.items() if now - v > 40 * 86400]:
         del marks[key]
-    first = bool(item.get("fresh")) and marks.get(item["key"]) != candle
-    marks[item["key"]] = candle
-    return first
+    # A first reach whose alert has not gone out yet (Discord down, backoff, held) waits here
+    # until mark_sent; it used to be marked at once, so a failed send was never retried - the
+    # next pass saw the candle marked and the level no longer "fresh" (weekly audit, 2026-11-29).
+    pending = state.setdefault(REACHED_PENDING_KEY, {})
+    for key in [k for k, v in pending.items() if now - v > 40 * 86400]:
+        del pending[key]
+    key = item["key"]
+    if pending.get(key) is not None and pending[key] != candle:
+        del pending[key]                 # a new candle: that reach is over
+    if marks.get(key) == candle:
+        return False
+    if item.get("fresh") or pending.get(key) == candle:
+        pending[key] = candle
+        return True
+    marks[key] = candle                  # reached on an earlier pass: stays silent
+    return False
 
 
 def analyse(market, symbol, tf, candles, now, price=None, forming=None, trend=None, swept=None):
@@ -855,7 +869,10 @@ def plan_alerts(state, market, symbol, tf, analysis, now, last_scan=None):
             entry["in_band"] = False     # left the band: the next touch may alert
     for t in analysis["touch"]:
         entry = state.get(t["key"])
-        if t.get("touched") and not (first_reach(state, t, now) and not (isinstance(entry, dict) and entry.get("in_band"))):
+        held = isinstance(entry, dict) and entry.get("in_band")
+        if t.get("touched") and not (first_reach(state, t, now) and not held):
+            if held:
+                settle_reach(state, t["key"])    # still in the band: this reach never alerts
             if isinstance(entry, dict):
                 entry["seen"] = now      # this candle already reached the line: no alert, band unchanged
             continue
@@ -891,8 +908,16 @@ def plan_alerts(state, market, symbol, tf, analysis, now, last_scan=None):
     return planned
 
 
+def settle_reach(state, key):
+    """A first reach that has been dealt with (sent, seeded, recorded): its candle stays silent."""
+    pending = state.get(REACHED_PENDING_KEY)
+    if isinstance(pending, dict) and key in pending:
+        state.setdefault(REACHED_KEY, {})[key] = pending.pop(key)
+
+
 def mark_sent(state, key, now):
     state[key] = {"sent": now, "seen": now, "in_band": key.startswith(("tl|", "zone|"))}
+    settle_reach(state, key)
 
 
 def append_record(record, key, now):
