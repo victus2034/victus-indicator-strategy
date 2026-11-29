@@ -1035,6 +1035,74 @@ def run_tick(now=None, dry_run=False, remote=False):
     return state
 
 
+def self_test(symbol, ex=None, wait=5, price=None):
+    """One real round trip on CoinDCX at the smallest size, the calls the bot makes (lakky, 2026-11-29:
+    "make sure it works fine and to test it do a quick test"): market buy, stop 5% below, stop moved
+    to 3% below, market exit, nothing left open. Costs only fees and spread."""
+    ex = ex or CoinDCX(os.environ["COINDCX_API_KEY"], os.environ["COINDCX_API_SECRET"])
+    pair = demo.coindcx_pair(symbol)
+    ok = True
+
+    def step(name, good, detail=""):
+        nonlocal ok
+        ok = ok and bool(good)
+        print(f"{'PASS' if good else 'FAIL'}  {name}  {str(detail)[:300]}")
+
+    def held():
+        pos = ex.positions().get(pair)
+        return pos if pos and float(pos.get("active_pos") or 0) != 0 else None
+
+    def wait_for(want, tries=12):
+        for _ in range(tries):
+            pos = held()
+            if bool(pos) == want:
+                return pos
+            time.sleep(wait)
+        return held()
+
+    def stops():
+        return [o for o in ex.open_orders() if o.get("pair") == pair and "stop" in str(o.get("order_type", ""))]
+
+    ins = ex.instrument(pair)
+    least, tick = float(ins.get("min_quantity") or 0), float(ins.get("price_increment") or 0)
+    notional, qstep = float(ins.get("min_notional") or 0), float(ins.get("quantity_increment") or least)
+    if notional:                       # the smallest order CoinDCX takes, with 20% to spare
+        price = price or bitunix_data.last_price(bitunix_data.pair_for(symbol, scanner.delta_contract(symbol)))
+        least = max(least, step_round(notional * 1.2 / price, qstep, up=True))
+    step("instrument", least > 0 and tick > 0, f"{pair} qty {least:g} tick {tick:g} min notional {notional:g}")
+    if held():
+        step("no position before the test", False, "a position is already open - test not run")
+        return False
+    pos = None
+    try:
+        got = ex.create_order(pair, "buy", "market_order", least, 2)
+        step(f"market buy {least:g} at 2x", got.get("id"), got.get("id"))
+        pos = wait_for(True)
+        step("position shows up", pos, pos and {k: pos.get(k) for k in ("id", "active_pos", "avg_price")})
+        if not pos:
+            return False
+        fill = float(pos.get("avg_price") or 0)
+        for name, pct in (("stop placed 5% below", 0.95), ("stop moved to 3% below", 0.97)):
+            want = step_round(fill * pct, tick)
+            ex.set_stop(pos["id"], want)
+            time.sleep(wait)
+            left = stops()
+            step(name, len(left) == 1 and abs(float(left[0].get("stop_price") or 0) - want) <= tick,
+                 [(o.get("id"), o.get("stop_price"), o.get("order_type")) for o in left])
+    finally:
+        pos = held()
+        if pos:
+            ex.exit(pos["id"])
+        step("closed, flat", not wait_for(False))
+        time.sleep(wait)
+        left = stops()
+        for o in left:
+            ex.cancel(o["id"])
+        step("no stop left behind", not left, len(left))
+    print("SELF-TEST " + ("PASSED" if ok else "FAILED"))
+    return ok
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tick", action="store_true")
@@ -1042,7 +1110,10 @@ def main(argv=None):
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--remote", action="store_true",
                     help="read the alerts from GitHub (a PC or server with the key's fixed IP)")
+    ap.add_argument("--self-test", metavar="SYMBOL", help="one real smallest-size CoinDCX round trip")
     a = ap.parse_args(argv)
+    if a.self_test:
+        return 0 if self_test(a.self_test) else 1
     if a.tick:
         run_tick(dry_run=a.dry_run, remote=a.remote)
     if a.report:

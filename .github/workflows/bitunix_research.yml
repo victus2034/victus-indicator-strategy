@@ -168,6 +168,10 @@ jobs:
             tl-touch)  python research/tl_touch_trace.py SUIUSD --day 2026-11-14 --tfs 1d
                        python research/tl_touch_trace.py SUIUSD --day 2026-11-21 --tfs 1d
                        python research/tl_touch_trace.py BTCUSD --day 2026-11-21 --tfs 1d ;;
+            bot-health) PYTHONPATH=research python research/bot_health_check.py --since 2026-11-22
+                       git fetch --depth 1 origin scanner-runtime-state; mkdir -p /tmp/rt
+                       git show FETCH_HEAD:fib_trendline_alert_records.jsonl > /tmp/rt/fib_trendline_alert_records.jsonl
+                       python alert_miss_check.py /tmp/rt --hours 192 --dry-run ;;
             miss-check) git fetch --depth 1 origin scanner-runtime-state; mkdir -p /tmp/rt
                        git show FETCH_HEAD:fib_trendline_alert_records.jsonl > /tmp/rt/fib_trendline_alert_records.jsonl
                        python alert_miss_check.py /tmp/rt --hours 240 --dry-run ;;
