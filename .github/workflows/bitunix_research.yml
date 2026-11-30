@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt tabulate
+      - run: pip install --prefer-binary -r requirements.txt tabulate
         if: contains(format(' {0} ', inputs.parts), format(' {0} ', matrix.part))
       - name: Run
         if: contains(format(' {0} ', inputs.parts), format(' {0} ', matrix.part))
@@ -211,7 +211,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install --prefer-binary -r requirements.txt
       - name: Restore runtime state
         id: restore
         run: bash .github/scripts/restore_runtime_state.sh fib_trendline_alert_records.jsonl fib_trendline_results.json fib_level_results.json
@@ -257,7 +257,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt tabulate
+      - run: pip install --prefer-binary -r requirements.txt tabulate
       - name: Rebuild
         id: rebuild
         run: |
@@ -296,7 +296,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install --prefer-binary -r requirements.txt
       - name: Alerts + Delta candles for the journal's Signals audit
         id: data
         run: |

@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install --prefer-binary -r requirements.txt
       - name: Restore recorded trades (read-only)
         run: >
           bash .github/scripts/restore_runtime_state.sh

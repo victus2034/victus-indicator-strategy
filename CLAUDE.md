@@ -650,5 +650,11 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   (sent, seeded or recorded at night) settles it; a new candle ends it; a reach while the line is still in the band
   settles silently. `alert_miss_check.py` also names coins it could not replay (it said "0 missed" with Bitunix down).
   `tests/test_weekly_audit_2026_11_29.py`.
+- **Workflows install wheels only when they can (2026-11-30).** lxml 6.2.1 (a yfinance dependency) went up as a source
+  package minutes before its wheels; at 23:36 IST on 29 Nov the fib/TL scan, entry confirm and 30m scanner all tried to
+  build it and failed ("libxml2 and libxslt development packages"). Every `pip install` now has `--prefer-binary`, which
+  takes the newest version that has a wheel. Same in trading-journal's bot workflows. `coindcx_live.py --self-test SYMBOL`
+  (trading-journal `coindcx-self-test.yml`, AWS runner) does one real smallest-size CoinDCX round trip: buy, stop 5%,
+  stop 3%, exit; it reads the stop back from the position (`stop_loss_trigger`) - CoinDCX never lists TP/SL orders as open.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
