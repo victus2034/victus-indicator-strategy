@@ -21,7 +21,7 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt pytest
+        run: pip install --prefer-binary -r requirements.txt pytest
 
       - name: Run tests (1 of 2)
         run: python -m pytest -q
