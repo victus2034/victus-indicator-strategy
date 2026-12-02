@@ -178,6 +178,11 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "AJANTPHARM.NS|1d|long|3296.88|3271.1": {
+    "reached_entry": false,
+    "stage": 1,
+    "stopped_out": false
+  },
   "AJANTPHARM.NS|1w|long|3296.64|3182.3": {
     "reached_entry": false,
     "stage": 1,
@@ -280,6 +285,11 @@
   },
   "ASAHIINDIA.NS|1w|long|900.828|890": {
     "reached_entry": false,
+    "stopped_out": false
+  },
+  "ASTERDM.NS|1d|long|728.64|707.628": {
+    "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "ASTERDM.NS|1w|long|723.81|710.6": {
@@ -662,6 +672,7 @@
   },
   "CHENNPETRO.NS|1w|long|1267.1|1230": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "CHOLAHLDNG.NS|1M|long|1285.44|1048.89": {
@@ -797,8 +808,8 @@
     "stopped_out": false
   },
   "CUB.NS|1d|long|227.821|221.279": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "CUB.NS|1d|long|232.579|226.513": {
@@ -819,13 +830,13 @@
     "stopped_out": false
   },
   "CUB.NS|1w|long|227.821|221.279": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "CUB.NS|1w|long|230.935|225.249": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "CUB.NS|1w|long|232.579|226.513": {
@@ -1006,7 +1017,7 @@
   "ESCORTS.NS|1d|short|2709.08|2781.6": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "ESCORTS.NS|1w|short|2697.64|2720.5": {
     "reached_entry": true,
@@ -1288,8 +1299,8 @@
     "stopped_out": false
   },
   "HEXT.NS|1d|long|478.679|472": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "HEXT.NS|1w|short|538.767|550.25": {
@@ -1700,6 +1711,7 @@
   },
   "KARURVYSYA.NS|1d|long|350.495|340.629": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "KARURVYSYA.NS|1d|long|358.388|348.522": {
@@ -1738,6 +1750,11 @@
   "KEI.NS|1d|short|3801.29|3847": {
     "reached_entry": true,
     "stage": 2,
+    "stopped_out": false
+  },
+  "KEI.NS|1d|short|3823.35|3854.7": {
+    "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "KEI.NS|1w|long|3987.75|3889.9": {
@@ -1975,11 +1992,6 @@
     "reached_entry": false,
     "stopped_out": false
   },
-  "MRPL.NS|1d|long|163.508|161": {
-    "reached_entry": false,
-    "stage": 1,
-    "stopped_out": false
-  },
   "MRPL.NS|1d|long|165.071|158.364": {
     "reached_entry": true,
     "stage": 2,
@@ -2172,7 +2184,7 @@
   },
   "OBEROIRLTY.NS|1w|short|1979.1|2002": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "OIL.NS|1d|short|437.903|446.15": {
@@ -2190,6 +2202,10 @@
     "stage": 2,
     "stopped_out": false
   },
+  "OIL.NS|1d|short|448.981|455.217": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "OIL.NS|1w|long|410.779|407": {
     "reached_entry": false,
     "stopped_out": false
@@ -2205,10 +2221,12 @@
   },
   "ONESOURCE.NS|1M|long|1530.44|1480.7": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "ONESOURCE.NS|1w|long|1530.44|1491.2": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "PAGEIND.NS|1M|long|29206.3|28084.1": {
@@ -2286,7 +2304,7 @@
   "PIRAMALFIN.NS|1d|long|1925.85|1868.52": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "PIRAMALFIN.NS|1w|short|1966.57|2023.3": {
     "reached_entry": false,
@@ -2580,8 +2598,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1796183484.836547,
-  "_last_check|nse": 1796183484.836547,
+  "_last_check|crypto": 1796183799.554194,
+  "_last_check|nse": 1796183799.554194,
   "_level_ready|1000PEPEUSD|1d|long|0.00476483|0.00450351": 1793604990.047237,
   "_level_ready|1000PEPEUSD|1d|long|0.00499027|0.00470846": 1794388297.75884,
   "_level_ready|1000PEPEUSD|1d|short|0.00441502|0.00482533": 1792991205.370122,
@@ -2733,6 +2751,7 @@
   "_level_ready|AJANTPHARM.NS|1d|long|3253.78|3224.3": 1794554511.090836,
   "_level_ready|AJANTPHARM.NS|1d|long|3264.55|3224.3": 1795146417.323549,
   "_level_ready|AJANTPHARM.NS|1d|long|3275.33|3243.4": 1795406792.580611,
+  "_level_ready|AJANTPHARM.NS|1d|long|3296.88|3271.1": 1796183799.554194,
   "_level_ready|AJANTPHARM.NS|1d|long|3338.8|3301": 1792388203.210911,
   "_level_ready|AJANTPHARM.NS|1d|long|3342.7|3284.95": 1794282375.833969,
   "_level_ready|AJANTPHARM.NS|1d|short|3389.96|3584.21": 1793245588.963685,
@@ -2824,6 +2843,7 @@
   "_level_ready|ASAHIINDIA.NS|1d|short|988.961|1004": 1793693496.869111,
   "_level_ready|ASAHIINDIA.NS|1w|long|892.97|879.1": 1792727505.027921,
   "_level_ready|ASAHIINDIA.NS|1w|long|904.952|732.175": 1793331989.35983,
+  "_level_ready|ASTERDM.NS|1d|long|728.64|707.628": 1796183799.554194,
   "_level_ready|ASTERDM.NS|1d|short|686.28|705.805": 1793764008.797417,
   "_level_ready|ASTERDM.NS|1d|short|701.9|720.005": 1793772706.844506,
   "_level_ready|ASTERDM.NS|1w|long|645.648|635.412": 1792986387.062464,
@@ -3194,6 +3214,7 @@
   "_level_ready|CHENNPETRO.NS|1d|long|1440.12|1314.84": 1792986700.301796,
   "_level_ready|CHENNPETRO.NS|1d|long|1498.15|1425.62": 1793245891.21936,
   "_level_ready|CHENNPETRO.NS|1d|short|1589.05|1605": 1793093510.969486,
+  "_level_ready|CHENNPETRO.NS|1w|long|1267.1|1230": 1796183799.554194,
   "_level_ready|CHENNPETRO.NS|1w|long|1367.42|1050.5": 1795594301.259002,
   "_level_ready|CHOICEIN.NS|1d|long|713.753|700.903": 1795146417.323549,
   "_level_ready|CHOICEIN.NS|1d|long|718.242|711.95": 1792727171.150355,
@@ -3924,7 +3945,7 @@
   "_level_ready|KALYANKJIL.NS|1d|long|621.912|591.472": 1795594301.259002,
   "_level_ready|KALYANKJIL.NS|1w|long|559.287|524.912": 1791517599.357562,
   "_level_ready|KARURVYSYA.NS|1d|long|347.13|336.212": 1793161918.75218,
-  "_level_ready|KARURVYSYA.NS|1d|long|350.495|340.629": 1796114537.059953,
+  "_level_ready|KARURVYSYA.NS|1d|long|350.495|340.629": 1796183799.554194,
   "_level_ready|KARURVYSYA.NS|1d|long|354.201|331.666": 1792727171.150355,
   "_level_ready|KARURVYSYA.NS|1d|long|358.388|348.522": 1796096794.408297,
   "_level_ready|KARURVYSYA.NS|1d|long|365.563|356.414": 1796013117.962789,
@@ -4343,14 +4364,14 @@
   "_level_ready|ONDOUSD|1d|long|0.400434|0.391769": 1792851406.222554,
   "_level_ready|ONDOUSD|1d|long|0.435095|0.391769": 1792033314.358934,
   "_level_ready|ONDOUSD|1d|short|0.407014|0.4152": 1793788600.741009,
-  "_level_ready|ONESOURCE.NS|1M|long|1530.44|1480.7": 1796010421.214101,
+  "_level_ready|ONESOURCE.NS|1M|long|1530.44|1480.7": 1796183799.554194,
   "_level_ready|ONESOURCE.NS|1d|long|1349.67|1326": 1792729271.284174,
   "_level_ready|ONESOURCE.NS|1d|short|1523.65|1731.18": 1793078799.804412,
   "_level_ready|ONESOURCE.NS|1d|short|1574.6|1587": 1793678800.61305,
   "_level_ready|ONESOURCE.NS|1d|short|1589.34|1731.18": 1793593294.453706,
   "_level_ready|ONESOURCE.NS|1d|short|1649.06|1731.18": 1793160987.89469,
   "_level_ready|ONESOURCE.NS|1w|long|1349.67|1326": 1792729271.284174,
-  "_level_ready|ONESOURCE.NS|1w|long|1530.44|1491.2": 1796010421.214101,
+  "_level_ready|ONESOURCE.NS|1w|long|1530.44|1491.2": 1796183799.554194,
   "_level_ready|PAGEIND.NS|1M|long|33396.8|28158.7": 1793075508.265993,
   "_level_ready|PAGEIND.NS|1d|long|34778.1|34300": 1792572712.380441,
   "_level_ready|PAGEIND.NS|1d|short|35544.5|36221.5": 1794196012.334544,
@@ -4904,7 +4925,7 @@
   "_ready|AIIL.NS|1M": 1792727505.027921,
   "_ready|AIIL.NS|1d": 1793956906.147051,
   "_ready|AIIL.NS|1w": 1794800793.028569,
-  "_ready|AJANTPHARM.NS|1d": 1795406792.580611,
+  "_ready|AJANTPHARM.NS|1d": 1796183799.554194,
   "_ready|AJANTPHARM.NS|1w": 1796183484.836547,
   "_ready|AKE/USDT|30m": 1791434503.947933,
   "_ready|ALGO/USDT|30m": 1789460760.736088,
@@ -4931,7 +4952,7 @@
   "_ready|APTUSD|1d": 1792135595.111276,
   "_ready|ASAHIINDIA.NS|1d": 1793775109.881829,
   "_ready|ASAHIINDIA.NS|1w": 1793331989.35983,
-  "_ready|ASTERDM.NS|1d": 1793772706.844506,
+  "_ready|ASTERDM.NS|1d": 1796183799.554194,
   "_ready|ASTERDM.NS|1w": 1793591209.526473,
   "_ready|ASTRAL.NS|1d": 1794456393.900999,
   "_ready|ASTRAL.NS|1w": 1793347903.150723,
@@ -5024,7 +5045,7 @@
   "_ready|CHALET.NS|1d": 1795060600.740522,
   "_ready|CHALET.NS|1w": 1796097087.019034,
   "_ready|CHENNPETRO.NS|1d": 1796023287.702715,
-  "_ready|CHENNPETRO.NS|1w": 1795594301.259002,
+  "_ready|CHENNPETRO.NS|1w": 1796183799.554194,
   "_ready|CHOICEIN.NS|1d": 1795413998.397532,
   "_ready|CHOLAHLDNG.NS|1M": 1792730195.441606,
   "_ready|CHOLAHLDNG.NS|1d": 1795771922.375461,
@@ -5241,7 +5262,7 @@
   "_ready|KAJARIACER.NS|1w": 1793591772.925076,
   "_ready|KALYANKJIL.NS|1d": 1795594301.259002,
   "_ready|KALYANKJIL.NS|1w": 1791517599.357562,
-  "_ready|KARURVYSYA.NS|1d": 1796114537.059953,
+  "_ready|KARURVYSYA.NS|1d": 1796183799.554194,
   "_ready|KARURVYSYA.NS|1w": 1792986985.751506,
   "_ready|KAYNES.NS|1d": 1794541608.650168,
   "_ready|KAYNES.NS|1w": 1794800793.028569,
@@ -5365,9 +5386,9 @@
   "_ready|OLAELEC.NS|1d": 1793245891.21936,
   "_ready|OLAELEC.NS|1w": 1794457311.601108,
   "_ready|ONDOUSD|1d": 1794105105.774527,
-  "_ready|ONESOURCE.NS|1M": 1796010421.214101,
+  "_ready|ONESOURCE.NS|1M": 1796183799.554194,
   "_ready|ONESOURCE.NS|1d": 1793678800.61305,
-  "_ready|ONESOURCE.NS|1w": 1796010421.214101,
+  "_ready|ONESOURCE.NS|1w": 1796183799.554194,
   "_ready|PAGEIND.NS|1M": 1793075508.265993,
   "_ready|PAGEIND.NS|1d": 1794455172.242815,
   "_ready|PAGEIND.NS|1w": 1795405599.683569,
