@@ -1,12 +1,12 @@
 {
   "1000PEPEUSD|1d|long|0.00324062|0.0032083": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "1000PEPEUSD|1d|long|0.00324836|0.0032083": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 3,
     "stopped_out": false
   },
   "360ONE.NS|1M|long|974.923|624.278": {
@@ -1015,6 +1015,7 @@
   },
   "EXIDEIND.NS|1d|long|377.132|365.893": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "EXIDEIND.NS|1w|short|385.685|394.25": {
@@ -2529,7 +2530,7 @@
   "SOLUSD|1w|long|67.8373|66.45": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "SOLUSD|1w|long|72.1818|71.36": {
     "reached_entry": true,
@@ -2639,8 +2640,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1796282527.306596,
-  "_last_check|nse": 1796282527.306596,
+  "_last_check|crypto": 1796282818.829173,
+  "_last_check|nse": 1796282818.829173,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
   "_level_ready|1000PEPEUSD|1d|long|0.00476483|0.00450351": 1793604990.047237,
@@ -3532,6 +3533,7 @@
   "_level_ready|ETHUSD|30m|short|2725.55|2746.49": 1790673693.727535,
   "_level_ready|ETHUSD|30m|short|2736|2751.5": 1790915161.963091,
   "_level_ready|EXIDEIND.NS|1M|long|347.742|279.591": 1793764008.797417,
+  "_level_ready|EXIDEIND.NS|1d|long|377.132|365.893": 1796282818.829173,
   "_level_ready|EXIDEIND.NS|1d|short|378.596|383.1": 1794541608.650168,
   "_level_ready|EXIDEIND.NS|1d|short|380.873|395.669": 1794546712.58124,
   "_level_ready|EXIDEIND.NS|1d|short|392.478|408.434": 1794982321.809113,
@@ -5210,7 +5212,7 @@
   "_ready|ETHUSD|4h": 1789488358.32405,
   "_ready|EUL/USDT|30m": 1789439750.580446,
   "_ready|EXIDEIND.NS|1M": 1793764008.797417,
-  "_ready|EXIDEIND.NS|1d": 1795578414.769854,
+  "_ready|EXIDEIND.NS|1d": 1796282818.829173,
   "_ready|EXIDEIND.NS|1w": 1796269607.084117,
   "_ready|FACT.NS|1M": 1792641484.218837,
   "_ready|FACT.NS|1d": 1794887199.104532,
