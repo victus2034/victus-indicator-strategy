@@ -1,4 +1,13 @@
 {
+  "1000PEPEUSD|1d|long|0.00324062|0.0032083": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
+  "1000PEPEUSD|1d|long|0.00324836|0.0032083": {
+    "reached_entry": false,
+    "stage": 1,
+    "stopped_out": false
+  },
   "360ONE.NS|1M|long|974.923|624.278": {
     "reached_entry": false,
     "stopped_out": false
@@ -374,8 +383,8 @@
     "stopped_out": false
   },
   "BANDHANBNK.NS|1d|long|162.836|158.397": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "BANDHANBNK.NS|1w|short|177.066|181.15": {
@@ -466,7 +475,7 @@
   },
   "BNBUSD|1w|long|548.519|526.66": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "BRIGADE.NS|1M|long|527.752|387.234": {
@@ -766,7 +775,7 @@
   },
   "CUB.NS|1d|long|227.821|221.279": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "CUB.NS|1d|long|232.579|226.513": {
@@ -780,6 +789,7 @@
   },
   "CUB.NS|1w|long|222.587|220.7": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "CUB.NS|1w|long|226.476|220.344": {
@@ -789,13 +799,13 @@
   },
   "CUB.NS|1w|long|227.821|221.279": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "CUB.NS|1w|long|230.935|225.249": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "CUB.NS|1w|long|232.579|226.513": {
     "reached_entry": true,
@@ -981,7 +991,8 @@
     "stopped_out": false
   },
   "ETHUSD|1d|long|1566|1536.18": {
-    "reached_entry": false,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "ETHUSD|1w|long|1555.98|1536.18": {
@@ -1132,11 +1143,6 @@
     "stage": 3,
     "stopped_out": true
   },
-  "GLAND.NS|1w|short|3163.74|3266": {
-    "reached_entry": true,
-    "stage": 3,
-    "stopped_out": true
-  },
   "GLAXO.NS|1M|long|2485.78|2421.4": {
     "reached_entry": false,
     "stopped_out": false
@@ -1226,8 +1232,8 @@
     "stopped_out": true
   },
   "HAVELLS.NS|1d|long|1121.36|1093.04": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "HAVELLS.NS|1w|long|1099.15|1068.61": {
@@ -1235,8 +1241,8 @@
     "stopped_out": false
   },
   "HAVELLS.NS|1w|long|1121.36|1093.04": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "HAVELLS.NS|1w|short|1106.57|1121": {
@@ -2615,8 +2621,9 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1796278629.747891,
-  "_last_check|nse": 1796278629.747891,
+  "_last_check|crypto": 1796278919.888766,
+  "_last_check|nse": 1796278919.888766,
+  "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
   "_level_ready|1000PEPEUSD|1d|long|0.00476483|0.00450351": 1793604990.047237,
   "_level_ready|1000PEPEUSD|1d|long|0.00499027|0.00470846": 1794388297.75884,
   "_level_ready|1000PEPEUSD|1d|short|0.00441502|0.00482533": 1792991205.370122,
@@ -3342,6 +3349,7 @@
   "_level_ready|CUB.NS|1w|long|209.15|206.5": 1793593913.374872,
   "_level_ready|CUB.NS|1w|long|213.294|194.529": 1793677604.261117,
   "_level_ready|CUB.NS|1w|long|221.986|194.529": 1793332606.092705,
+  "_level_ready|CUB.NS|1w|long|222.587|220.7": 1796278919.888766,
   "_level_ready|CUB.NS|1w|long|226.476|220.344": 1796273524.966315,
   "_level_ready|CUB.NS|1w|long|227.821|221.279": 1796114819.956261,
   "_level_ready|CUB.NS|1w|long|230.935|225.249": 1796183207.129793,
@@ -4933,7 +4941,7 @@
   "_level_ready|ZORAUSD|4h|long|0.00767693|0.00760077": 1790965899.15149,
   "_level_ready|ZORAUSD|4h|long|0.007895|0.0078525": 1790586680.897774,
   "_ready|0G/USDT|30m": 1789441569.595457,
-  "_ready|1000PEPEUSD|1d": 1794388297.75884,
+  "_ready|1000PEPEUSD|1d": 1796278919.888766,
   "_ready|360ONE.NS|1M": 1793072802.908836,
   "_ready|360ONE.NS|1d": 1795751227.856611,
   "_ready|360ONE.NS|1w": 1795751227.856611,
@@ -5130,7 +5138,7 @@
   "_ready|CRISIL.NS|1w": 1793072802.908836,
   "_ready|CRV/USDT|30m": 1789461071.110789,
   "_ready|CUB.NS|1d": 1796270215.747803,
-  "_ready|CUB.NS|1w": 1796273524.966315,
+  "_ready|CUB.NS|1w": 1796278919.888766,
   "_ready|DABUR.NS|1M": 1794212511.23743,
   "_ready|DABUR.NS|1d": 1795060016.749852,
   "_ready|DALBHARAT.NS|1M": 1793689602.898729,
