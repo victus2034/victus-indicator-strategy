@@ -637,6 +637,14 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   exit 20 days after the fill ("Time exit"). TL breaks keep the demo exits. Replay (`research/journal_v210_fib_backtest.py`,
   part `journal-v210`, news fills out): Jan 2025 - Nov 2026 306 trades +0.11R / +0.80%, max DD 13.9R; Sep 1 - now 43 trades
   +0.10R; the demo exits with the same filter did better (+0.14R). `tests/test_live_fib_v210.py`.
+- **Live bot adds the 1D TL "with the BTC trend" setup (2026-12-04, lakky: journal v12-04.223 screen, "i want both to run").**
+  Next to the breaks + fib rules: a 1D TL touch or break on `COINDCX_LIVE_TREND_COINS` (journal Top 30) whose side goes with
+  the journal's BTC day (`coindcx_live.btc_bias`: 00:00 UTC, closed daily candles, 0.75 ATR14 from a sloped EMA20) trades with
+  touch limit 0.2% early, wick/body SL 0.75% past the alert's entry, 1.5R + Trail TP 0.5R / 0.5R behind, SL shift +1R -> +0.5R,
+  no time exit (`order["setup"] = "trend"`, `trend_rules`). A break that fails the filter keeps the old exits; a touch that
+  fails is skipped; one trade per coin across both. `VICTUS_COINDCX_LIVE_TREND_TL=0` = off. Replay
+  (`research/tl_with_trend_backtest.py`, part `tl-with-trend`): journal's alerts Jun-Dec +0.19R, Sep 1-now +0.16R, Jan 2025-now
+  +0.00R / +0.11% a trade - lakky's call. `tests/test_live_trend_tl.py`.
 - **Delta down = CoinDCX only (2026-11-25, Delta: API keys take India IPs only).** Delta removed the runner's
   IP (52.64.195.76, Australia) from both keys, so every tick's account read failed (HTTP 401
   `ip_not_whitelisted_for_api_key`) and the bot traded nothing, CoinDCX included. Now `coindcx_live.drop_dead_delta`

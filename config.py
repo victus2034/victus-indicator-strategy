@@ -772,6 +772,25 @@ COINDCX_LIVE_FIB_TRAIL_GAP_R = 1.0
 COINDCX_LIVE_FIB_SHIFT_AT_R = 1.0
 COINDCX_LIVE_FIB_SHIFT_TO_R = 0.25
 COINDCX_LIVE_FIB_HOLD_DAYS = 20
+# 1D TL "with the BTC trend" setup (lakky, 2026-12-04: journal v12-04.223 Signals screen, "i want both to run").
+# Next to the rules above: a 1D TL touch or break on one of COINDCX_LIVE_TREND_COINS (the journal's Top 30 by 30-day
+# volume on both CoinDCX and Delta, 14 Nov 2026) whose side goes with the BTC day (the journal's: at 00:00 UTC from
+# closed BTC daily candles, close >= 0.75 ATR14 above a rising EMA20 = bullish, the mirror = bearish; a buy on a bullish
+# day or a sell on a bearish one). Touch: limit 0.2% early (above the entry for a buy); break: market. SL wick or body
+# 0.75% past the alert's entry; exit 1.5R + Trail TP (+0.5R step, stop 0.5R behind, never under 1.5R), SL shift +1R ->
+# +0.5R, held till the stop. Breaks that fail the filter keep the old rules. Replay (research/tl_with_trend_backtest.py,
+# part tl-with-trend, news fills out): journal alerts 1 Jun - 4 Dec +0.19R / +1.98% a trade (207), Sep 1 - now +0.16R,
+# Jan 2025 - now +0.00R / +0.11% (771). VICTUS_COINDCX_LIVE_TREND_TL=0 = off.
+COINDCX_LIVE_TREND_TL = env_flag("VICTUS_COINDCX_LIVE_TREND_TL", True)
+COINDCX_LIVE_TREND_COINS = tuple(s + "USD" for s in (
+    "BTC ETH ZEC SOL HYPE XRP NEAR 1000PEPE BNB DOGE ENA WLD UNI SUI ADA LINK AVAX INJ FIL AAVE TAO "
+    "TRUMP ARB PENGU ONDO TRX ASTER ETHFI ETC OP").split())
+COINDCX_LIVE_TREND_EARLY_PCT = 0.2
+COINDCX_LIVE_TREND_TARGET_R = 1.5
+COINDCX_LIVE_TREND_TRAIL_STEP_R = 0.5
+COINDCX_LIVE_TREND_TRAIL_GAP_R = 0.5
+COINDCX_LIVE_TREND_SHIFT_AT_R = 1.0
+COINDCX_LIVE_TREND_SHIFT_TO_R = 0.5
 # Delta-listed coins trade on Delta India (lakky, 2026-11-15: lower fees) once DELTA_API_KEY /
 # DELTA_API_SECRET reach the bot; VICTUS_LIVE_DELTA=0 keeps everything on CoinDCX.
 LIVE_DELTA = env_flag("VICTUS_LIVE_DELTA", True)

@@ -10,6 +10,20 @@ import coindcx_live as live
 import config
 from tests.test_coindcx_live import DAY, HOOKS, NOW, FakeExchange, daily, record, state, touch
 
+_PINNED = []
+
+
+def setUpModule():
+    """The 22 Nov rules on their own: the with-trend TL setup (4 Dec, next to them) is tested in
+    tests/test_live_trend_tl.py."""
+    _PINNED.append(patch.object(config, "COINDCX_LIVE_TREND_TL", False))
+    _PINNED[-1].start()
+
+
+def tearDownModule():
+    while _PINNED:
+        _PINNED.pop().stop()
+
 
 def closed(s, oid, pnl, exit_ts):
     s["orders"][oid] = {"id": oid, "symbol": oid, "status": "closed", "pnl": pnl, "exit_ts": exit_ts, "r": pnl}
@@ -23,7 +37,7 @@ class Defaults(unittest.TestCase):
         self.assertEqual(config.COINDCX_LIVE_MAX_DRAWDOWN_R, 15.0)
         self.assertEqual(config.COINDCX_LIVE_MAX_LOSS, 0.0)            # the loss-from-start rule is off
         self.assertTrue(live.rules_text().startswith("1D TL breaks only, wick/body SL on breaks, kill switch 15R from the best point"))
-        with patch.object(config, "COINDCX_LIVE_FIB", False):          # fib trades (24 Nov) add their own part
+        with patch.object(config, "COINDCX_LIVE_FIB", False), patch.object(config, "COINDCX_LIVE_TREND_TL", False):  # fib (24 Nov) and with-trend TL (4 Dec) add their own parts
             self.assertEqual(live.rules_text(), "1D TL breaks only, wick/body SL on breaks, kill switch 15R from the best point")
 
     def test_default_break_stop_is_wick_body(self):

@@ -264,9 +264,11 @@ def body_stop(daily, t0, entry, side, gap_pct=None):
 
 
 def wanted_kind(record):
-    """A 1D TL break (or touch, when on), or a 1D fib at one of COINDCX_LIVE_FIB_LEVELS (when on)."""
+    """A 1D TL break, a touch (when touches or the with-trend setup are on), or a 1D fib at one of
+    COINDCX_LIVE_FIB_LEVELS (when on)."""
     if record.get("kind") == "trendline":
-        return bool(record.get("broken")) or config.COINDCX_LIVE_TOUCHES
+        return (bool(record.get("broken")) or config.COINDCX_LIVE_TOUCHES
+                or (config.COINDCX_LIVE_TREND_TL and record.get("symbol") in config.COINDCX_LIVE_TREND_COINS))
     if record.get("kind") == "fib":
         return config.COINDCX_LIVE_FIB and record.get("level") in config.COINDCX_LIVE_FIB_LEVELS
     return False
@@ -412,8 +414,10 @@ def btc_move_at(ts):
 
 
 def head_of(o):
-    """The trade's name in every line: "SUI TL BR SELL", "ETH FIB L2 BUY"."""
+    """The trade's name in every line: "SUI TL BR SELL", "ETH FIB L2 BUY", "SOL TL TREND BUY"."""
     what = f"FIB {o.get('level') or ''}".strip() if o.get("kind") == "fib" else ("TL BR" if o.get("broken") else "TL")
+    if o.get("setup") == "trend":
+        what += " TREND"
     return f"{demo.coin(o['symbol'])} {what} {'BUY' if o['side'] == 'long' else 'SELL'}"
 
 
@@ -421,6 +425,40 @@ def fib_rules():
     return {"target": config.COINDCX_LIVE_FIB_TARGET_R, "step": config.COINDCX_LIVE_FIB_TRAIL_STEP_R,
             "gap": config.COINDCX_LIVE_FIB_TRAIL_GAP_R, "shift_at": config.COINDCX_LIVE_FIB_SHIFT_AT_R,
             "shift_to": config.COINDCX_LIVE_FIB_SHIFT_TO_R, "hold_days": config.COINDCX_LIVE_FIB_HOLD_DAYS}
+
+
+def trend_rules():
+    return {"target": config.COINDCX_LIVE_TREND_TARGET_R, "step": config.COINDCX_LIVE_TREND_TRAIL_STEP_R,
+            "gap": config.COINDCX_LIVE_TREND_TRAIL_GAP_R, "shift_at": config.COINDCX_LIVE_TREND_SHIFT_AT_R,
+            "shift_to": config.COINDCX_LIVE_TREND_SHIFT_TO_R, "hold_days": 0}
+
+
+BIAS_EMA, BIAS_ATR, BIAS_SLOPE, BIAS_BAND, BIAS_WARM = 20, 14, 5, 0.75, 40
+
+
+def btc_bias(daily, ts):
+    """The journal's BTC day (mktTrend, v.217+) for the UTC day holding ts, read at its 00:00 UTC start from the
+    daily candles closed by then: "bull" when the last close is >= 0.75 ATR14 above its EMA20 (seeded on the first
+    close) and the EMA is above its value 5 days before, "bear" the mirror, else "side"; None with too few candles."""
+    day = int(ts) - int(ts) % DAY
+    closed = [c for c in daily if c[0] + DAY <= day and min(c[1:5]) > 0]
+    if len(closed) < BIAS_WARM:
+        return None
+    a, ema, rows = 2 / (BIAS_EMA + 1), None, []
+    for i, c in enumerate(closed):
+        pc = closed[i - 1][4] if i else c[1]
+        ema = c[4] if ema is None else c[4] * a + ema * (1 - a)
+        rows.append((c[4], ema, max(c[2], pc) - min(c[3], pc)))
+    close, e, _ = rows[-1]
+    atr = sum(r[2] for r in rows[-BIAS_ATR:]) / BIAS_ATR
+    if atr <= 0:
+        return None
+    dist, slope = (close - e) / atr, (e - rows[-1 - BIAS_SLOPE][1]) / atr
+    return "bull" if dist >= BIAS_BAND and slope > 0 else "bear" if dist <= -BIAS_BAND and slope < 0 else "side"
+
+
+def with_trend(bias, side):
+    return (bias == "bull" and side == "long") or (bias == "bear" and side == "short")
 
 
 def apply_best(order, ts):
@@ -455,9 +493,21 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     if fib:
         order.update(kind="fib", level=record.get("level"), plan_entry=float(plan["entry"]), rules=fib_rules())
     head = head_of(order)
-    if broken and config.COINDCX_LIVE_BREAK_SL == "alert":
+    trend = None
+    if not fib and config.COINDCX_LIVE_TREND_TL and symbol in config.COINDCX_LIVE_TREND_COINS:
+        bias = btc_bias(daily("BTCUSD", now), order["sent_ts"])
+        order["btc_day"] = bias
+        if with_trend(bias, side):
+            trend = True
+            order.update(setup="trend", plan_entry=float(plan["entry"]), rules=trend_rules())
+            head = head_of(order)
+    if broken and config.COINDCX_LIVE_BREAK_SL == "alert" and not trend:
         order["alert_sl"] = alert_sl(plan)
     state["orders"][record["id"]] = order
+    if not broken and not fib and not trend and not config.COINDCX_LIVE_TOUCHES:
+        order["reason"] = f"touch not with the BTC day trend (BTC day {order.get('btc_day') or 'unknown'})"
+        note(state, f"⏭️ {head} skipped: {order['reason']}", now)
+        return order
     order["reason"] = blocked(state, order, now, btc_move)
     if order["reason"] is None:
         del order["reason"]
@@ -470,9 +520,10 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     if order.get("reason"):
         note(state, f"⏭️ {head} skipped: {order['reason']}", now)
         return order
-    if fib:
+    if fib or (trend and not broken):
         s = 1 if side == "long" else -1
-        early = order["plan_entry"] * (1 + s * config.COINDCX_LIVE_FIB_EARLY_PCT / 100)
+        pct = config.COINDCX_LIVE_FIB_EARLY_PCT if fib else config.COINDCX_LIVE_TREND_EARLY_PCT
+        early = order["plan_entry"] * (1 + s * pct / 100)
         return submit(state, ex, order, head, early, False, now, daily, price_now)
     line = None if broken or config.COINDCX_LIVE_TOUCH_ENTRY != "confirm_1h" else line_points(record)
     if line:
@@ -504,7 +555,11 @@ def rules_text():
         kill.append(f"{config.COINDCX_LIVE_MAX_LOSS:g} lost from the start")
     fib = (f"; 1D fib {'+'.join(config.COINDCX_LIVE_FIB_LEVELS)} when BTC flat, body {config.COINDCX_LIVE_FIB_SL_GAP_PCT:g}% SL, "
            f"{config.COINDCX_LIVE_FIB_TARGET_R:g}R + trail, {config.COINDCX_LIVE_FIB_HOLD_DAYS}d hold") if config.COINDCX_LIVE_FIB else ""
-    return f"{kinds}, {sl} on breaks, kill switch " + (" or ".join(kill) if kill else "off") + fib
+    trend = (f"; 1D TL with BTC trend, top {len(config.COINDCX_LIVE_TREND_COINS)}: touches "
+             f"{config.COINDCX_LIVE_TREND_EARLY_PCT:g}% early + breaks, wick/body SL, {config.COINDCX_LIVE_TREND_TARGET_R:g}R + trail "
+             f"{config.COINDCX_LIVE_TREND_TRAIL_STEP_R:g}R, SL shift +{config.COINDCX_LIVE_TREND_SHIFT_AT_R:g}R -> "
+             f"+{config.COINDCX_LIVE_TREND_SHIFT_TO_R:g}R") if config.COINDCX_LIVE_TREND_TL else ""
+    return f"{kinds}, {sl} on breaks, kill switch " + (" or ".join(kill) if kill else "off") + fib + trend
 
 
 def drawdown(state):
@@ -573,6 +628,13 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
                 order.update(status="skipped", reason="price already past the stop")
                 note(state, f"⏭️ {head} skipped: {order['reason']}", now)
                 return order
+        if order.get("setup") == "trend" and not order.get("broken"):
+            # with-trend touch: the journal's SL is set from the alert's own entry, not the early limit
+            sl = wick_body_stop(daily(symbol, now), order["sent_ts"], order["plan_entry"], side)
+            if sl is not None and (1 if side == "long" else -1) * (price_now(symbol) - sl) <= 0:
+                order.update(status="skipped", reason="price already past the stop")
+                note(state, f"⏭️ {head} skipped: {order['reason']}", now)
+                return order
         if sl is None:
             sl = wick_body_stop(daily(symbol, now), int(now) if order.get("line") else order["sent_ts"], entry, side)
         if sl is None:
@@ -592,7 +654,8 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
         lev = max(1, min(lev, int(LIQUIDATION_ROOM / (abs(entry - sl) / entry * 100))))
         tick_size = float(ins.get("price_increment") or 0)
         # a fib's early limit rounds toward the early side (up for a buy), so the step never takes it back
-        price = step_round(entry, tick_size, up=order.get("kind") == "fib" and side == "long") if tick_size else entry
+        early = order.get("kind") == "fib" or (order.get("setup") == "trend" and not broken)
+        price = step_round(entry, tick_size, up=early and side == "long") if tick_size else entry
         sending = True
         got = ex.create_order(pair, "buy" if side == "long" else "sell",
                               "market_order" if broken else "limit_order", qty, int(lev), None if broken else price)
@@ -896,7 +959,7 @@ def tick(state, ex, records, now, **hooks):
     return state
 
 
-POST_HEADER = "**CoinDCX LIVE · 1D TL breaks + fibs · REAL orders**"
+POST_HEADER = "**CoinDCX LIVE · 1D TL breaks + TL with BTC trend + fibs · REAL orders**"
 MAX_EVENTS = 200            # Discord down for days: keep the newest lines, not an ever-growing state
 
 
