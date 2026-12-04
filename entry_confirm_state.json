@@ -106,7 +106,7 @@
   },
   "AEGISLOG.NS|1d|short|1363.14|1422.09": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "AEROUSD|1w|long|0.3624|0.3362": {
@@ -403,7 +403,7 @@
   },
   "BDL.NS|1d|short|1126.55|1135": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "BDL.NS|1w|short|1146.45|1180": {
@@ -792,7 +792,7 @@
   "CUB.NS|1d|long|222.587|216.045": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "CUB.NS|1d|long|227.821|221.279": {
     "reached_entry": true,
@@ -801,6 +801,7 @@
   },
   "CUB.NS|1w|long|215.293|208": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "CUB.NS|1w|long|222.587|220.7": {
@@ -953,6 +954,10 @@
     "stopped_out": false
   },
   "ENDURANCE.NS|1M|long|2307.2|2114.03": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
+  "ENDURANCE.NS|1M|long|2447.69|2330.6": {
     "reached_entry": false,
     "stopped_out": false
   },
@@ -1532,7 +1537,7 @@
   "IPCALAB.NS|1d|short|1777.18|1856.88": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "IPCALAB.NS|1d|short|1840.94|1920.63": {
     "reached_entry": true,
@@ -2120,12 +2125,13 @@
     "stopped_out": false
   },
   "NETWEB.NS|1d|short|4486.03|4530.8": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 3,
     "stopped_out": false
   },
   "NETWEB.NS|1d|short|4493.75|4688.16": {
-    "reached_entry": false,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "NETWEB.NS|1w|long|3903.62|3818": {
@@ -2280,6 +2286,7 @@
   },
   "PAGEIND.NS|1w|long|31245.8|30280": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "PATANJALI.NS|1w|short|438.949|456.2": {
@@ -2680,8 +2687,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1796356898.993329,
-  "_last_check|nse": 1796356898.993329,
+  "_last_check|crypto": 1796357235.505973,
+  "_last_check|nse": 1796357235.505973,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
   "_level_ready|1000PEPEUSD|1d|long|0.00476483|0.00450351": 1793604990.047237,
@@ -3414,6 +3421,7 @@
   "_level_ready|CUB.NS|1d|short|231.678|236.925": 1792554386.505792,
   "_level_ready|CUB.NS|1w|long|209.15|206.5": 1793593913.374872,
   "_level_ready|CUB.NS|1w|long|213.294|194.529": 1793677604.261117,
+  "_level_ready|CUB.NS|1w|long|215.293|208": 1796357235.505973,
   "_level_ready|CUB.NS|1w|long|221.986|194.529": 1793332606.092705,
   "_level_ready|CUB.NS|1w|long|222.587|220.7": 1796278919.888766,
   "_level_ready|CUB.NS|1w|long|226.476|220.344": 1796273524.966315,
@@ -4510,7 +4518,7 @@
   "_level_ready|PAGEIND.NS|1d|short|35544.5|36221.5": 1794196012.334544,
   "_level_ready|PAGEIND.NS|1d|short|36075.5|36805.6": 1794204412.351887,
   "_level_ready|PAGEIND.NS|1d|short|36659.6|37389.7": 1794455172.242815,
-  "_level_ready|PAGEIND.NS|1w|long|31245.8|30280": 1796185316.552076,
+  "_level_ready|PAGEIND.NS|1w|long|31245.8|30280": 1796357235.505973,
   "_level_ready|PAGEIND.NS|1w|long|33396.8|28158.7": 1793075508.265993,
   "_level_ready|PATANJALI.NS|1d|long|340.666|338": 1793159201.504703,
   "_level_ready|PATANJALI.NS|1d|long|360.283|356.2": 1792382520.989817,
@@ -5224,7 +5232,7 @@
   "_ready|CRISIL.NS|1w": 1793072802.908836,
   "_ready|CRV/USDT|30m": 1789461071.110789,
   "_ready|CUB.NS|1d": 1796279505.668714,
-  "_ready|CUB.NS|1w": 1796278919.888766,
+  "_ready|CUB.NS|1w": 1796357235.505973,
   "_ready|DABUR.NS|1M": 1794212511.23743,
   "_ready|DABUR.NS|1d": 1795060016.749852,
   "_ready|DALBHARAT.NS|1M": 1793689602.898729,
@@ -5542,7 +5550,7 @@
   "_ready|ONESOURCE.NS|1w": 1796356600.701527,
   "_ready|PAGEIND.NS|1M": 1793075508.265993,
   "_ready|PAGEIND.NS|1d": 1794455172.242815,
-  "_ready|PAGEIND.NS|1w": 1796185316.552076,
+  "_ready|PAGEIND.NS|1w": 1796357235.505973,
   "_ready|PATANJALI.NS|1d": 1794541608.650168,
   "_ready|PERSISTENT.NS|1M": 1795578414.769854,
   "_ready|PERSISTENT.NS|1d": 1796278629.747891,
