@@ -153,8 +153,8 @@
     "stopped_out": false
   },
   "AIAENG.NS|1w|long|3194.77|3150.6": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "AIAENG.NS|1w|long|3539.21|3377": {
@@ -443,10 +443,12 @@
   },
   "BHARTIHEXA.NS|1d|long|1495.13|1440.16": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "BHARTIHEXA.NS|1w|long|1495.13|1440.16": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "BHARTIHEXA.NS|1w|long|1539.11|1484.14": {
@@ -797,6 +799,10 @@
     "reached_entry": true,
     "stage": 3,
     "stopped_out": true
+  },
+  "CREDITACC.NS|1M|long|909.024|886.55": {
+    "reached_entry": false,
+    "stopped_out": false
   },
   "CRISIL.NS|1M|long|4296.21|2895.61": {
     "reached_entry": true,
@@ -1334,6 +1340,7 @@
   },
   "HBLENGINE.NS|1M|long|727.65|629.062": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "HBLENGINE.NS|1M|short|842.05|885.7": {
@@ -1374,7 +1381,7 @@
   },
   "HINDCOPPER.NS|1M|long|443.123|363.892": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "HINDPETRO.NS|1M|short|402.713|421.1": {
@@ -2556,7 +2563,7 @@
   },
   "RRKABEL.NS|1M|long|1812.96|1520.25": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "RRKABEL.NS|1M|long|2025.84|1754.42": {
@@ -2720,8 +2727,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1796365031.728287,
-  "_last_check|nse": 1796365031.728287,
+  "_last_check|crypto": 1796365309.901724,
+  "_last_check|nse": 1796365309.901724,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
   "_level_ready|1000PEPEUSD|1d|long|0.00476483|0.00450351": 1793604990.047237,
@@ -3135,11 +3142,13 @@
   "_level_ready|BERGEPAINT.NS|1w|short|483.532|526.9": 1794887792.829268,
   "_level_ready|BERGEPAINT.NS|1w|short|497.26|513.172": 1793936864.300001,
   "_level_ready|BHARTIHEXA.NS|1M|long|1611.61|1560": 1795418186.225773,
+  "_level_ready|BHARTIHEXA.NS|1d|long|1495.13|1440.16": 1796365309.901724,
   "_level_ready|BHARTIHEXA.NS|1d|long|1539.11|1484.14": 1796183207.129793,
   "_level_ready|BHARTIHEXA.NS|1d|long|1579.09|1528.12": 1794541879.273074,
   "_level_ready|BHARTIHEXA.NS|1d|long|1602.5|1489.91": 1791776795.761218,
   "_level_ready|BHARTIHEXA.NS|1d|long|1623.07|1568.1": 1794455172.242815,
   "_level_ready|BHARTIHEXA.NS|1d|short|1669.63|1704.8": 1793073720.089694,
+  "_level_ready|BHARTIHEXA.NS|1w|long|1495.13|1440.16": 1796365309.901724,
   "_level_ready|BHARTIHEXA.NS|1w|long|1539.11|1484.14": 1796356021.58841,
   "_level_ready|BHARTIHEXA.NS|1w|long|1570.07|1459.04": 1796010421.214101,
   "_level_ready|BHARTIHEXA.NS|1w|long|1581.16|1534.92": 1795580219.720524,
@@ -3802,7 +3811,7 @@
   "_level_ready|HAVELLS.NS|1w|short|1141.31|1154": 1795060016.749852,
   "_level_ready|HAVELLS.NS|1w|short|1172.89|1216.31": 1795751227.856611,
   "_level_ready|HAVELLS.NS|1w|short|1207.63|1222.9": 1795405599.683569,
-  "_level_ready|HBLENGINE.NS|1M|long|727.65|629.062": 1791777105.432083,
+  "_level_ready|HBLENGINE.NS|1M|long|727.65|629.062": 1796365309.901724,
   "_level_ready|HBLENGINE.NS|1M|long|727.65|692.159": 1791517599.357562,
   "_level_ready|HBLENGINE.NS|1M|short|842.05|885.7": 1793850405.511611,
   "_level_ready|HBLENGINE.NS|1d|long|730.9|694.875": 1791776795.761218,
@@ -5188,8 +5197,8 @@
   "_ready|BERGEPAINT.NS|1d": 1795060016.749852,
   "_ready|BERGEPAINT.NS|1w": 1794887792.829268,
   "_ready|BHARTIHEXA.NS|1M": 1795418186.225773,
-  "_ready|BHARTIHEXA.NS|1d": 1796183207.129793,
-  "_ready|BHARTIHEXA.NS|1w": 1796356021.58841,
+  "_ready|BHARTIHEXA.NS|1d": 1796365309.901724,
+  "_ready|BHARTIHEXA.NS|1w": 1796365309.901724,
   "_ready|BIOCON.NS|1M": 1793159201.504703,
   "_ready|BIOCON.NS|1d": 1794197505.208611,
   "_ready|BIOCON.NS|1w": 1796285218.626079,
@@ -5372,7 +5381,7 @@
   "_ready|GWEI/USDT|30m": 1789391158.458368,
   "_ready|HAVELLS.NS|1d": 1796356021.58841,
   "_ready|HAVELLS.NS|1w": 1796356021.58841,
-  "_ready|HBLENGINE.NS|1M": 1793850405.511611,
+  "_ready|HBLENGINE.NS|1M": 1796365309.901724,
   "_ready|HBLENGINE.NS|1d": 1796010421.214101,
   "_ready|HBLENGINE.NS|1w": 1795060016.749852,
   "_ready|HDBFS.NS|1d": 1794973600.547603,
