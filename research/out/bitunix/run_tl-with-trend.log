@@ -1,0 +1,345 @@
+From https://github.com/victus2034/victus-indicator-strategy
+ * branch            scanner-runtime-state -> FETCH_HEAD
+ * [new branch]      scanner-runtime-state -> origin/scanner-runtime-state
+# Journal's own alerts, CRYPTO 1D TL, 2026-06-01 to 2026-12-04
+
+Journal screen (v12-04.223, All, Top 30, With trend): 216 alerts; older 60% +0.21R (129), newest 40% +0.14R (78), 95% range +0.02 to +0.35R. Delta 15m / 1d, Delta BTCUSD for the BTC day; rebuilt touches fill only after the candle that reached the 0.75% band.
+2 fills within 15 min of US CPI / PPI / FOMC left out; 152 alerts with no wick/body stop 0.75% past entry left out.
+
+## Top 30, BTC day
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| All days | 706 | 683 | 52% | -12.2R | -0.018R | +0.47% | 0.97 | -57.7R |
+| **With trend (journal, prev close)** | 216 | 207 | 58% | +38.7R | +0.187R | +1.98% | 1.43 | -18.0R |
+| With trend, touches | 54 | 53 | 51% | +4.4R | +0.083R | +0.06% | 1.16 | -14.8R |
+| With trend, breaks | 162 | 154 | 61% | +34.3R | +0.223R | +2.64% | 1.55 | -13.8R |
+| Against trend | 224 | 213 | 47% | -27.3R | -0.128R | -0.42% | 0.78 | -47.5R |
+| Sideways day | 266 | 263 | 50% | -23.6R | -0.090R | +0.01% | 0.83 | -33.3R |
+| With trend, same-day close (look-ahead) | 202 | 194 | 60% | +48.0R | +0.247R | +2.52% | 1.59 | -16.8R |
+| Touches, all days | 440 | 425 | 47% | -61.5R | -0.145R | -0.39% | 0.75 | -83.4R |
+| Breaks, all days | 266 | 258 | 59% | +49.3R | +0.191R | +1.89% | 1.45 | -15.5R |
+
+With trend top 30: 95% range of R/trade +0.028R to +0.353R
+
+## Holds up / survivorship
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| With trend top 30: older 60% | 124 | 124 | 62% | +27.1R | +0.218R | +2.58% | 1.55 | -18.0R |
+| With trend top 30: newest 40% | 83 | 83 | 53% | +11.6R | +0.140R | +1.09% | 1.29 | -15.7R |
+| With trend top 30 without best 3 coins (OP, 1000PEPE, ENA) | 184 | 175 | 57% | +15.5R | +0.088R | +1.22% | 1.19 | -16.5R |
+| With trend, buys | 96 | 95 | 58% | +5.3R | +0.056R | +1.96% | 1.13 | -15.7R |
+| With trend, sells | 120 | 112 | 59% | +33.4R | +0.299R | +2.00% | 1.69 | -15.0R |
+| With trend, other watchlist coins (not top 30) | 56 | 51 | 63% | +14.2R | +0.278R | +1.65% | 1.72 | -4.2R |
+| All days, other watchlist coins | 184 | 165 | 52% | +2.5R | +0.015R | +0.38% | 1.03 | -15.8R |
+
+## By month (with trend, top 30)
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| 2026-06 | 45 | 45 | 62% | +17.9R | +0.397R | +1.64% | 2.01 | -7.3R |
+| 2026-07 | 28 | 28 | 43% | -9.6R | -0.342R | -0.67% | 0.44 | -9.7R |
+| 2026-08 | 35 | 35 | 74% | +15.8R | +0.451R | +6.50% | 2.69 | -4.3R |
+| 2026-09 | 45 | 44 | 45% | -7.9R | -0.180R | -1.25% | 0.68 | -13.8R |
+| 2026-10 | 20 | 20 | 50% | +0.6R | +0.028R | +4.02% | 1.05 | -3.9R |
+| 2026-11 | 42 | 35 | 71% | +22.0R | +0.628R | +2.92% | 3.11 | -3.2R |
+| 2026-12 | 1 | 0 | | | | | | |
+
+## By coin (with trend, top 30)
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| BTCUSD | 9 | 8 | 62% | +2.2R | +0.270R | +2.89% | 1.68 | -2.2R |
+| ETHUSD | 4 | 4 | 100% | +4.8R | +1.208R | +3.83% | inf | -0.0R |
+| ZECUSD | 5 | 5 | 80% | +4.2R | +0.842R | +8.31% | 5.15 | -1.0R |
+| SOLUSD | 4 | 4 | 75% | +0.4R | +0.104R | +1.15% | 1.41 | -1.0R |
+| HYPEUSD | 7 | 7 | 57% | -0.3R | -0.040R | +3.28% | 0.91 | -2.3R |
+| XRPUSD | 8 | 8 | 75% | +3.7R | +0.467R | +3.59% | 2.79 | -2.1R |
+| NEARUSD | 4 | 4 | 25% | -1.7R | -0.434R | +1.77% | 0.46 | -3.2R |
+| 1000PEPEUSD | 15 | 15 | 60% | +6.9R | +0.457R | +3.67% | 2.08 | -4.1R |
+| BNBUSD | 8 | 8 | 75% | +4.7R | +0.585R | +1.99% | 3.29 | -1.0R |
+| DOGEUSD | 6 | 6 | 50% | +1.3R | +0.216R | -4.40% | 1.43 | -3.0R |
+| ENAUSD | 8 | 8 | 75% | +6.2R | +0.776R | +13.14% | 3.92 | -2.1R |
+| WLDUSD | 7 | 7 | 57% | +1.5R | +0.213R | +6.30% | 1.45 | -2.2R |
+| UNIUSD | 3 | 3 | 33% | -1.6R | -0.523R | -3.93% | 0.23 | -2.0R |
+| SUIUSD | 7 | 7 | 71% | +1.4R | +0.198R | +3.08% | 1.68 | -1.0R |
+| ADAUSD | 6 | 6 | 83% | +0.9R | +0.155R | +1.58% | 1.90 | -1.0R |
+| LINKUSD | 6 | 6 | 67% | +2.7R | +0.449R | +1.00% | 2.33 | -2.0R |
+| AVAXUSD | 8 | 7 | 43% | -0.7R | -0.104R | +0.59% | 0.83 | -3.1R |
+| INJUSD | 8 | 7 | 14% | -4.7R | -0.678R | -2.47% | 0.24 | -4.7R |
+| FILUSD | 4 | 4 | 50% | -1.1R | -0.269R | -3.06% | 0.47 | -2.0R |
+| AAVEUSD | 8 | 8 | 88% | +4.7R | +0.591R | +5.37% | 5.02 | -1.2R |
+| TAOUSD | 9 | 7 | 71% | +3.9R | +0.558R | +1.49% | 2.92 | -2.0R |
+| TRUMPUSD | 3 | 3 | 100% | +4.0R | +1.321R | +5.20% | inf | -0.0R |
+| ARBUSD | 7 | 7 | 71% | +2.4R | +0.337R | -2.55% | 2.17 | -2.0R |
+| PENGUUSD | 11 | 9 | 33% | -0.7R | -0.082R | +3.41% | 0.88 | -4.7R |
+| ONDOUSD | 13 | 13 | 54% | -0.4R | -0.029R | +1.34% | 0.94 | -4.3R |
+| TRXUSD | 6 | 5 | 20% | -3.9R | -0.775R | -0.69% | 0.11 | -3.9R |
+| ASTERUSD | 10 | 9 | 56% | -1.4R | -0.154R | -4.33% | 0.66 | -2.1R |
+| ETHFIUSD | 6 | 6 | 0% | -6.4R | -1.071R | -3.71% | 0.00 | -6.4R |
+| ETCUSD | 7 | 7 | 29% | -4.4R | -0.625R | +0.25% | 0.18 | -4.4R |
+| OPUSD | 9 | 9 | 78% | +10.2R | +1.133R | +4.08% | 6.04 | -2.0R |
+
+BTCUSD: 13 alerts
+ETHUSD: 16 alerts
+ZECUSD: 2 alerts
+SOLUSD: 7 alerts
+HYPEUSD: 10 alerts
+XRPUSD: 10 alerts
+NEARUSD: 10 alerts
+1000PEPEUSD: 17 alerts
+BNBUSD: 11 alerts
+DOGEUSD: 7 alerts
+ENAUSD: 10 alerts
+WLDUSD: 13 alerts
+UNIUSD: 8 alerts
+SUIUSD: 10 alerts
+ADAUSD: 13 alerts
+LINKUSD: 11 alerts
+AVAXUSD: 13 alerts
+INJUSD: 15 alerts
+FILUSD: 11 alerts
+AAVEUSD: 11 alerts
+TAOUSD: 15 alerts
+TRUMPUSD: 2 alerts
+ARBUSD: 15 alerts
+PENGUUSD: 19 alerts
+ONDOUSD: 14 alerts
+TRXUSD: 23 alerts
+ASTERUSD: 17 alerts
+ETHFIUSD: 10 alerts
+ETCUSD: 9 alerts
+OPUSD: 17 alerts
+BCHUSD: 14 alerts
+XMRUSD: 15 alerts
+ZROUSD: 9 alerts
+XLMUSD: 12 alerts
+DOTUSD: 11 alerts
+APTUSD: 11 alerts
+1000SHIBUSD: 9 alerts
+FARTCOINUSD: 14 alerts
+1000BONKUSD: 15 alerts
+FETUSD: 8 alerts
+ICPUSD: 17 alerts
+CRVUSD: 15 alerts
+AEROUSD: 11 alerts
+ATOMUSD: 12 alerts
+# Journal 1D TL with-trend setup, today's rules replayed - 2026-09-01 to 2026-12-04
+
+TL touch + TL BROKEN, 1D, Bitunix 1d/4h/15m, BTC day from Bitunix BTC daily (journal rule). No symbol failed.
+3 fills within 15 min of US CPI / PPI / FOMC left out; 12 alerts with no wick/body stop 0.75% past entry left out.
+
+## Top 30, BTC day
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| All days | 347 | 330 | 52% | -24.6R | -0.075R | +0.12% | 0.86 | -33.8R |
+| **With trend (journal, prev close)** | 106 | 98 | 58% | +15.2R | +0.155R | +1.46% | 1.36 | -14.0R |
+| With trend, touches | 17 | 16 | 56% | +1.1R | +0.071R | +0.46% | 1.15 | -6.0R |
+| With trend, breaks | 89 | 82 | 59% | +14.1R | +0.172R | +1.66% | 1.40 | -12.1R |
+| Against trend | 128 | 120 | 47% | -23.0R | -0.192R | -0.64% | 0.67 | -30.4R |
+| Sideways day | 113 | 112 | 51% | -16.8R | -0.150R | -0.22% | 0.71 | -25.5R |
+| With trend, same-day close (look-ahead) | 105 | 98 | 59% | +18.0R | +0.183R | +1.90% | 1.43 | -15.1R |
+| Touches, all days | 220 | 210 | 48% | -43.4R | -0.207R | -0.53% | 0.63 | -50.8R |
+| Breaks, all days | 127 | 120 | 58% | +18.8R | +0.156R | +1.26% | 1.36 | -13.8R |
+
+With trend top 30: 95% range of R/trade -0.069R to +0.390R
+
+## Holds up / survivorship
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| With trend top 30: older 60% | 58 | 58 | 48% | -0.7R | -0.013R | +1.12% | 0.98 | -14.0R |
+| With trend top 30: newest 40% | 40 | 40 | 72% | +16.0R | +0.399R | +1.95% | 2.40 | -3.2R |
+| With trend top 30 without best 3 coins (ENA, 1000PEPE, PENGU) | 88 | 82 | 56% | +2.7R | +0.032R | +0.36% | 1.07 | -11.0R |
+| With trend, buys | 48 | 48 | 44% | -7.6R | -0.158R | -0.36% | 0.73 | -14.0R |
+| With trend, sells | 58 | 50 | 72% | +22.8R | +0.456R | +3.21% | 2.58 | -3.9R |
+| With trend, other watchlist coins (not top 30) | 51 | 50 | 60% | +7.9R | +0.158R | +1.29% | 1.38 | -6.4R |
+| All days, other watchlist coins | 170 | 165 | 55% | -2.1R | -0.012R | -0.03% | 0.97 | -11.3R |
+
+## By month (with trend, top 30)
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| 2026-09 | 43 | 43 | 47% | -3.7R | -0.085R | -0.29% | 0.85 | -12.1R |
+| 2026-10 | 20 | 20 | 60% | +3.2R | +0.159R | +3.68% | 1.38 | -3.9R |
+| 2026-11 | 42 | 35 | 71% | +15.7R | +0.449R | +2.35% | 2.51 | -3.2R |
+| 2026-12 | 1 | 0 | | | | | | |
+
+## By coin (with trend, top 30)
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| BTCUSD | 4 | 3 | 33% | -0.7R | -0.223R | +0.67% | 0.69 | -2.1R |
+| ETHUSD | 0 | 0 | | | | | | |
+| ZECUSD | 1 | 1 | 0% | -1.0R | -1.016R | -8.85% | 0.00 | -1.0R |
+| SOLUSD | 2 | 2 | 100% | +1.0R | +0.476R | +3.28% | inf | -0.0R |
+| HYPEUSD | 5 | 5 | 60% | -0.8R | -0.156R | +2.10% | 0.64 | -2.2R |
+| XRPUSD | 2 | 2 | 0% | -2.1R | -1.042R | -6.37% | 0.00 | -2.1R |
+| NEARUSD | 1 | 1 | 100% | +1.5R | +1.486R | +14.85% | inf | -0.0R |
+| 1000PEPEUSD | 8 | 8 | 62% | +3.7R | +0.460R | -0.34% | 2.14 | -2.9R |
+| BNBUSD | 5 | 5 | 80% | +2.8R | +0.561R | +3.07% | 3.75 | -1.0R |
+| DOGEUSD | 2 | 2 | 0% | -2.0R | -1.010R | -12.75% | 0.00 | -2.0R |
+| ENAUSD | 4 | 4 | 100% | +5.9R | +1.485R | +18.14% | inf | -0.0R |
+| WLDUSD | 5 | 5 | 60% | +2.4R | +0.473R | +8.40% | 2.13 | -2.1R |
+| UNIUSD | 1 | 1 | 100% | +0.5R | +0.472R | +2.24% | inf | -0.0R |
+| SUIUSD | 4 | 4 | 75% | +2.4R | +0.608R | +7.05% | 3.37 | -1.0R |
+| ADAUSD | 3 | 3 | 67% | -0.1R | -0.029R | +0.69% | 0.92 | -1.0R |
+| LINKUSD | 3 | 3 | 67% | +1.9R | +0.642R | +1.47% | 2.90 | -1.0R |
+| AVAXUSD | 5 | 5 | 40% | -1.1R | -0.226R | -1.56% | 0.64 | -2.0R |
+| INJUSD | 5 | 4 | 25% | -1.6R | -0.394R | -1.81% | 0.49 | -2.1R |
+| FILUSD | 2 | 2 | 100% | +1.0R | +0.475R | +3.42% | inf | -0.0R |
+| AAVEUSD | 4 | 4 | 75% | +2.3R | +0.580R | +4.92% | 3.07 | -1.1R |
+| TAOUSD | 3 | 1 | 100% | +0.5R | +0.483R | +3.62% | inf | -0.0R |
+| TRUMPUSD | 1 | 1 | 100% | +1.1R | +1.129R | +1.92% | inf | -0.0R |
+| ARBUSD | 6 | 6 | 67% | -0.4R | -0.073R | -4.87% | 0.78 | -2.0R |
+| PENGUUSD | 6 | 4 | 50% | +2.9R | +0.737R | +11.07% | 2.45 | -2.0R |
+| ONDOUSD | 6 | 6 | 67% | +0.7R | +0.114R | +1.87% | 1.33 | -1.0R |
+| TRXUSD | 5 | 4 | 25% | -2.8R | -0.699R | -0.47% | 0.15 | -2.8R |
+| ASTERUSD | 5 | 4 | 25% | -1.6R | -0.402R | -8.66% | 0.47 | -2.1R |
+| ETHFIUSD | 1 | 1 | 0% | -1.0R | -1.015R | -9.52% | 0.00 | -1.0R |
+| ETCUSD | 2 | 2 | 50% | -0.6R | -0.277R | -1.95% | 0.46 | -1.0R |
+| OPUSD | 5 | 5 | 60% | +0.4R | +0.086R | -0.21% | 1.21 | -2.0R |
+
+BTCUSD: 95 alerts
+ETHUSD: 106 alerts
+ZECUSD: 66 alerts
+SOLUSD: 87 alerts
+HYPEUSD: 53 alerts
+XRPUSD: 113 alerts
+NEARUSD: 87 alerts
+1000PEPEUSD: 102 alerts
+BNBUSD: 39 alerts
+DOGEUSD: 100 alerts
+ENAUSD: 72 alerts
+WLDUSD: 74 alerts
+UNIUSD: 93 alerts
+SUIUSD: 80 alerts
+ADAUSD: 104 alerts
+LINKUSD: 92 alerts
+AVAXUSD: 90 alerts
+INJUSD: 87 alerts
+FILUSD: 98 alerts
+AAVEUSD: 103 alerts
+TAOUSD: 92 alerts
+TRUMPUSD: 75 alerts
+ARBUSD: 81 alerts
+PENGUUSD: 68 alerts
+ONDOUSD: 105 alerts
+TRXUSD: 121 alerts
+ASTERUSD: 51 alerts
+ETHFIUSD: 88 alerts
+ETCUSD: 96 alerts
+OPUSD: 80 alerts
+BCHUSD: 107 alerts
+XMRUSD: 56 alerts
+ZROUSD: 99 alerts
+XLMUSD: 109 alerts
+DOTUSD: 90 alerts
+APTUSD: 84 alerts
+1000SHIBUSD: 92 alerts
+FARTCOINUSD: 89 alerts
+1000BONKUSD: 79 alerts
+FETUSD: 89 alerts
+ICPUSD: 117 alerts
+CRVUSD: 88 alerts
+AEROUSD: 50 alerts
+ATOMUSD: 80 alerts
+# Journal 1D TL with-trend setup, today's rules replayed - 2025-01-01 to 2026-12-04
+
+TL touch + TL BROKEN, 1D, Bitunix 1d/4h/15m, BTC day from Bitunix BTC daily (journal rule). No symbol failed.
+10 fills within 15 min of US CPI / PPI / FOMC left out; 49 alerts with no wick/body stop 0.75% past entry left out.
+
+## Top 30, BTC day
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| All days | 2552 | 2505 | 51% | -149.3R | -0.060R | +0.12% | 0.88 | -172.7R |
+| **With trend (journal, prev close)** | 787 | 771 | 51% | +1.3R | +0.002R | +0.11% | 1.00 | -64.4R |
+| With trend, touches | 247 | 238 | 45% | -37.8R | -0.159R | -0.19% | 0.73 | -47.8R |
+| With trend, breaks | 540 | 533 | 54% | +39.2R | +0.073R | +0.25% | 1.16 | -32.6R |
+| Against trend | 616 | 598 | 48% | -99.8R | -0.167R | -0.69% | 0.70 | -115.4R |
+| Sideways day | 1149 | 1136 | 53% | -50.8R | -0.045R | +0.56% | 0.91 | -69.2R |
+| With trend, same-day close (look-ahead) | 657 | 647 | 60% | +112.2R | +0.173R | +0.85% | 1.42 | -27.4R |
+| Touches, all days | 1597 | 1557 | 48% | -269.3R | -0.173R | -0.45% | 0.69 | -287.5R |
+| Breaks, all days | 955 | 948 | 56% | +120.0R | +0.127R | +1.06% | 1.28 | -29.5R |
+
+With trend top 30: 95% range of R/trade -0.081R to +0.092R
+
+## Holds up / survivorship
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| With trend top 30: older 60% | 462 | 462 | 46% | -48.2R | -0.104R | -0.80% | 0.82 | -64.4R |
+| With trend top 30: newest 40% | 309 | 309 | 60% | +49.6R | +0.160R | +1.47% | 1.38 | -16.1R |
+| With trend top 30 without best 3 coins (ENA, BNB, OP) | 711 | 696 | 50% | -35.5R | -0.051R | -0.23% | 0.90 | -72.1R |
+| With trend, buys | 389 | 381 | 53% | +18.4R | +0.048R | +0.56% | 1.10 | -43.1R |
+| With trend, sells | 398 | 390 | 50% | -17.1R | -0.044R | -0.32% | 0.92 | -54.7R |
+| With trend, other watchlist coins (not top 30) | 349 | 334 | 49% | -27.7R | -0.083R | -0.22% | 0.85 | -40.4R |
+| All days, other watchlist coins | 1216 | 1146 | 51% | -87.8R | -0.077R | +0.22% | 0.85 | -96.3R |
+
+## By month (with trend, top 30)
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| 2025-01 | 32 | 32 | 31% | -16.4R | -0.513R | -2.22% | 0.29 | -16.4R |
+| 2025-02 | 20 | 20 | 35% | -9.1R | -0.455R | -1.41% | 0.33 | -9.1R |
+| 2025-03 | 26 | 26 | 62% | +1.5R | +0.058R | +1.99% | 1.14 | -4.1R |
+| 2025-04 | 35 | 35 | 34% | -14.7R | -0.420R | -5.72% | 0.37 | -22.6R |
+| 2025-05 | 44 | 44 | 75% | +19.6R | +0.444R | +1.51% | 2.72 | -5.4R |
+| 2025-06 | 22 | 22 | 50% | +1.3R | +0.060R | -1.06% | 1.12 | -6.6R |
+| 2025-07 | 42 | 42 | 74% | +23.5R | +0.559R | +3.35% | 3.04 | -4.7R |
+| 2025-08 | 36 | 36 | 39% | -10.5R | -0.291R | -3.22% | 0.54 | -15.8R |
+| 2025-09 | 27 | 27 | 33% | -13.8R | -0.510R | -3.41% | 0.26 | -14.2R |
+| 2025-10 | 74 | 67 | 18% | -28.4R | -0.424R | -0.98% | 0.52 | -38.4R |
+| 2025-11 | 39 | 39 | 46% | -3.6R | -0.094R | -0.13% | 0.83 | -12.5R |
+| 2025-12 | 14 | 14 | 71% | +2.6R | +0.187R | +0.58% | 1.64 | -3.1R |
+| 2026-01 | 26 | 26 | 50% | +0.4R | +0.014R | -0.89% | 1.03 | -7.7R |
+| 2026-02 | 24 | 24 | 42% | -4.1R | -0.172R | -0.70% | 0.72 | -12.5R |
+| 2026-03 | 24 | 24 | 46% | -0.7R | -0.027R | +0.22% | 0.95 | -8.3R |
+| 2026-04 | 30 | 29 | 59% | +0.2R | +0.007R | +0.30% | 1.02 | -8.9R |
+| 2026-05 | 56 | 56 | 73% | +26.0R | +0.465R | +2.41% | 2.65 | -8.4R |
+| 2026-06 | 45 | 45 | 62% | +13.1R | +0.291R | +1.33% | 1.74 | -6.2R |
+| 2026-07 | 28 | 28 | 46% | -8.6R | -0.306R | -0.67% | 0.46 | -8.7R |
+| 2026-08 | 35 | 35 | 66% | +9.8R | +0.280R | +4.31% | 1.79 | -7.1R |
+| 2026-09 | 45 | 45 | 44% | -5.7R | -0.126R | -0.80% | 0.78 | -14.1R |
+| 2026-10 | 20 | 20 | 60% | +3.2R | +0.159R | +3.74% | 1.38 | -3.9R |
+| 2026-11 | 42 | 35 | 71% | +15.7R | +0.449R | +2.35% | 2.51 | -3.2R |
+| 2026-12 | 1 | 0 | | | | | | |
+
+## By coin (with trend, top 30)
+
+| Set | Alerts | Closed | Won | Total R | R/trade | %/trade | PF | Max DD |
+|---|---|---|---|---|---|---|---|---|
+| BTCUSD | 26 | 25 | 56% | +0.6R | +0.026R | +0.77% | 1.06 | -2.2R |
+| ETHUSD | 24 | 24 | 58% | +2.7R | +0.113R | -0.07% | 1.26 | -4.7R |
+| ZECUSD | 19 | 19 | 74% | +7.8R | +0.412R | +4.57% | 2.46 | -2.1R |
+| SOLUSD | 24 | 24 | 46% | +6.6R | +0.275R | +0.78% | 1.49 | -8.3R |
+| HYPEUSD | 17 | 17 | 53% | -4.2R | -0.245R | -0.03% | 0.51 | -5.3R |
+| XRPUSD | 28 | 28 | 61% | +4.7R | +0.168R | +1.03% | 1.40 | -5.5R |
+| NEARUSD | 25 | 25 | 32% | -12.0R | -0.480R | -2.15% | 0.32 | -13.8R |
+| 1000PEPEUSD | 37 | 37 | 43% | -3.8R | -0.103R | -0.14% | 0.83 | -10.8R |
+| BNBUSD | 24 | 24 | 71% | +10.3R | +0.430R | +1.22% | 2.43 | -1.2R |
+| DOGEUSD | 31 | 31 | 45% | +2.7R | +0.087R | -1.18% | 1.15 | -6.0R |
+| ENAUSD | 26 | 25 | 76% | +16.8R | +0.671R | +7.32% | 3.71 | -2.1R |
+| WLDUSD | 21 | 21 | 38% | -5.0R | -0.236R | -1.55% | 0.63 | -8.8R |
+| UNIUSD | 31 | 31 | 45% | -3.8R | -0.121R | -0.70% | 0.79 | -9.6R |
+| SUIUSD | 28 | 27 | 52% | -0.1R | -0.004R | +1.02% | 0.99 | -6.5R |
+| ADAUSD | 36 | 35 | 63% | +5.7R | +0.163R | -0.22% | 1.42 | -2.8R |
+| LINKUSD | 26 | 25 | 52% | +0.9R | +0.037R | -2.02% | 1.07 | -4.5R |
+| AVAXUSD | 26 | 25 | 52% | -0.8R | -0.033R | +1.14% | 0.93 | -4.1R |
+| INJUSD | 26 | 25 | 40% | -4.4R | -0.176R | -0.89% | 0.72 | -5.8R |
+| FILUSD | 24 | 24 | 46% | -2.9R | -0.122R | -1.03% | 0.79 | -5.7R |
+| AAVEUSD | 28 | 27 | 56% | +2.3R | +0.084R | +0.55% | 1.18 | -6.0R |
+| TAOUSD | 30 | 27 | 44% | -8.5R | -0.316R | -2.05% | 0.45 | -11.7R |
+| TRUMPUSD | 20 | 20 | 60% | -1.4R | -0.069R | +1.09% | 0.84 | -6.0R |
+| ARBUSD | 25 | 25 | 64% | +2.5R | +0.101R | +0.52% | 1.27 | -6.8R |
+| PENGUUSD | 17 | 14 | 57% | +4.6R | +0.329R | +5.30% | 1.74 | -2.0R |
+| ONDOUSD | 38 | 38 | 47% | -5.5R | -0.145R | +0.03% | 0.74 | -7.6R |
+| TRXUSD | 32 | 31 | 52% | -0.8R | -0.026R | -0.05% | 0.95 | -6.7R |
+| ASTERUSD | 15 | 14 | 57% | -0.6R | -0.039R | -2.49% | 0.91 | -3.3R |
+| ETHFIUSD | 29 | 29 | 28% | -16.0R | -0.551R | -3.52% | 0.28 | -17.4R |
+| ETCUSD | 28 | 28 | 39% | -6.9R | -0.248R | -1.49% | 0.61 | -8.4R |
+| OPUSD | 26 | 26 | 54% | +9.7R | +0.373R | +1.27% | 1.78 | -4.9R |
+
