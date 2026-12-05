@@ -240,6 +240,29 @@ def main():
             if st:
                 text.append(f"| {since[:7]} -> now | {n} | {st['n']} | {st['wins'] / st['n'] * 100:.0f}% | {st['tot']:+.1f}R | "
                             f"{st['avg']:+.3f}R | {st['pct']:+.2f}% | -{st['dd']:.1f}R |")
+        for n in ("daily (live)", "4h", "1h"):
+            done = sorted([t for t in sets[n] if t.get("r") is not None], key=lambda t: t["alert_ts"])
+            k = int(len(done) * 0.6)
+            for part, rows in (("older 60%", done[:k]), ("newest 40%", done[k:])):
+                st = stats(rows)
+                if st:
+                    text.append(f"| {since[:7]} -> now | {n}, {part} | {st['n']} | {st['wins'] / st['n'] * 100:.0f}% | "
+                                f"{st['tot']:+.1f}R | {st['avg']:+.3f}R | {st['pct']:+.2f}% | -{st['dd']:.1f}R |")
+        st = stats(sorted([t for t in ok if t["level"] == "BR"], key=lambda t: t["alert_ts"]))
+        text.append(f"| {since[:7]} -> now | breaks, all days (no filter) | {st['n']} | {st['wins'] / st['n'] * 100:.0f}% | "
+                    f"{st['tot']:+.1f}R | {st['avg']:+.3f}R | {st['pct']:+.2f}% | -{st['dd']:.1f}R |")
+        if since == "2025-01-01":
+            qrows = []
+            for q in sorted({ist(t["alert_ts"])[:4] + "Q" + str((int(ist(t["alert_ts"])[5:7]) - 1) // 3 + 1) for t in ok}):
+                cell = []
+                for n in ("daily (live)", "4h", "1h"):
+                    st = stats(sorted([t for t in sets[n] if ist(t["alert_ts"])[:4] + "Q" + str((int(ist(t["alert_ts"])[5:7]) - 1) // 3 + 1) == q],
+                                      key=lambda t: t["alert_ts"]))
+                    cell.append(f"{st['avg']:+.2f}R ({st['n']})" if st else "-")
+                qrows.append(f"| {q} | " + " | ".join(cell) + " |")
+            quarters = ["", "By quarter, R/trade (trades), Jan 2025 -> now:", "", "| Quarter | daily (live) | 4h | 1h |", "|---|---|---|---|"] + qrows
+            (OUT / "trade_labels.json").write_text(json.dumps([{"symbol": t["symbol"], "alert_ts": t["alert_ts"], "level": t["level"],
+                "side": t["side"], "r": t.get("r"), **{n: at(s, t["alert_ts"]) for n, s in lab.items()}} for t in ok]))
         for n in ("daily+1h refresh", "4h", "1h"):
             for kind in ("touch", "BR"):
                 st = stats(sorted([t for t in sets[n] if t["level"] == kind], key=lambda t: t["alert_ts"]))
@@ -251,6 +274,7 @@ def main():
             if st:
                 text.append(f"| {since[:7]} -> now | daily (live), {'touches' if kind == 'touch' else 'breaks'} | {st['n']} | "
                             f"{st['wins'] / st['n'] * 100:.0f}% | {st['tot']:+.1f}R | {st['avg']:+.3f}R | {st['pct']:+.2f}% | -{st['dd']:.1f}R |")
+    text += quarters
     text += ["", f"Check: the live label matches the 4 Dec replay's with/not on {sum(check)} of {len(check)} trades."]
     (OUT / "SUMMARY.md").write_text("\n".join(text) + "\n", encoding="utf-8")
     print("\n".join(text))
