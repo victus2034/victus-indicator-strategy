@@ -40,8 +40,9 @@ def load(path=SOURCE):
     return live
 
 
-def account(trades, max_open=0, max_side=0, max_side_day=0):
-    """The bot's rules (one trade per coin) plus the caps: total open, open per side, new per side per UTC day."""
+def account(trades, max_open=0, max_side=0, max_side_day=0, window_h=0, window_n=0):
+    """The bot's rules (one trade per coin) plus the caps: total open, open per side, new per side per UTC day,
+    and (lakky 2026-12-05) at most window_n new trades one side per window_h-hour block (the count resets each block)."""
     taken, active, skipped, peak_side = [], [], 0, 0
     new_today = defaultdict(int)
     for t in sorted(trades, key=lambda t: (t["fill_ts"], t["alert_ts"], t["symbol"])):
@@ -49,15 +50,19 @@ def account(trades, max_open=0, max_side=0, max_side_day=0):
         active = [o for o in active if o["exit_ts"] > now]
         side = [o for o in active if o["side"] == t["side"]]
         key = (now // DAY, t["side"])
+        wkey = (now // (window_h * 3600), t["side"]) if window_h else None
         if (any(o["symbol"] == t["symbol"] for o in active)
                 or (max_open and len(active) >= max_open)
                 or (max_side and len(side) >= max_side)
-                or (max_side_day and new_today[key] >= max_side_day)):
+                or (max_side_day and new_today[key] >= max_side_day)
+                or (window_h and new_today[wkey] >= window_n)):
             skipped += 1
             continue
         active.append(t)
         taken.append(t)
         new_today[key] += 1
+        if wkey:
+            new_today[wkey] += 1
         peak_side = max(peak_side, len(side) + 1)
     return taken, skipped, peak_side
 
@@ -101,7 +106,9 @@ RULES = [("Live now (one per coin, no cap)", {}),
          ("At most 8 open one side", {"max_side": 8}),
          ("At most 2 new one side a day", {"max_side_day": 2}),
          ("At most 3 new one side a day", {"max_side_day": 3}),
-         ("At most 5 new one side a day", {"max_side_day": 5})]
+         ("At most 5 new one side a day", {"max_side_day": 5})] + [
+            (f"At most {n} new one side per {h}h (resets each {h}h)", {"window_h": h, "window_n": n})
+            for h in (1, 4, 12) for n in (2, 3, 5)]
 
 
 def main():
