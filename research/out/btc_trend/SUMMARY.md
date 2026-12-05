@@ -1,4 +1,4 @@
-# BTC day audit + hourly trend test (2026-12-05 09:23 IST)
+# BTC day audit + hourly trend test (2026-12-05 09:25 IST)
 
 Bitunix BTC 1d 1693 candles, 4h 4578, 1h 17595; Delta BTCUSD 1d 1072.
 
@@ -149,6 +149,13 @@ Top 30, TL touch + break, journal exits (1.5R, trail 0.5R, SL shift +1R -> +0.5R
 | 2025-01 -> now | 1h | 633 | 59% | +114.0R | +0.180R | +1.78% | -25.2R |
 | 2025-01 -> now | agree (daily and daily+1h) | 665 | 54% | +27.3R | +0.041R | +0.21% | -40.2R |
 | 2025-01 -> now | all days (no filter) | 2505 | 51% | -149.3R | -0.060R | +0.12% | -172.7R |
+| 2025-01 -> now | daily (live), older 60% | 462 | 46% | -48.2R | -0.104R | -0.80% | -64.4R |
+| 2025-01 -> now | daily (live), newest 40% | 309 | 60% | +49.6R | +0.160R | +1.47% | -16.1R |
+| 2025-01 -> now | 4h, older 60% | 499 | 56% | +62.7R | +0.126R | +1.49% | -29.6R |
+| 2025-01 -> now | 4h, newest 40% | 333 | 62% | +69.3R | +0.208R | +1.61% | -16.6R |
+| 2025-01 -> now | 1h, older 60% | 379 | 56% | +55.4R | +0.146R | +1.63% | -25.2R |
+| 2025-01 -> now | 1h, newest 40% | 254 | 62% | +58.6R | +0.231R | +1.99% | -13.8R |
+| 2025-01 -> now | breaks, all days (no filter) | 948 | 56% | +120.0R | +0.127R | +1.06% | -29.5R |
 | 2025-01 -> now | daily+1h refresh, touches | 138 | 49% | -16.9R | -0.123R | -0.01% | -24.3R |
 | 2025-01 -> now | daily+1h refresh, breaks | 533 | 54% | +39.2R | +0.073R | +0.25% | -32.6R |
 | 2025-01 -> now | 4h, touches | 123 | 54% | -0.8R | -0.007R | +0.21% | -16.5R |
@@ -163,6 +170,13 @@ Top 30, TL touch + break, journal exits (1.5R, trail 0.5R, SL shift +1R -> +0.5R
 | 2026-09 -> now | 1h | 87 | 63% | +21.6R | +0.249R | +2.04% | -5.1R |
 | 2026-09 -> now | agree (daily and daily+1h) | 94 | 60% | +18.1R | +0.192R | +1.54% | -12.1R |
 | 2026-09 -> now | all days (no filter) | 330 | 52% | -24.6R | -0.075R | +0.12% | -33.8R |
+| 2026-09 -> now | daily (live), older 60% | 58 | 48% | -0.7R | -0.013R | +1.12% | -14.0R |
+| 2026-09 -> now | daily (live), newest 40% | 40 | 72% | +16.0R | +0.399R | +1.95% | -3.2R |
+| 2026-09 -> now | 4h, older 60% | 68 | 57% | +6.4R | +0.094R | +1.11% | -14.1R |
+| 2026-09 -> now | 4h, newest 40% | 46 | 67% | +18.0R | +0.390R | +2.25% | -7.2R |
+| 2026-09 -> now | 1h, older 60% | 52 | 62% | +13.1R | +0.253R | +2.49% | -5.1R |
+| 2026-09 -> now | 1h, newest 40% | 35 | 66% | +8.5R | +0.242R | +1.37% | -4.5R |
+| 2026-09 -> now | breaks, all days (no filter) | 120 | 58% | +18.8R | +0.156R | +1.26% | -13.8R |
 | 2026-09 -> now | daily+1h refresh, touches | 14 | 57% | +1.8R | +0.131R | +0.33% | -4.9R |
 | 2026-09 -> now | daily+1h refresh, breaks | 82 | 59% | +14.1R | +0.172R | +1.66% | -12.1R |
 | 2026-09 -> now | 4h, touches | 24 | 62% | +4.9R | +0.205R | +0.66% | -5.2R |
@@ -171,5 +185,18 @@ Top 30, TL touch + break, journal exits (1.5R, trail 0.5R, SL shift +1R -> +0.5R
 | 2026-09 -> now | 1h, breaks | 73 | 66% | +25.5R | +0.350R | +2.45% | -5.3R |
 | 2026-09 -> now | daily (live), touches | 16 | 56% | +1.1R | +0.071R | +0.46% | -6.0R |
 | 2026-09 -> now | daily (live), breaks | 82 | 59% | +14.1R | +0.172R | +1.66% | -12.1R |
+
+By quarter, R/trade (trades), Jan 2025 -> now:
+
+| Quarter | daily (live) | 4h | 1h |
+|---|---|---|---|
+| 2025Q1 | -0.31R (78) | +0.14R (83) | +0.14R (65) |
+| 2025Q2 | +0.06R (101) | +0.10R (113) | +0.08R (96) |
+| 2025Q3 | -0.01R (105) | +0.10R (109) | +0.03R (87) |
+| 2025Q4 | -0.25R (120) | +0.18R (108) | +0.36R (84) |
+| 2026Q1 | -0.06R (74) | +0.11R (95) | +0.06R (75) |
+| 2026Q2 | +0.30R (130) | +0.24R (119) | +0.37R (70) |
+| 2026Q3 | -0.04R (108) | +0.09R (128) | +0.13R (95) |
+| 2026Q4 | +0.34R (55) | +0.36R (77) | +0.34R (61) |
 
 Check: the live label matches the 4 Dec replay's with/not on 2899 of 2899 trades.
