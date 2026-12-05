@@ -723,6 +723,11 @@ COINDCX_LIVE_MIN_ORDER_MAX_X = env_float("VICTUS_COINDCX_LIVE_MIN_ORDER_MAX_X", 
 # No cap on open trades (lakky, 2026-11-23: "Stop this 5 trade limit"; it skipped ARB +1.49R and TAO on 15 Nov).
 # N > 0 caps it again. One trade per coin and the kill switch still apply.
 COINDCX_LIVE_MAX_OPEN = int(env_float("VICTUS_COINDCX_LIVE_MAX_OPEN", 0))
+# At most N new trades one side (buy or sell) per UTC day (lakky, 2026-12-05, decision card "Max 5 new one side a day":
+# on 5 Dec the bot opened 11 shorts off one daily candle). Counts orders sent to the exchange that UTC day.
+# Replay Jan 2025 - Nov 2026 (research/open_risk_cap_replay.py): no cap +127R / max DD -50R / worst day -10.5R,
+# 5 a day +102R / -26R / -7.3R. 0 = no limit.
+COINDCX_LIVE_MAX_SIDE_PER_DAY = int(env_float("VICTUS_COINDCX_LIVE_MAX_SIDE_PER_DAY", 5))
 # Kill switch (lakky, 2026-11-22, decision card "Breaks only + own SL + kill fix"): no new trade once the
 # realized P&L is COINDCX_LIVE_MAX_DRAWDOWN_R x COINDCX_LIVE_RISK below its best point (0 at the start).
 # Breaks only, Jan 2025 - Nov 2026 under the account rules: max drawdown 13.2R, worst run 7 losses, never

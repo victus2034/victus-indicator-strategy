@@ -559,7 +559,9 @@ def rules_text():
              f"{config.COINDCX_LIVE_TREND_EARLY_PCT:g}% early + breaks, wick/body SL, {config.COINDCX_LIVE_TREND_TARGET_R:g}R + trail "
              f"{config.COINDCX_LIVE_TREND_TRAIL_STEP_R:g}R, SL shift +{config.COINDCX_LIVE_TREND_SHIFT_AT_R:g}R -> "
              f"+{config.COINDCX_LIVE_TREND_SHIFT_TO_R:g}R") if config.COINDCX_LIVE_TREND_TL else ""
-    return f"{kinds}, {sl} on breaks, kill switch " + (" or ".join(kill) if kill else "off") + fib + trend
+    cap = (f"; at most {config.COINDCX_LIVE_MAX_SIDE_PER_DAY} new buys / sells a day"
+           if config.COINDCX_LIVE_MAX_SIDE_PER_DAY > 0 else "")
+    return f"{kinds}, {sl} on breaks, kill switch " + (" or ".join(kill) if kill else "off") + fib + trend + cap
 
 
 def drawdown(state):
@@ -600,6 +602,13 @@ def blocked(state, order, now, btc_move=btc_move_today):
         return f"{len(active)} trades already active"
     if any(o["symbol"] == order["symbol"] for o in active):
         return "this coin already has a bot trade"
+    cap = config.COINDCX_LIVE_MAX_SIDE_PER_DAY
+    if cap > 0:
+        today = int(now) // DAY
+        sent = [o for o in state["orders"].values() if o is not order and o.get("exchange_id")
+                and o.get("side") == order["side"] and int(o.get("placed_ts") or 0) // DAY == today]
+        if len(sent) >= cap:
+            return f"{len(sent)} new {'buys' if order['side'] == 'long' else 'sells'} already today (limit {cap} a day)"
     if config.COINDCX_LIVE_BTC_FILTER == "so_far":
         move = btc_move(now)
         if move is None or abs(move) > 1.5:
