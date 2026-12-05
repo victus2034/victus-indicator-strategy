@@ -90,7 +90,8 @@ def state():
     return s
 
 
-HOOKS = {"daily": lambda sym, now: daily(), "price_now": lambda sym: 100.0, "btc_move": lambda now: 0.5}
+HOOKS = {"daily": lambda sym, now: daily(), "price_now": lambda sym: 100.0, "btc_move": lambda now: 0.5,
+         "btc_4h": lambda now: []}  # no BTC 4h trend read (2026-12-05): the with-trend setup is pinned in test_live_trend_tl
 
 
 class Rules(unittest.TestCase):

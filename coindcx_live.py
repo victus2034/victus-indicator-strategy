@@ -440,8 +440,12 @@ def btc_bias(daily, ts):
     """The journal's BTC day (mktTrend, v.217+) for the UTC day holding ts, read at its 00:00 UTC start from the
     daily candles closed by then: "bull" when the last close is >= 0.75 ATR14 above its EMA20 (seeded on the first
     close) and the EMA is above its value 5 days before, "bear" the mirror, else "side"; None with too few candles."""
-    day = int(ts) - int(ts) % DAY
-    closed = [c for c in daily if c[0] + DAY <= day and min(c[1:5]) > 0]
+    return btc_trend(daily, int(ts) - int(ts) % DAY, DAY)
+
+
+def btc_trend(candles, ts, period):
+    """btc_bias's calc (EMA20, ATR14, 5-candle slope, 0.75 ATR) on candles of `period` seconds closed by ts."""
+    closed = [c for c in candles if c[0] + period <= ts and min(c[1:5]) > 0]
     if len(closed) < BIAS_WARM:
         return None
     a, ema, rows = 2 / (BIAS_EMA + 1), None, []
@@ -455,6 +459,20 @@ def btc_bias(daily, ts):
         return None
     dist, slope = (close - e) / atr, (e - rows[-1 - BIAS_SLOPE][1]) / atr
     return "bull" if dist >= BIAS_BAND and slope > 0 else "bear" if dist <= -BIAS_BAND and slope < 0 else "side"
+
+
+def btc_4h_candles(now):
+    """Bitunix BTC 4h candles of the last 30 days (closed ones only: Bitunix serves no forming candle)."""
+    pair = bitunix_data.bitunix_pair("BTCUSD")
+    return scanner.clean_candles(bitunix_data.klines(pair, "4h", int(now - 30 * DAY), int(now)))
+
+
+def btc_trend_at(ts, now, daily=daily_candles, btc_4h=btc_4h_candles):
+    """The with-trend setup's BTC trend at an alert: 4h candles closed by the alert (lakky, 2026-12-05, "go with
+    4h"), or the BTC day (COINDCX_LIVE_TREND_TF "1d", the 4 Dec rule)."""
+    if config.COINDCX_LIVE_TREND_TF == "4h":
+        return btc_trend(btc_4h(now), int(ts), 4 * 3600)
+    return btc_bias(daily("BTCUSD", now), ts)
 
 
 def with_trend(bias, side):
@@ -482,7 +500,8 @@ def minute_candles(symbol, start, end):
 
 # ---------------------------------------------------------------- the tick
 
-def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc_move=btc_move_today, btc_at=btc_move_at):
+def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc_move=btc_move_today, btc_at=btc_move_at,
+          btc_4h=btc_4h_candles):
     plan, symbol = record["plan"], record["symbol"]
     side = plan["side"]
     broken = bool(record.get("broken"))
@@ -495,8 +514,8 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     head = head_of(order)
     trend = None
     if not fib and config.COINDCX_LIVE_TREND_TL and symbol in config.COINDCX_LIVE_TREND_COINS:
-        bias = btc_bias(daily("BTCUSD", now), order["sent_ts"])
-        order["btc_day"] = bias
+        bias = btc_trend_at(order["sent_ts"], now, daily, btc_4h)
+        order["btc_day"], order["btc_tf"] = bias, config.COINDCX_LIVE_TREND_TF
         if with_trend(bias, side):
             trend = True
             order.update(setup="trend", plan_entry=float(plan["entry"]), rules=trend_rules())
@@ -505,7 +524,7 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
         order["alert_sl"] = alert_sl(plan)
     state["orders"][record["id"]] = order
     if not broken and not fib and not trend and not config.COINDCX_LIVE_TOUCHES:
-        order["reason"] = f"touch not with the BTC day trend (BTC day {order.get('btc_day') or 'unknown'})"
+        order["reason"] = f"touch not with the BTC trend (BTC {order.get('btc_tf', '1d')} {order.get('btc_day') or 'unknown'})"
         note(state, f"⏭️ {head} skipped: {order['reason']}", now)
         return order
     order["reason"] = blocked(state, order, now, btc_move)
@@ -926,7 +945,7 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
 
 def tick(state, ex, records, now, **hooks):
     manage_hooks = {k: v for k, v in hooks.items() if k == "candles"}
-    place_hooks = {k: v for k, v in hooks.items() if k in ("daily", "price_now", "btc_move", "btc_at")}
+    place_hooks = {k: v for k, v in hooks.items() if k in ("daily", "price_now", "btc_move", "btc_at", "btc_4h")}
     confirm_hooks = {k: v for k, v in hooks.items() if k in ("hourly", "daily", "price_now", "btc_move")}
     try:
         positions = ex.positions()

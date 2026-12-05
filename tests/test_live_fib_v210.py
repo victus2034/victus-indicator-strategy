@@ -29,7 +29,7 @@ def bodies(*pairs):
 
 DAILY = bodies((98.6, 98.9), (99.6, 99.5))        # 99.5 is 0.5% under 100 (too close), 98.6 is 1.4%: the stop
 HOOKS = {"daily": lambda sym, now: DAILY, "price_now": lambda sym: 100.8, "btc_move": lambda now: 0.0,
-         "btc_at": lambda ts: 0.4}
+         "btc_at": lambda ts: 0.4, "btc_4h": lambda now: []}
 
 
 def bars_from(rows):

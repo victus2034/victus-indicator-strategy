@@ -645,6 +645,11 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   fails is skipped; one trade per coin across both. `VICTUS_COINDCX_LIVE_TREND_TL=0` = off. Replay
   (`research/tl_with_trend_backtest.py`, part `tl-with-trend`): journal's alerts Jun-Dec +0.19R, Sep 1-now +0.16R, Jan 2025-now
   +0.00R / +0.11% a trade - lakky's call. `tests/test_live_trend_tl.py`.
+- **With-trend setup reads BTC's 4h trend (2026-12-05, lakky: "go with 4h").** `coindcx_live.btc_trend_at`: the BTC day's
+  calc (EMA20, ATR14, 5-candle slope, 0.75 ATR) on Bitunix BTC 4h candles closed by the alert (`btc_trend`), not the day
+  fixed at 00:00 UTC; `order["btc_tf"]` says which. The day label was audited correct but slow (bear ~6 days after a 10%
+  top, bull ~11 after a bottom). Replay (`research/btc_trend_audit.py`, part `btc-trend`): Jan 2025 - now 4h +0.16R vs
+  day +0.00R a trade, 8 of 8 quarters up. `VICTUS_COINDCX_LIVE_TREND_TF=1d` = the day. The journal's BTC day filter is unchanged.
 - **Delta down = CoinDCX only (2026-11-25, Delta: API keys take India IPs only).** Delta removed the runner's
   IP (52.64.195.76, Australia) from both keys, so every tick's account read failed (HTTP 401
   `ip_not_whitelisted_for_api_key`) and the bot traded nothing, CoinDCX included. Now `coindcx_live.drop_dead_delta`

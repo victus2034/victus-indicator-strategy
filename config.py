@@ -782,6 +782,12 @@ COINDCX_LIVE_FIB_HOLD_DAYS = 20
 # part tl-with-trend, news fills out): journal alerts 1 Jun - 4 Dec +0.19R / +1.98% a trade (207), Sep 1 - now +0.16R,
 # Jan 2025 - now +0.00R / +0.11% (771). VICTUS_COINDCX_LIVE_TREND_TL=0 = off.
 COINDCX_LIVE_TREND_TL = env_flag("VICTUS_COINDCX_LIVE_TREND_TL", True)
+# The BTC trend that setup reads (lakky, 2026-12-05, "go with 4h"): the same calc (EMA20, ATR14, 5-candle slope,
+# 0.75 ATR) on Bitunix BTC 4h candles closed by the alert, not the BTC day fixed at 00:00 UTC. The day label is right
+# but slow (bear ~6 days after a 10% top, bull ~11 after a bottom). Replay (research/btc_trend_audit.py, part
+# btc-trend, news fills out): Jan 2025 - now 4h +0.16R / +1.54% a trade (832) vs day +0.00R / +0.11% (771); Sep 1 -
+# now +0.21R vs +0.16R; 4h positive in 8 of 8 quarters, the day 3 of 8. VICTUS_COINDCX_LIVE_TREND_TF=1d = the day.
+COINDCX_LIVE_TREND_TF = "1d" if os.environ.get("VICTUS_COINDCX_LIVE_TREND_TF", "4h").strip().lower() == "1d" else "4h"
 COINDCX_LIVE_TREND_COINS = tuple(s + "USD" for s in (
     "BTC ETH ZEC SOL HYPE XRP NEAR 1000PEPE BNB DOGE ENA WLD UNI SUI ADA LINK AVAX INJ FIL AAVE TAO "
     "TRUMP ARB PENGU ONDO TRX ASTER ETHFI ETC OP").split())
