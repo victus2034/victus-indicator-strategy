@@ -708,5 +708,10 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   `_FIB_RISK` / `_TREND_RISK` (journal `tlRisk` / `fibRisk` / `trendRisk`, 0 = `COINDCX_LIVE_RISK`) size each order by
   its setup (`setup_of`, `setup_risk`); the kill switch limit stays killR x `COINDCX_LIVE_RISK`.
   `tests/test_live_real_exits.py`. The repo is public: never put real fills in a test.
+- **Smallest order value with 20% spare (2026-12-06, lakky: "check it does it missed something").** On 5 Dec 05:39 IST six
+  TL break orders (1000PEPE x2, AERO, ARB, ONDO x2) were refused "Minimum order value should be 636.0 INR": sized at about
+  the instrument's `min_notional` (6 USDT), checked by CoinDCX in INR on the INR-margined wallet at the price when the order
+  lands. `quantity` now sizes up to `min_notional` x `MIN_NOTIONAL_SPARE` (1.2, as the self-test already did), still within
+  `COINDCX_LIVE_MIN_ORDER_MAX_X` x the risk. XMR x2 the same minute: "Insufficient funds" (11 trades open, wallet full).
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
