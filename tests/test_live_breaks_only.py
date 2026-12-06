@@ -37,7 +37,8 @@ class Defaults(unittest.TestCase):
         self.assertEqual(config.COINDCX_LIVE_MAX_DRAWDOWN_R, 15.0)
         self.assertEqual(config.COINDCX_LIVE_MAX_LOSS, 0.0)            # the loss-from-start rule is off
         self.assertTrue(live.rules_text().startswith("1D TL breaks only, wick/body SL on breaks, kill switch 15R from the best point"))
-        with patch.object(config, "COINDCX_LIVE_FIB", False), patch.object(config, "COINDCX_LIVE_TREND_TL", False):  # fib (24 Nov) and with-trend TL (4 Dec) add their own parts
+        with patch.object(config, "COINDCX_LIVE_FIB", False), patch.object(config, "COINDCX_LIVE_TREND_TL", False), \
+                patch.object(config, "COINDCX_LIVE_MAX_SIDE_PER_DAY", 0):  # fib (24 Nov), with-trend TL (4 Dec), daily cap (5 Dec) add parts
             self.assertEqual(live.rules_text(), "1D TL breaks only, wick/body SL on breaks, kill switch 15R from the best point")
 
     def test_default_break_stop_is_wick_body(self):

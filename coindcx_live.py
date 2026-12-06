@@ -848,7 +848,9 @@ def rules_text():
              f"{config.COINDCX_LIVE_TREND_EARLY_PCT:g}% early + breaks, wick/body SL, {config.COINDCX_LIVE_TREND_TARGET_R:g}R + trail "
              f"{config.COINDCX_LIVE_TREND_TRAIL_STEP_R:g}R, SL shift +{config.COINDCX_LIVE_TREND_SHIFT_AT_R:g}R -> "
              f"+{config.COINDCX_LIVE_TREND_SHIFT_TO_R:g}R") if config.COINDCX_LIVE_TREND_TL else ""
-    return f"{kinds}, {sl} on breaks, kill switch " + (" or ".join(kill) if kill else "off") + fib + trend
+    cap = (f"; at most {config.COINDCX_LIVE_MAX_SIDE_PER_DAY} new buys / sells a day"
+           if config.COINDCX_LIVE_MAX_SIDE_PER_DAY > 0 else "")
+    return f"{kinds}, {sl} on breaks, kill switch " + (" or ".join(kill) if kill else "off") + fib + trend + cap
 
 
 def drawdown(state):
@@ -906,6 +908,13 @@ def blocked(state, order, now, btc_move=btc_move_today):
         return f"{len(active)} trades already active"
     if any(o["symbol"] == order["symbol"] for o in active):
         return "this coin already has a bot trade"
+    cap = config.COINDCX_LIVE_MAX_SIDE_PER_DAY
+    if cap > 0:
+        today = int(now) // DAY
+        sent = [o for o in state["orders"].values() if o is not order and o.get("exchange_id")
+                and o.get("side") == order["side"] and int(o.get("placed_ts") or 0) // DAY == today]
+        if len(sent) >= cap:
+            return f"{len(sent)} new {'buys' if order['side'] == 'long' else 'sells'} already today (limit {cap} a day)"
     if config.COINDCX_LIVE_BTC_FILTER == "so_far":
         move = btc_move(now)
         if move is None or abs(move) > 1.5:
@@ -1217,22 +1226,22 @@ def closed_outside(order, now, candles=None):
     return None if hit else float(bars[-1][4])
 
 
-_FILLS = {}
+_FILLS = {"ex": None, "now": None, "rows": []}
 
 
 def exchange_fills(ex, state, now):
-    """The exchange's fills since the oldest open trade's fill, read once a tick (only when a position is gone)."""
-    key = (id(ex), int(now))
-    if key not in _FILLS:
-        _FILLS.clear()
+    """The exchange's fills since the oldest open trade's fill, read once a tick (only when a position is gone).
+    Cached on the exchange object itself, not id(ex): a new exchange can reuse a freed one's id (CI, 6 Dec)."""
+    if _FILLS["ex"] is not ex or _FILLS["now"] != int(now):
         since = min((int(o["fill_ts"]) for o in state["orders"].values() if o["status"] == "open" and o.get("fill_ts")),
                     default=int(now) - DAY)
         try:
-            _FILLS[key] = ex.fills(since - 120, int(now)) if hasattr(ex, "fills") else []
+            rows = ex.fills(since - 120, int(now)) if hasattr(ex, "fills") else []
         except Exception as error:  # noqa: BLE001 - no fills: the 1m candles / stop, as before
             print(f"coindcx live: fills unavailable: {str(error)[:120]}")
-            _FILLS[key] = []
-    return _FILLS[key]
+            rows = []
+        _FILLS.update(ex=ex, now=int(now), rows=rows)
+    return _FILLS["rows"]
 
 
 def manage(state, ex, now, positions, open_ids, candles=minute_candles):
