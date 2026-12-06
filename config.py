@@ -810,6 +810,12 @@ COINDCX_LIVE_TL_TRAIL_STEP_R = COINDCX_DEMO_TRAIL_STEP_R
 COINDCX_LIVE_TL_TRAIL_GAP_R = COINDCX_DEMO_TRAIL_GAP_R
 COINDCX_LIVE_TL_SHIFT_AT_R = COINDCX_DEMO_SHIFT_AT_R
 COINDCX_LIVE_TL_SHIFT_TO_R = COINDCX_DEMO_SHIFT_TO_R
+# Risk a trade per strategy (lakky, 2026-12-06: "fix the whole interface as it only shows or works on the single
+# strategy"): USDT lost at the stop for the TL trades (breaks, touches), the 1D fibs and the with-trend TL setup.
+# 0 = COINDCX_LIVE_RISK. The kill switch stays COINDCX_LIVE_MAX_DRAWDOWN_R x COINDCX_LIVE_RISK.
+COINDCX_LIVE_TL_RISK = env_float("VICTUS_COINDCX_LIVE_TL_RISK", 0.0)
+COINDCX_LIVE_FIB_RISK = env_float("VICTUS_COINDCX_LIVE_FIB_RISK", 0.0)
+COINDCX_LIVE_TREND_RISK = env_float("VICTUS_COINDCX_LIVE_TREND_RISK", 0.0)
 # Delta-listed coins trade on Delta India (lakky, 2026-11-15: lower fees) once DELTA_API_KEY /
 # DELTA_API_SECRET reach the bot; VICTUS_LIVE_DELTA=0 keeps everything on CoinDCX.
 LIVE_DELTA = env_flag("VICTUS_LIVE_DELTA", True)

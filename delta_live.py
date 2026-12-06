@@ -22,6 +22,7 @@ import json
 import os
 import time
 import urllib.parse
+from datetime import datetime
 
 import requests
 
@@ -54,7 +55,7 @@ class Delta:
         self.by_id = {}             # product id -> symbol
 
     # ------------------------------------------------------------ http
-    def call(self, method, path, body=None, query=None, auth=True):
+    def call(self, method, path, body=None, query=None, auth=True, whole=False):
         qs = ("?" + "&".join(f"{k}={urllib.parse.quote_plus(str(v))}" for k, v in query.items())) if query else ""
         raw = json.dumps(body, separators=(",", ":")) if body is not None else ""
         headers = {"Content-Type": "application/json", "User-Agent": "victus-live-bot"}
@@ -69,7 +70,7 @@ class Delta:
             got = {}
         if r.status_code >= 400 or got.get("success") is False:
             raise RuntimeError(f"Delta {method} {path}: HTTP {r.status_code} {json.dumps(got.get('error') or r.text)[:200]}")
-        return got.get("result")
+        return got if whole else got.get("result")
 
     def product(self, symbol):
         if symbol not in self.products:
@@ -156,6 +157,30 @@ class Delta:
 
     def exit(self, pair):
         return self.close(pair)
+
+    def fills(self, since, until):
+        """Every fill from `since` (epoch seconds) as {pair, side, price, qty in coins, ts}, newest pages first
+        (/v2/fills, the journal's Delta import), at most 20 pages of 100."""
+        out, after = [], None
+        for _ in range(20):
+            query = {"page_size": 100, "start_time": int(since) * 1_000_000, "end_time": int(until) * 1_000_000}
+            if after:
+                query["after"] = after
+            got = self.call("GET", "/v2/fills", query=query, whole=True) or {}
+            rows = got.get("result") or []
+            for x in rows:
+                try:
+                    sym = x.get("product_symbol") or self.by_id.get(int(x["product_id"]))
+                    cv = float(self.product(sym)["contract_value"])
+                    ts = datetime.fromisoformat(str(x["created_at"]).replace("Z", "+00:00")).timestamp()
+                    out.append({"pair": pair_for(sym), "side": str(x["side"]).lower(), "price": float(x["price"]),
+                                "qty": abs(float(x["size"])) * cv, "ts": int(ts)})
+                except (KeyError, TypeError, ValueError, RuntimeError):
+                    continue
+            after = (got.get("meta") or {}).get("after")
+            if not after or not rows:
+                break
+        return out
 
     def close(self, pair):
         """Market-close the whole position and drop its stops (self-test and manual use)."""
