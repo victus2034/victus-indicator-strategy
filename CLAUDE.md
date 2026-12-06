@@ -674,5 +674,23 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   trend also skipped a touch for good. Now a fetch error reads as unknown: a break trades on the old break exits, and a
   touch is not stored and is asked again next tick while the alert is fresh (`COINDCX_LIVE_MAX_ALERT_AGE`).
   `tests/test_weekly_audit_2026_12_06.py`.
+- **Live bot settings from the journal (2026-12-06, lakky: "add an option in settings to change the auto trade settings
+  from journal itself ... increase or decrease amount size or sometimes i want it to increase sl").** The journal's
+  Settings → Auto trade writes `bot_settings.json` (`{"version", "at", "settings": {journal key: value}}`) to
+  trading-journal; `coindcx-live.yml` copies it next to the state and `coindcx_live.apply_settings` puts each value over
+  config.py **and the GitHub variables** for that tick. `coindcx_live.SETTINGS` = journal key -> config name + limits
+  (mirrored in the journal as `BOT_LIMITS`: change both). A value outside its limits, of the wrong kind or unknown is not
+  used (`state["settings"]["bad"]`, one warn line); an unreadable file is used for nothing; a setup's exits that do not
+  fit (shift-to < shift-at < target) keep the bot's own. Exits are stored on every order when placed (TL trades too now,
+  `tl_rules`, the demo's by default), so a change never touches an open trade. The state carries what the bot runs
+  with (`config`), what came from the file (`settings`) and the kill switch (`kill`: down / limit / from / tripped).
+  New: `COINDCX_LIVE_BREAKS` (TL breaks on/off) and `COINDCX_LIVE_KILL_FROM` (the journal's "Restart kill switch":
+  only trades closed since then count). `tests/test_live_journal_settings.py`.
+- **A position closed outside the bot is booked at its price (2026-12-06).** All 11 with-trend shorts closed together
+  on 5 Dec 18:53 IST, each in profit (+0.06R to +0.62R, ~+6.45 USDT); the bot booked each as its full stop (-1R,
+  -20.14 USDT), the kill switch tripped (23.77 of 15) and every alert after was skipped. Now `closed_outside` reads
+  Bitunix 1m candles since the last check: stop traded = the stop as before; not = the last close, exit
+  "closed outside the bot"; Bitunix down = asked again for up to 30 min, then the stop. The 5 Dec bookings stay
+  in the state; the journal's Restart kill switch clears their effect.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

@@ -109,7 +109,7 @@ class Place(unittest.TestCase):
                   **dict(HOOKS, price_now=lambda sym: 99.0, daily=lambda *a: bodies((100.2, 100.3))))
         o = next(iter(s["orders"].values()))
         self.assertEqual(o["tgt_r"], config.COINDCX_DEMO_TARGET_R)
-        self.assertNotIn("rules", o)
+        self.assertEqual(o["rules"], live.tl_rules())  # the demo's TL exits, kept on the order since 6 Dec
 
 
 class Manage(unittest.TestCase):
