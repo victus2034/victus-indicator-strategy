@@ -71,7 +71,7 @@ import json
 import math
 import os
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -145,6 +145,30 @@ class CoinDCX:
         """Close the whole position at market."""
         return self.post("/exchange/v1/derivatives/futures/positions/exit", {"id": position_id})
 
+    def fills(self, since, until):
+        """Every futures fill from `since` to `until` (epoch seconds) as {pair, side, price, qty, ts}: the
+        endpoint and paging of the journal's CoinDCX import (tools/coindcx-import.mjs), 6-day windows
+        (to_date is read as the start of that day, so a window ends the day after)."""
+        out, day = [], timedelta(days=1)
+        start = datetime.fromtimestamp(since, scanner.IST).date()
+        end = datetime.fromtimestamp(until, scanner.IST).date() + day
+        while start < end:
+            to = min(start + 6 * day, end)
+            for page in range(1, 21):
+                got = self.post("/exchange/v1/derivatives/futures/trades", {
+                    "from_date": start.isoformat(), "to_date": to.isoformat(), "page": str(page), "size": "100",
+                    "margin_currency_short_name": [config.COINDCX_LIVE_MARGIN_CCY]})
+                rows = got if isinstance(got, list) else next(
+                    (got.get(k) for k in ("trades", "data") if isinstance(got, dict) and isinstance(got.get(k), list)), [])
+                for x in rows:
+                    f = cdx_fill(x)
+                    if f and since <= f["ts"] <= until + DAY:
+                        out.append(f)
+                if len(rows) < 100:
+                    break
+            start = to
+        return out
+
     def set_stop(self, position_id, stop):
         try:        # 422 "No open orders found" when there is no stop yet: that used to stop the stop going in
             self.post("/exchange/v1/derivatives/futures/positions/cancel_all_open_orders_for_position", {"id": position_id})
@@ -153,6 +177,20 @@ class CoinDCX:
                 raise
         return self.post("/exchange/v1/derivatives/futures/positions/create_tpsl", {
             "id": position_id, "stop_loss": {"stop_price": stop, "order_type": "stop_market"}})
+
+
+def cdx_fill(x):
+    """One CoinDCX fill as {pair, side, price, qty, ts}, or None (the journal's cdxFill)."""
+    try:
+        t = x.get("timestamp", x.get("created_at"))
+        ms = float(t) if not isinstance(t, str) or t.replace(".", "", 1).isdigit() else \
+            datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp() * 1000
+        price, qty, side = float(x["price"]), abs(float(x["quantity"])), str(x.get("side", "")).lower()
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+    if ms < 1e12 or not price > 0 or not qty > 0 or side not in ("buy", "sell") or not x.get("pair"):
+        return None
+    return {"pair": str(x["pair"]), "side": side, "price": price, "qty": qty, "ts": int(ms / 1000)}
 
 
 class Router:
@@ -184,6 +222,15 @@ class Router:
 
     def exit(self, position_id):
         return self.venue(position_id).exit(position_id)
+
+    def fills(self, since, until):
+        out = []
+        for venue in (self.dcx, self.delta):
+            try:
+                out += venue.fills(since, until)
+            except Exception as error:  # noqa: BLE001 - one venue's history down: the other still books
+                print(f"coindcx live: fills unavailable ({str(error)[:120]})")
+        return out
 
 
 def venue_pair(symbol):
@@ -225,6 +272,9 @@ class DryRun:
     def exit(self, position_id):
         print(f"coindcx live DRY RUN: exit {position_id} at market")
 
+    def fills(self, since, until):
+        return []
+
 
 # ---------------------------------------------------------------- settings from the journal
 
@@ -248,6 +298,10 @@ SETTINGS = {
     "maxOpen": ("COINDCX_LIVE_MAX_OPEN", INT, 0, 50),               # 0 = no cap
     "killR": ("COINDCX_LIVE_MAX_DRAWDOWN_R", NUM, 0.0, 100.0),      # 0 = off
     "killFrom": ("COINDCX_LIVE_KILL_FROM", TS, 0, 0),
+    # risk a trade per strategy (0 = "risk" above)
+    "tlRisk": ("COINDCX_LIVE_TL_RISK", NUM, 0.0, 25.0),
+    "fibRisk": ("COINDCX_LIVE_FIB_RISK", NUM, 0.0, 25.0),
+    "trendRisk": ("COINDCX_LIVE_TREND_RISK", NUM, 0.0, 25.0),
     # setups
     "breaks": ("COINDCX_LIVE_BREAKS", BOOL),
     "touches": ("COINDCX_LIVE_TOUCHES", BOOL),
@@ -755,6 +809,18 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     return submit(state, ex, order, head, float(plan["entry"]), broken, now, daily, price_now)
 
 
+def setup_of(order):
+    """Which of the bot's strategies an order belongs to: "trend" (TL with the BTC trend), "fib" or "tl"."""
+    return "trend" if order.get("setup") == "trend" else "fib" if order.get("kind") == "fib" else "tl"
+
+
+def setup_risk(order):
+    """USDT a trade of this strategy loses at its stop: its own risk from the journal, else COINDCX_LIVE_RISK."""
+    own = {"trend": config.COINDCX_LIVE_TREND_RISK, "fib": config.COINDCX_LIVE_FIB_RISK,
+           "tl": config.COINDCX_LIVE_TL_RISK}[setup_of(order)]
+    return own if own > 0 else config.COINDCX_LIVE_RISK
+
+
 def alert_sl(plan):
     """The alert's own stop as a float, or None when the record has no usable one."""
     try:
@@ -882,7 +948,7 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
             note(state, f"⏭️ {head} skipped: {order['reason']}", now)
             return order
         ins = ex.instrument(pair)
-        qty, risk = quantity(entry, sl, ins)
+        qty, risk = quantity(entry, sl, ins, setup_risk(order))
         if not qty:
             order.update(status="skipped", reason=risk)
             note(state, f"⏭️ {head} skipped: {risk}", now)
@@ -1055,6 +1121,80 @@ EXIT_RETRY_SECONDS = 300     # a market exit is sent again only if the position 
 OUTSIDE_WAIT_SECONDS = 1800  # no 1m prices for a gone trade this long: booked at its stop, as before 6 Dec
 
 
+FILL_SLACK_SECONDS = 900      # a closing fill counts up to this long after the bot booked the trade
+REBOOK_EVERY_SECONDS = 1800   # trades whose closing fill was not found are asked again this often
+REBOOK_TRIES = 5
+
+
+def closing_price(order, fills, until):
+    """The price the exchange closed this trade at: the average of the closing-side fills of its pair from
+    its fill to `until`, oldest first, up to its size. None when they cover less than half of it."""
+    side = "buy" if order["side"] == "short" else "sell"
+    start = int(order.get("fill_ts") or order.get("placed_ts") or 0) - 120
+    want, got, value = float(order.get("qty") or 0), 0.0, 0.0
+    if not want:
+        return None
+    for f in sorted((f for f in fills if f["pair"] == order["pair"] and f["side"] == side and start <= f["ts"] <= until),
+                    key=lambda f: f["ts"]):
+        got, value = got + f["qty"], value + f["qty"] * f["price"]
+        if got >= want * 0.999:
+            break
+    return round(value / got, 10) if got >= want * 0.5 else None
+
+
+def why_closed(order, price):
+    """"SL" when the exchange closed at (or past) the trade's stop, give or take 0.3% of slippage, else
+    "closed outside the bot" (by hand, or by the exchange before the stop)."""
+    stop = stop_level(order)
+    past = price <= stop * 1.003 if order["side"] == "long" else price >= stop * 0.997
+    return "SL" if past else "closed outside the bot"
+
+
+def book_at(order, price):
+    """R and money of a closed trade at `price`, fees off (as every exit the bot books)."""
+    r = demo.move_r(order, price) - config.COINDCX_DEMO_ROUND_TRIP_COST_PCT / order["stop_pct"]
+    return round(r, 3), round(order["risk"] * r, 4)
+
+
+def rebook_closed(state, ex, now):
+    """Closed trades booked without the exchange's own closing price (before 6 Dec every gone position was booked
+    at its full stop) get it now: R, money and the realized total move to what the exchange filled.
+
+    lakky, 2026-12-06: "Fix that -23usd". 14 of the 18 CoinDCX trades from 14 Nov to 5 Dec had closed above
+    their stop (the 11 with-trend shorts of 5 Dec all in profit), yet were booked at -1R: realized -23.77
+    USDT where the exchange's fills make it about +7.7. The kill switch counts only trades closed since its
+    restart, so a rebooked old trade changes no trading."""
+    todo = [o for o in state["orders"].values()
+            if o.get("status") == "closed" and o.get("fill_ts") and o.get("r") is not None and o.get("booked") != "fill"
+            and o.get("qty") and o.get("rebook_tries", 0) < REBOOK_TRIES and now - int(o.get("exit_ts") or now) < 60 * DAY]
+    if not todo or now - int(state.get("rebook_at") or 0) < REBOOK_EVERY_SECONDS:
+        return 0
+    state["rebook_at"] = int(now)
+    try:
+        fills = ex.fills(min(int(o["fill_ts"]) for o in todo) - 120, int(now))
+    except Exception as error:  # noqa: BLE001 - asked again in half an hour
+        print(f"coindcx live: closing fills unavailable: {str(error)[:120]}")
+        return 0
+    done = 0
+    for o in sorted(todo, key=lambda o: o["exit_ts"]):
+        price = closing_price(o, fills, int(o["exit_ts"]) + FILL_SLACK_SECONDS)
+        if price is None:
+            o["rebook_tries"] = o.get("rebook_tries", 0) + 1
+            continue
+        r, money = book_at(o, price)
+        was_r, was = o["r"], float(o.get("pnl") or 0)
+        state["realized"] = round(state["realized"] + money - was, 4)
+        o.update(exit_price=price, r=r, pnl=money, booked="fill", booked_was=[was_r, was])
+        if o.get("exit_why") in (None, "SL"):
+            o["exit_why"] = why_closed(o, price)
+        o.pop("rebook_tries", None)
+        done += 1
+        if abs(money - was) >= 0.005:
+            note(state, f"🔁 {head_of(o)} re-booked at the exchange's close {scanner.price_text(price)}: "
+                        f"{was_r:+.2f}R → {r:+.2f}R ({money - was:+.2f} USDT) · total {state['realized']:+.2f}", now)
+    return done
+
+
 def closed_outside(order, now, candles=None):
     """How a position that is gone closed, from Bitunix 1m candles since the last minute the bot checked:
     None = its stop traded (booked at the stop), a price = the stop never traded, so it was closed some other
@@ -1075,6 +1215,24 @@ def closed_outside(order, now, candles=None):
     stop = stop_level(order)
     hit = (min(c[3] for c in bars) <= stop) if order["side"] == "long" else (max(c[2] for c in bars) >= stop)
     return None if hit else float(bars[-1][4])
+
+
+_FILLS = {}
+
+
+def exchange_fills(ex, state, now):
+    """The exchange's fills since the oldest open trade's fill, read once a tick (only when a position is gone)."""
+    key = (id(ex), int(now))
+    if key not in _FILLS:
+        _FILLS.clear()
+        since = min((int(o["fill_ts"]) for o in state["orders"].values() if o["status"] == "open" and o.get("fill_ts")),
+                    default=int(now) - DAY)
+        try:
+            _FILLS[key] = ex.fills(since - 120, int(now)) if hasattr(ex, "fills") else []
+        except Exception as error:  # noqa: BLE001 - no fills: the 1m candles / stop, as before
+            print(f"coindcx live: fills unavailable: {str(error)[:120]}")
+            _FILLS[key] = []
+    return _FILLS[key]
 
 
 def manage(state, ex, now, positions, open_ids, candles=minute_candles):
@@ -1126,6 +1284,9 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                 if not seen_gone(o, now):
                     continue
                 outside = None
+                filled = closing_price(o, exchange_fills(ex, state, now), now) if o.get("fill_ts") else None
+                if filled is not None:           # the exchange's own closing fill: the real exit, whatever closed it
+                    o.update(exit_price=filled, booked="fill", stop_why=o.get("stop_why") or why_closed(o, filled))
                 if not o.get("exit_price"):
                     outside = closed_outside(o, now, candles)
                     if outside is False:
@@ -1378,6 +1539,7 @@ def run_tick(now=None, dry_run=False, remote=False):
                     f"{state['realized']:+.2f} so far)", now)
     ex = drop_dead_delta(state, ex, now)
     tick(state, ex, remote_records() if remote else demo.load_records(), now)
+    rebook_closed(state, ex, now)       # past trades at the exchange's own closing price (2026-12-06)
     note_kill(state)
     if not dry_run:
         post(state)

@@ -697,5 +697,16 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   sat with no stop (only a warn line, not posted by default). Now the first stop's refusal, or an open trade with no
   stop whose last 1m close is past the SL, closes at market like a passed moved stop; the ENTRY line goes out before
   the stop is sent. `tests/test_coindcx_live.py::FirstStopPassed`.
+- **Closed trades are booked at the exchange's own fills (2026-12-06, lakky: "Fix that -23usd").** The bot's realized
+  read -23.77 USDT while the exchange fills (journal's CoinDCX import) gave about +7.70: 14 of 18 CoinDCX trades closed
+  above their stop. Now a gone position is booked at the average price of its closing fills (`closing_price`:
+  `CoinDCX.fills` = `/exchange/v1/derivatives/futures/trades`, `Delta.fills` = `/v2/fills`; at least half the qty,
+  opposite side, from the fill on), then Bitunix 1m as before. `rebook_closed` (every `REBOOK_EVERY_SECONDS`, up to
+  `REBOOK_TRIES` per trade, 60 days back) re-books closed trades not yet booked from fills, moves `realized` by the
+  difference, keeps the old booking in `booked_was` and posts nothing (one 🔁 run-log line). The kill switch's restart
+  (`killFrom`) keeps trades closed before it out either way. **Risk per strategy**: `COINDCX_LIVE_TL_RISK` /
+  `_FIB_RISK` / `_TREND_RISK` (journal `tlRisk` / `fibRisk` / `trendRisk`, 0 = `COINDCX_LIVE_RISK`) size each order by
+  its setup (`setup_of`, `setup_risk`); the kill switch limit stays killR x `COINDCX_LIVE_RISK`.
+  `tests/test_live_real_exits.py`. The repo is public: never put real fills in a test.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
