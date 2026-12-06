@@ -669,5 +669,10 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   takes the newest version that has a wheel. Same in trading-journal's bot workflows. `coindcx_live.py --self-test SYMBOL`
   (trading-journal `coindcx-self-test.yml`, AWS runner) does one real smallest-size CoinDCX round trip: buy, stop 5%,
   stop 3%, exit; it reads the stop back from the position (`stop_loss_trigger`) - CoinDCX never lists TP/SL orders as open.
+- **BTC trend unknown (weekly audit, 2026-12-06).** In the with-trend setup, a BTC 4h fetch that raised (Bitunix down)
+  escaped `place`, and the tick booked the alert as "alert unreadable" - top-30 TL breaks were lost too. An unknown
+  trend also skipped a touch for good. Now a fetch error reads as unknown: a break trades on the old break exits, and a
+  touch is not stored and is asked again next tick while the alert is fresh (`COINDCX_LIVE_MAX_ALERT_AGE`).
+  `tests/test_weekly_audit_2026_12_06.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
