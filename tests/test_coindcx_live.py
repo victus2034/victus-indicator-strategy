@@ -288,6 +288,45 @@ class PassedStop(unittest.TestCase):
         self.assertEqual(self.ex.exits, [])
 
 
+class FirstStopPassed(unittest.TestCase):
+    """Gemini audit check (2026-12-06): a fill whose stop price had already traded by the next tick was
+    refused by the exchange ("Trigger price ..."); the bot raised every tick and the position sat with no stop."""
+
+    def setUp(self):
+        self.s, self.ex, self.o = StopMoves.open_order(StopMoves())
+        self.o.update(status="pending", exchange_id="e1")
+        del self.o["position_id"]
+        self.ex.pos["B-BTC_USDT"].pop("stop_loss_trigger")
+
+    def refuse(self, pid, stop):
+        raise RuntimeError("CoinDCX create_tpsl: HTTP 422 Trigger price should be greater than the current price")
+
+    def test_first_stop_refused_closes_at_market(self):
+        self.ex.set_stop = self.refuse
+        live.tick(self.s, self.ex, [], NOW, candles=lambda *a: [])
+        self.assertEqual(self.ex.exits, ["p1"])
+        self.assertEqual(self.s["events"][0]["kind"], "entry")
+        del self.ex.pos["B-BTC_USDT"]
+        live.tick(self.s, self.ex, [], NOW + 120, candles=lambda *a: [])
+        live.tick(self.s, self.ex, [], NOW + 240, candles=lambda *a: [])
+        self.assertEqual(self.o["status"], "closed")
+        self.assertIn("market exit", self.o["exit_why"])
+
+    def test_open_trade_with_no_stop_past_the_sl_closes(self):
+        self.o.update(status="open", position_id="p1", tick=0.1)     # stop never went in, price now past it
+        bars = [[NOW - 60, 120, 121, 119, 120.5]]
+        live.tick(self.s, self.ex, [], NOW, candles=lambda sym, a, b: [c for c in bars if a <= c[0] < b])
+        self.assertEqual(self.ex.exits, ["p1"])
+        self.assertEqual(self.ex.stops, [])
+
+    def test_first_stop_other_error_does_not_close(self):
+        def broke(pid, stop):
+            raise RuntimeError("CoinDCX create_tpsl: HTTP 500")
+        self.ex.set_stop = broke
+        live.tick(self.s, self.ex, [], NOW, candles=lambda *a: [])
+        self.assertEqual(self.ex.exits, [])
+
+
 class Safety(unittest.TestCase):
     def test_leverage_keeps_liquidation_past_the_stop(self):
         ex, s = FakeExchange(), state()
