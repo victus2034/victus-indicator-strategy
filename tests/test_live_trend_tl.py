@@ -25,9 +25,24 @@ def btc(step=0.01, n=80):
     return out
 
 
-def hooks(btc_rows):
+def btc4h(step=0.004, n=80):
+    """BTC 4h candles closed by NOW, each close `step` above the last."""
+    out, p = [], 100.0
+    for i in range(n):
+        ts = NOW - NOW % (4 * 3600) - (n - i) * 4 * 3600
+        c = p * (1 + step)
+        out.append([ts, p, max(p, c) * 1.001, min(p, c) * 0.999, c])
+        p = c
+    return out
+
+
+def hooks(btc_rows, step=None):
+    """BTC daily rows for the BTC day, and 4h rows trending the same way (step from the daily rows)."""
+    if step is None:
+        step = 0.004 if btc_rows[-1][4] > btc_rows[0][4] * 1.01 else -0.004 if btc_rows[-1][4] < btc_rows[0][4] * 0.99 else 0.0
     return {"daily": lambda sym, now: btc_rows if sym == "BTCUSD" else daily(),
-            "price_now": lambda sym: 100.5, "btc_move": lambda now: 0.0, "btc_at": lambda ts: 0.0}
+            "price_now": lambda sym: 100.5, "btc_move": lambda now: 0.0, "btc_at": lambda ts: 0.0,
+            "btc_4h": lambda now: btc4h(step)}
 
 
 UP, DOWN = hooks(btc(0.01)), hooks(btc(-0.01))
@@ -61,6 +76,40 @@ class Bias(unittest.TestCase):
         crash = rows[:-1] + [[rows[-1][0], rows[-1][1], rows[-1][1], 50.0, 50.0]]    # today's candle: not yet closed
         day = NOW - NOW % DAY
         self.assertEqual(live.btc_bias(crash + [[day, 50, 51, 10, 10]], NOW), live.btc_bias(crash, NOW))
+
+
+class FourHour(unittest.TestCase):
+    """lakky, 2026-12-05, "go with 4h": the setup reads the BTC trend off 4h candles closed by the alert."""
+
+    def test_default_is_4h(self):
+        self.assertEqual(config.COINDCX_LIVE_TREND_TF, "4h")
+
+    def test_4h_calc_is_the_day_calc_on_4h_candles(self):
+        self.assertEqual(live.btc_trend(btc4h(0.004), NOW, 4 * 3600), "bull")
+        self.assertEqual(live.btc_trend(btc4h(-0.004), NOW, 4 * 3600), "bear")
+        self.assertEqual(live.btc_trend(btc4h(0.0), NOW, 4 * 3600), "side")
+        rows = btc(0.01)
+        day = NOW - NOW % DAY
+        self.assertEqual(live.btc_trend(rows, day, DAY), live.btc_bias(rows, NOW))
+
+    def test_only_4h_candles_closed_by_the_alert_count(self):
+        rows = btc4h(0.004)
+        ts = rows[-1][0] + 4 * 3600                                   # the last candle closed at the alert
+        crash = rows + [[ts, rows[-1][4], rows[-1][4], 1.0, 1.0]]     # forming at the alert: not read
+        self.assertEqual(live.btc_trend(crash, ts, 4 * 3600), "bull")
+        self.assertEqual(live.btc_trend(crash, ts + 4 * 3600, 4 * 3600), "bear")
+
+    def test_bot_reads_no_4h_candle_still_open_at_the_alert(self):
+        rows = btc4h(0.004)
+        ts = rows[-1][0] + 4 * 3600 + 600                             # 10 min into the next 4h candle
+        crash = rows + [[rows[-1][0] + 4 * 3600, rows[-1][4], rows[-1][4], 1.0, 1.0]]
+        self.assertEqual(live.btc_trend_at(ts, ts + 3600, lambda s, n: [], lambda now: crash), "bull")
+
+    def test_bot_uses_4h_and_1d_switches_back(self):
+        mixed = hooks(btc(0.01), step=-0.004)                         # BTC day bull, 4h bear
+        self.assertEqual(live.btc_trend_at(NOW, NOW, mixed["daily"], mixed["btc_4h"]), "bear")
+        with patch.object(config, "COINDCX_LIVE_TREND_TF", "1d"):
+            self.assertEqual(live.btc_trend_at(NOW, NOW, mixed["daily"], mixed["btc_4h"]), "bull")
 
 
 class Pick(unittest.TestCase):
@@ -106,7 +155,7 @@ class Place(unittest.TestCase):
             r = record(symbol="SOLUSD", side=side)
             live.tick(s, ex, [r], NOW, **hk)
             self.assertEqual(ex.orders, [])
-            self.assertIn("not with the BTC day trend", s["orders"][r["id"]]["reason"])
+            self.assertIn("not with the BTC trend (BTC 4h", s["orders"][r["id"]]["reason"])
 
     def test_break_with_trend_gets_the_trend_exits(self):
         s, ex = state(), FakeExchange()
@@ -123,7 +172,7 @@ class Place(unittest.TestCase):
         live.tick(s, ex, [r], NOW, **DOWN)
         o = s["orders"][r["id"]]
         self.assertEqual(ex.orders[0]["type"], "market_order")
-        self.assertNotIn("rules", o)                                        # the demo exits (0.25R trail, +0.75R shift)
+        self.assertEqual(o["rules"], live.tl_rules())  # the demo's TL exits, kept on the order since 6 Dec
         self.assertEqual(live.head_of(o), "SOL TL BR BUY")
 
     def test_one_trade_per_coin_across_both(self):

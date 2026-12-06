@@ -29,7 +29,7 @@ def bodies(*pairs):
 
 DAILY = bodies((98.6, 98.9), (99.6, 99.5))        # 99.5 is 0.5% under 100 (too close), 98.6 is 1.4%: the stop
 HOOKS = {"daily": lambda sym, now: DAILY, "price_now": lambda sym: 100.8, "btc_move": lambda now: 0.0,
-         "btc_at": lambda ts: 0.4}
+         "btc_at": lambda ts: 0.4, "btc_4h": lambda now: []}
 
 
 def bars_from(rows):
@@ -109,7 +109,7 @@ class Place(unittest.TestCase):
                   **dict(HOOKS, price_now=lambda sym: 99.0, daily=lambda *a: bodies((100.2, 100.3))))
         o = next(iter(s["orders"].values()))
         self.assertEqual(o["tgt_r"], config.COINDCX_DEMO_TARGET_R)
-        self.assertNotIn("rules", o)
+        self.assertEqual(o["rules"], live.tl_rules())  # the demo's TL exits, kept on the order since 6 Dec
 
 
 class Manage(unittest.TestCase):

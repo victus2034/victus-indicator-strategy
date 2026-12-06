@@ -645,6 +645,11 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   fails is skipped; one trade per coin across both. `VICTUS_COINDCX_LIVE_TREND_TL=0` = off. Replay
   (`research/tl_with_trend_backtest.py`, part `tl-with-trend`): journal's alerts Jun-Dec +0.19R, Sep 1-now +0.16R, Jan 2025-now
   +0.00R / +0.11% a trade - lakky's call. `tests/test_live_trend_tl.py`.
+- **With-trend setup reads BTC's 4h trend (2026-12-05, lakky: "go with 4h").** `coindcx_live.btc_trend_at`: the BTC day's
+  calc (EMA20, ATR14, 5-candle slope, 0.75 ATR) on Bitunix BTC 4h candles closed by the alert (`btc_trend`), not the day
+  fixed at 00:00 UTC; `order["btc_tf"]` says which. The day label was audited correct but slow (bear ~6 days after a 10%
+  top, bull ~11 after a bottom). Replay (`research/btc_trend_audit.py`, part `btc-trend`): Jan 2025 - now 4h +0.16R vs
+  day +0.00R a trade, 8 of 8 quarters up. `VICTUS_COINDCX_LIVE_TREND_TF=1d` = the day. The journal's BTC day filter is unchanged.
 - **Delta down = CoinDCX only (2026-11-25, Delta: API keys take India IPs only).** Delta removed the runner's
   IP (52.64.195.76, Australia) from both keys, so every tick's account read failed (HTTP 401
   `ip_not_whitelisted_for_api_key`) and the bot traded nothing, CoinDCX included. Now `coindcx_live.drop_dead_delta`
@@ -664,5 +669,44 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   takes the newest version that has a wheel. Same in trading-journal's bot workflows. `coindcx_live.py --self-test SYMBOL`
   (trading-journal `coindcx-self-test.yml`, AWS runner) does one real smallest-size CoinDCX round trip: buy, stop 5%,
   stop 3%, exit; it reads the stop back from the position (`stop_loss_trigger`) - CoinDCX never lists TP/SL orders as open.
+- **BTC trend unknown (weekly audit, 2026-12-06).** In the with-trend setup, a BTC 4h fetch that raised (Bitunix down)
+  escaped `place`, and the tick booked the alert as "alert unreadable" - top-30 TL breaks were lost too. An unknown
+  trend also skipped a touch for good. Now a fetch error reads as unknown: a break trades on the old break exits, and a
+  touch is not stored and is asked again next tick while the alert is fresh (`COINDCX_LIVE_MAX_ALERT_AGE`).
+  `tests/test_weekly_audit_2026_12_06.py`.
+- **Live bot settings from the journal (2026-12-06, lakky: "add an option in settings to change the auto trade settings
+  from journal itself ... increase or decrease amount size or sometimes i want it to increase sl").** The journal's
+  Settings → Auto trade writes `bot_settings.json` (`{"version", "at", "settings": {journal key: value}}`) to
+  trading-journal; `coindcx-live.yml` copies it next to the state and `coindcx_live.apply_settings` puts each value over
+  config.py **and the GitHub variables** for that tick. `coindcx_live.SETTINGS` = journal key -> config name + limits
+  (mirrored in the journal as `BOT_LIMITS`: change both). A value outside its limits, of the wrong kind or unknown is not
+  used (`state["settings"]["bad"]`, one warn line); an unreadable file is used for nothing; a setup's exits that do not
+  fit (shift-to < shift-at < target) keep the bot's own. Exits are stored on every order when placed (TL trades too now,
+  `tl_rules`, the demo's by default), so a change never touches an open trade. The state carries what the bot runs
+  with (`config`), what came from the file (`settings`) and the kill switch (`kill`: down / limit / from / tripped).
+  New: `COINDCX_LIVE_BREAKS` (TL breaks on/off) and `COINDCX_LIVE_KILL_FROM` (the journal's "Restart kill switch":
+  only trades closed since then count). `tests/test_live_journal_settings.py`.
+- **A position closed outside the bot is booked at its price (2026-12-06).** All 11 with-trend shorts closed together
+  on 5 Dec 18:53 IST, each in profit (+0.06R to +0.62R, ~+6.45 USDT); the bot booked each as its full stop (-1R,
+  -20.14 USDT), the kill switch tripped (23.77 of 15) and every alert after was skipped. Now `closed_outside` reads
+  Bitunix 1m candles since the last check: stop traded = the stop as before; not = the last close, exit
+  "closed outside the bot"; Bitunix down = asked again for up to 30 min, then the stop. The 5 Dec bookings stay
+  in the state; the journal's Restart kill switch clears their effect.
+- **First stop already passed = market exit (2026-12-06, Gemini audit check).** A fill whose stop price traded before
+  the next tick got "Trigger price ..." from the exchange on its first stop; `manage` raised every tick and the position
+  sat with no stop (only a warn line, not posted by default). Now the first stop's refusal, or an open trade with no
+  stop whose last 1m close is past the SL, closes at market like a passed moved stop; the ENTRY line goes out before
+  the stop is sent. `tests/test_coindcx_live.py::FirstStopPassed`.
+- **Closed trades are booked at the exchange's own fills (2026-12-06, lakky: "Fix that -23usd").** The bot's realized
+  read -23.77 USDT while the exchange fills (journal's CoinDCX import) gave about +7.70: 14 of 18 CoinDCX trades closed
+  above their stop. Now a gone position is booked at the average price of its closing fills (`closing_price`:
+  `CoinDCX.fills` = `/exchange/v1/derivatives/futures/trades`, `Delta.fills` = `/v2/fills`; at least half the qty,
+  opposite side, from the fill on), then Bitunix 1m as before. `rebook_closed` (every `REBOOK_EVERY_SECONDS`, up to
+  `REBOOK_TRIES` per trade, 60 days back) re-books closed trades not yet booked from fills, moves `realized` by the
+  difference, keeps the old booking in `booked_was` and posts nothing (one 🔁 run-log line). The kill switch's restart
+  (`killFrom`) keeps trades closed before it out either way. **Risk per strategy**: `COINDCX_LIVE_TL_RISK` /
+  `_FIB_RISK` / `_TREND_RISK` (journal `tlRisk` / `fibRisk` / `trendRisk`, 0 = `COINDCX_LIVE_RISK`) size each order by
+  its setup (`setup_of`, `setup_risk`); the kill switch limit stays killR x `COINDCX_LIVE_RISK`.
+  `tests/test_live_real_exits.py`. The repo is public: never put real fills in a test.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

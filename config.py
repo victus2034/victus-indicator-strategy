@@ -787,6 +787,12 @@ COINDCX_LIVE_FIB_HOLD_DAYS = 20
 # part tl-with-trend, news fills out): journal alerts 1 Jun - 4 Dec +0.19R / +1.98% a trade (207), Sep 1 - now +0.16R,
 # Jan 2025 - now +0.00R / +0.11% (771). VICTUS_COINDCX_LIVE_TREND_TL=0 = off.
 COINDCX_LIVE_TREND_TL = env_flag("VICTUS_COINDCX_LIVE_TREND_TL", True)
+# The BTC trend that setup reads (lakky, 2026-12-05, "go with 4h"): the same calc (EMA20, ATR14, 5-candle slope,
+# 0.75 ATR) on Bitunix BTC 4h candles closed by the alert, not the BTC day fixed at 00:00 UTC. The day label is right
+# but slow (bear ~6 days after a 10% top, bull ~11 after a bottom). Replay (research/btc_trend_audit.py, part
+# btc-trend, news fills out): Jan 2025 - now 4h +0.16R / +1.54% a trade (832) vs day +0.00R / +0.11% (771); Sep 1 -
+# now +0.21R vs +0.16R; 4h positive in 8 of 8 quarters, the day 3 of 8. VICTUS_COINDCX_LIVE_TREND_TF=1d = the day.
+COINDCX_LIVE_TREND_TF = "1d" if os.environ.get("VICTUS_COINDCX_LIVE_TREND_TF", "4h").strip().lower() == "1d" else "4h"
 COINDCX_LIVE_TREND_COINS = tuple(s + "USD" for s in (
     "BTC ETH ZEC SOL HYPE XRP NEAR 1000PEPE BNB DOGE ENA WLD UNI SUI ADA LINK AVAX INJ FIL AAVE TAO "
     "TRUMP ARB PENGU ONDO TRX ASTER ETHFI ETC OP").split())
@@ -796,6 +802,25 @@ COINDCX_LIVE_TREND_TRAIL_STEP_R = 0.5
 COINDCX_LIVE_TREND_TRAIL_GAP_R = 0.5
 COINDCX_LIVE_TREND_SHIFT_AT_R = 1.0
 COINDCX_LIVE_TREND_SHIFT_TO_R = 0.5
+# TL breaks on/off (lakky, 2026-12-06: change the bot's settings from the journal). Off = only the with-trend
+# setup and fibs trade. VICTUS_COINDCX_LIVE_BREAKS=0 = off.
+COINDCX_LIVE_BREAKS = env_flag("VICTUS_COINDCX_LIVE_BREAKS", True)
+# Kill switch restart: only trades closed at or after this time (epoch seconds) count toward the drawdown.
+# 0 = since the bot started. Set from the journal's "Restart kill switch" (bot_settings.json, killFrom).
+COINDCX_LIVE_KILL_FROM = env_float("VICTUS_COINDCX_LIVE_KILL_FROM", 0.0)
+# Exits of the TL trades that are not with-trend (breaks, and touches when on): the demo's unless the journal's
+# bot settings say otherwise. Stored on each order when it is placed, so a change never touches an open trade.
+COINDCX_LIVE_TL_TARGET_R = COINDCX_DEMO_TARGET_R
+COINDCX_LIVE_TL_TRAIL_STEP_R = COINDCX_DEMO_TRAIL_STEP_R
+COINDCX_LIVE_TL_TRAIL_GAP_R = COINDCX_DEMO_TRAIL_GAP_R
+COINDCX_LIVE_TL_SHIFT_AT_R = COINDCX_DEMO_SHIFT_AT_R
+COINDCX_LIVE_TL_SHIFT_TO_R = COINDCX_DEMO_SHIFT_TO_R
+# Risk a trade per strategy (lakky, 2026-12-06: "fix the whole interface as it only shows or works on the single
+# strategy"): USDT lost at the stop for the TL trades (breaks, touches), the 1D fibs and the with-trend TL setup.
+# 0 = COINDCX_LIVE_RISK. The kill switch stays COINDCX_LIVE_MAX_DRAWDOWN_R x COINDCX_LIVE_RISK.
+COINDCX_LIVE_TL_RISK = env_float("VICTUS_COINDCX_LIVE_TL_RISK", 0.0)
+COINDCX_LIVE_FIB_RISK = env_float("VICTUS_COINDCX_LIVE_FIB_RISK", 0.0)
+COINDCX_LIVE_TREND_RISK = env_float("VICTUS_COINDCX_LIVE_TREND_RISK", 0.0)
 # Delta-listed coins trade on Delta India (lakky, 2026-11-15: lower fees) once DELTA_API_KEY /
 # DELTA_API_SECRET reach the bot; VICTUS_LIVE_DELTA=0 keeps everything on CoinDCX.
 LIVE_DELTA = env_flag("VICTUS_LIVE_DELTA", True)

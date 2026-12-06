@@ -50,9 +50,14 @@ What it does every tick:
   2. a filled order gets an exchange stop-market at its stop (create_tpsl)
   3. an open trade's best move is read from Bitunix 1m candles; the journal's walk
      (coindcx_demo.apply_best) moves the stop, and the exchange stop is replaced
-  4. a position that is gone is closed in the state (exit = the stop it had)
+  4. a position that is gone is closed in the state: at the stop it had when Bitunix 1m candles show the
+     stop traded, else at the last close ("closed outside the bot", 2026-12-06)
   5. a limit not filled in COINDCX_DEMO_FILL_DAYS days is cancelled
 Everything that happened is posted to the CoinDCX demo channel, marked LIVE.
+
+Settings: the journal's Settings → Auto trade writes bot_settings.json (trading-journal); each tick puts its
+checked values over config.py and the GitHub variables (apply_settings, SETTINGS has the limits) and writes
+what it runs with to the state ("config", "settings", "kill") for the journal to show.
 
   python coindcx_live.py --tick [--dry-run]
   python coindcx_live.py --report
@@ -66,7 +71,7 @@ import json
 import math
 import os
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -140,6 +145,30 @@ class CoinDCX:
         """Close the whole position at market."""
         return self.post("/exchange/v1/derivatives/futures/positions/exit", {"id": position_id})
 
+    def fills(self, since, until):
+        """Every futures fill from `since` to `until` (epoch seconds) as {pair, side, price, qty, ts}: the
+        endpoint and paging of the journal's CoinDCX import (tools/coindcx-import.mjs), 6-day windows
+        (to_date is read as the start of that day, so a window ends the day after)."""
+        out, day = [], timedelta(days=1)
+        start = datetime.fromtimestamp(since, scanner.IST).date()
+        end = datetime.fromtimestamp(until, scanner.IST).date() + day
+        while start < end:
+            to = min(start + 6 * day, end)
+            for page in range(1, 21):
+                got = self.post("/exchange/v1/derivatives/futures/trades", {
+                    "from_date": start.isoformat(), "to_date": to.isoformat(), "page": str(page), "size": "100",
+                    "margin_currency_short_name": [config.COINDCX_LIVE_MARGIN_CCY]})
+                rows = got if isinstance(got, list) else next(
+                    (got.get(k) for k in ("trades", "data") if isinstance(got, dict) and isinstance(got.get(k), list)), [])
+                for x in rows:
+                    f = cdx_fill(x)
+                    if f and since <= f["ts"] <= until + DAY:
+                        out.append(f)
+                if len(rows) < 100:
+                    break
+            start = to
+        return out
+
     def set_stop(self, position_id, stop):
         try:        # 422 "No open orders found" when there is no stop yet: that used to stop the stop going in
             self.post("/exchange/v1/derivatives/futures/positions/cancel_all_open_orders_for_position", {"id": position_id})
@@ -148,6 +177,20 @@ class CoinDCX:
                 raise
         return self.post("/exchange/v1/derivatives/futures/positions/create_tpsl", {
             "id": position_id, "stop_loss": {"stop_price": stop, "order_type": "stop_market"}})
+
+
+def cdx_fill(x):
+    """One CoinDCX fill as {pair, side, price, qty, ts}, or None (the journal's cdxFill)."""
+    try:
+        t = x.get("timestamp", x.get("created_at"))
+        ms = float(t) if not isinstance(t, str) or t.replace(".", "", 1).isdigit() else \
+            datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp() * 1000
+        price, qty, side = float(x["price"]), abs(float(x["quantity"])), str(x.get("side", "")).lower()
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+    if ms < 1e12 or not price > 0 or not qty > 0 or side not in ("buy", "sell") or not x.get("pair"):
+        return None
+    return {"pair": str(x["pair"]), "side": side, "price": price, "qty": qty, "ts": int(ms / 1000)}
 
 
 class Router:
@@ -179,6 +222,15 @@ class Router:
 
     def exit(self, position_id):
         return self.venue(position_id).exit(position_id)
+
+    def fills(self, since, until):
+        out = []
+        for venue in (self.dcx, self.delta):
+            try:
+                out += venue.fills(since, until)
+            except Exception as error:  # noqa: BLE001 - one venue's history down: the other still books
+                print(f"coindcx live: fills unavailable ({str(error)[:120]})")
+        return out
 
 
 def venue_pair(symbol):
@@ -219,6 +271,185 @@ class DryRun:
 
     def exit(self, position_id):
         print(f"coindcx live DRY RUN: exit {position_id} at market")
+
+    def fills(self, since, until):
+        return []
+
+
+# ---------------------------------------------------------------- settings from the journal
+
+# lakky, 2026-12-06: "add an option in settings to change the auto trade settings from journal itself ... i
+# want it to increase or decrease amount size or sometimes i want it to increase sl". The journal's Settings →
+# Auto trade writes bot_settings.json to the sync repo (trading-journal); coindcx-live.yml copies it next to the
+# state before every tick and the values below are put over config.py / the GitHub variables for that tick.
+#   {"version": 1, "at": "<ISO time saved>", "settings": {"risk": 2, "slGap": 1, ...}}
+# Every value is checked against its limits: one outside them (or of the wrong kind, or unknown) is NOT used -
+# the bot keeps its own value and says so (state["settings"]["bad"], a warn line). An unreadable file is used
+# for nothing. The keys are the journal's (BOT_CFG_DEF in its index.html); the limits are mirrored there as
+# BOT_LIMITS - change both together. Sizing, stops and entries apply to new trades only; exits are stored on
+# each order when it is placed, so an open trade keeps the rules it went in with.
+SETTINGS_FILE = STATE_FILE.with_name(os.getenv("VICTUS_COINDCX_LIVE_SETTINGS_FILE", "bot_settings.json"))
+NUM, INT, BOOL, TS, LEVELS = "num", "int", "bool", "ts", "levels"
+SETTINGS = {
+    # money
+    "risk": ("COINDCX_LIVE_RISK", NUM, 0.1, 25.0),                  # USDT lost at the stop, a trade
+    "maxLev": ("COINDCX_LIVE_MAX_LEVERAGE", INT, 1, 50),
+    "minOrderX": ("COINDCX_LIVE_MIN_ORDER_MAX_X", NUM, 1.0, 10.0),
+    "maxOpen": ("COINDCX_LIVE_MAX_OPEN", INT, 0, 50),               # 0 = no cap
+    "killR": ("COINDCX_LIVE_MAX_DRAWDOWN_R", NUM, 0.0, 100.0),      # 0 = off
+    "killFrom": ("COINDCX_LIVE_KILL_FROM", TS, 0, 0),
+    # risk a trade per strategy (0 = "risk" above)
+    "tlRisk": ("COINDCX_LIVE_TL_RISK", NUM, 0.0, 25.0),
+    "fibRisk": ("COINDCX_LIVE_FIB_RISK", NUM, 0.0, 25.0),
+    "trendRisk": ("COINDCX_LIVE_TREND_RISK", NUM, 0.0, 25.0),
+    # setups
+    "breaks": ("COINDCX_LIVE_BREAKS", BOOL),
+    "touches": ("COINDCX_LIVE_TOUCHES", BOOL),
+    "fib": ("COINDCX_LIVE_FIB", BOOL),
+    "trend": ("COINDCX_LIVE_TREND_TL", BOOL),
+    # TL stops and exits (breaks, touches)
+    "brSl": ("COINDCX_LIVE_BREAK_SL", ("wick_body", "alert")),
+    "slGap": ("COINDCX_LIVE_SL_GAP_PCT", NUM, 0.1, 10.0),
+    "tgt": ("COINDCX_LIVE_TL_TARGET_R", NUM, 0.5, 10.0),
+    "step": ("COINDCX_LIVE_TL_TRAIL_STEP_R", NUM, 0.05, 5.0),
+    "gap": ("COINDCX_LIVE_TL_TRAIL_GAP_R", NUM, 0.05, 5.0),
+    "shAt": ("COINDCX_LIVE_TL_SHIFT_AT_R", NUM, 0.0, 10.0),
+    "shTo": ("COINDCX_LIVE_TL_SHIFT_TO_R", NUM, -0.9, 10.0),
+    "fillDays": ("COINDCX_DEMO_FILL_DAYS", INT, 1, 60),
+    # 1D fib
+    "fibLevels": ("COINDCX_LIVE_FIB_LEVELS", LEVELS),
+    "fibFlat": ("COINDCX_LIVE_FIB_BTC_FLAT_PCT", NUM, 0.1, 20.0),
+    "fibSlGap": ("COINDCX_LIVE_FIB_SL_GAP_PCT", NUM, 0.1, 10.0),
+    "fibEarly": ("COINDCX_LIVE_FIB_EARLY_PCT", NUM, 0.0, 2.0),
+    "fibTgt": ("COINDCX_LIVE_FIB_TARGET_R", NUM, 0.5, 10.0),
+    "fibStep": ("COINDCX_LIVE_FIB_TRAIL_STEP_R", NUM, 0.05, 5.0),
+    "fibGap": ("COINDCX_LIVE_FIB_TRAIL_GAP_R", NUM, 0.05, 5.0),
+    "fibShAt": ("COINDCX_LIVE_FIB_SHIFT_AT_R", NUM, 0.0, 10.0),
+    "fibShTo": ("COINDCX_LIVE_FIB_SHIFT_TO_R", NUM, -0.9, 10.0),
+    "fibHold": ("COINDCX_LIVE_FIB_HOLD_DAYS", INT, 0, 60),          # 0 = no time exit
+    # TL with the BTC trend
+    "trendTf": ("COINDCX_LIVE_TREND_TF", ("4h", "1d")),
+    "trendEarly": ("COINDCX_LIVE_TREND_EARLY_PCT", NUM, 0.0, 2.0),
+    "trendTgt": ("COINDCX_LIVE_TREND_TARGET_R", NUM, 0.5, 10.0),
+    "trendStep": ("COINDCX_LIVE_TREND_TRAIL_STEP_R", NUM, 0.05, 5.0),
+    "trendGap": ("COINDCX_LIVE_TREND_TRAIL_GAP_R", NUM, 0.05, 5.0),
+    "trendShAt": ("COINDCX_LIVE_TREND_SHIFT_AT_R", NUM, 0.0, 10.0),
+    "trendShTo": ("COINDCX_LIVE_TREND_SHIFT_TO_R", NUM, -0.9, 10.0),
+}
+# Each setup's exits are checked together: the SL shift goes below the level that triggers it (0 = no shift),
+# and that level sits under the first target (the walk never shifts past it).
+EXIT_GROUPS = (("TL", "tgt", "shAt", "shTo"), ("fib", "fibTgt", "fibShAt", "fibShTo"),
+               ("with-trend", "trendTgt", "trendShAt", "trendShTo"))
+FIB_LEVEL_NAMES = ("L1", "L2", "L3", "L4")
+
+
+def setting_value(key, value, now):
+    """(value as the bot keeps it, None) or (None, why it is not used) for one journal setting."""
+    spec = SETTINGS.get(key)
+    if spec is None:
+        return None, f"{key}: not a bot setting"
+    kind = spec[1]
+    if isinstance(kind, tuple):
+        return (value, None) if value in kind else (None, f"{key} {value!r}: not one of {', '.join(kind)}")
+    if kind == BOOL:
+        return (value, None) if isinstance(value, bool) else (None, f"{key} {value!r}: not on / off")
+    if kind == LEVELS:
+        ok = (isinstance(value, list) and value and len(set(value)) == len(value)
+              and all(v in FIB_LEVEL_NAMES for v in value))
+        return (tuple(v for v in FIB_LEVEL_NAMES if v in value), None) if ok else (None, f"{key} {value!r}: not fib levels")
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return None, f"{key} {value!r}: not a number"
+    if kind == TS:
+        # a restart from a time in 2026 or later, and not more than a day ahead of the bot's clock
+        if value == 0 or 1_767_225_600 <= value <= now + DAY:
+            return int(value), None
+        return None, f"{key} {value!r}: not a time between 2026 and now"
+    low, high = spec[2], spec[3]
+    if kind == INT and value != int(value):
+        return None, f"{key} {value!r}: not a whole number"
+    if not low <= value <= high:
+        return None, f"{key} {value:g}: outside {low:g} to {high:g}"
+    return (int(value) if kind == INT else float(value)), None
+
+
+def read_settings(path=None, now=None):
+    """The journal's settings: ({config name: value}, [why a value was not used], the file's "at").
+    No file: ({}, [], None)."""
+    path = path or SETTINGS_FILE
+    now = int(time.time()) if now is None else int(now)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return {}, [], None
+    except OSError as error:
+        return {}, [f"{path.name} unreadable ({error}): none used"], None
+    try:
+        doc = json.loads(text)
+    except json.JSONDecodeError as error:
+        return {}, [f"{path.name} is not valid JSON ({error}): none used"], None
+    if not isinstance(doc, dict) or not isinstance(doc.get("settings", {}), dict):
+        return {}, [f"{path.name} has no settings: none used"], None
+    at = doc.get("at") if isinstance(doc.get("at"), str) else None
+    took, bad = {}, []
+    for key, value in doc.get("settings", {}).items():
+        got, why = setting_value(str(key), value, now)
+        if why:
+            bad.append(why)
+        else:
+            took[key] = got
+    # the exits of each setup together: a shift at or above what triggers it, or one past the first target,
+    # is a typo the walk would act on at once - keep the bot's own exits for that setup
+    for name, tgt, at_key, to_key in EXIT_GROUPS:
+        if not any(k in took for k in (tgt, at_key, to_key)):
+            continue
+        get = lambda k: took.get(k, getattr(config, SETTINGS[k][0]))  # noqa: E731
+        t, a, b = get(tgt), get(at_key), get(to_key)
+        if a > 0 and not (b < a < t):
+            bad.append(f"{name} exits: SL shift to +{b:g}R at +{a:g}R does not fit a {t:g}R target "
+                       "(needs shift-to < shift-at < target): the bot's own kept")
+            for k in (tgt, at_key, to_key):
+                took.pop(k, None)
+    return {SETTINGS[k][0]: v for k, v in took.items()}, bad, at
+
+
+def apply_settings(state, now, path=None):
+    """Put the journal's settings over config for this run and keep in the state what the bot runs with
+    (state["config"], every setting by the journal's key) and what came from the file (state["settings"]).
+    Returns {config name: old value} (the tests put them back)."""
+    values, bad, at = read_settings(path, now)
+    old = {name: getattr(config, name) for name in values}
+    for name, value in values.items():
+        setattr(config, name, value)
+    names = {spec[0]: key for key, spec in SETTINGS.items()}
+    # "own": the bot's value of each setting the file changes (config.py / the variables), for the journal's "was"
+    record = {"at": at, "used": sorted(names[n] for n in values), "bad": bad,
+              "own": {names[n]: fmt_value(old[n]) for n in values}}
+    prev = state.get("settings") or {}
+    if any(prev.get(k) != record[k] for k in ("at", "used", "bad")):
+        if values or bad or prev:
+            changed = [f"{names[n]} {fmt_setting(old[n], n)} → {fmt_setting(v, n)}" for n, v in values.items() if old[n] != v]
+            note(state, f"⚙️ settings from the journal (saved {at}): "
+                        + (", ".join(changed) if changed else "nothing different from the bot's own") if at or values
+                 else "⚙️ no journal settings: the bot runs on its own config", now)
+            if bad:
+                note(state, "⚠️ journal settings NOT used: " + "; ".join(bad)[:600], now, "warn")
+    if prev != record:
+        state["settings"] = record
+    snapshot = {key: fmt_value(getattr(config, spec[0])) for key, spec in SETTINGS.items()}
+    if state.get("config") != snapshot:
+        state["config"] = snapshot
+    return old
+
+
+def fmt_value(v):
+    return list(v) if isinstance(v, tuple) else v
+
+
+def fmt_setting(v, name=""):
+    if name == "COINDCX_LIVE_KILL_FROM":
+        return f"{datetime.fromtimestamp(v, scanner.IST):%d %b %H:%M IST}" if v else "the start"
+    return "+".join(v) if isinstance(v, tuple) else ("on" if v is True else "off" if v is False else f"{v:g}"
+                                                      if isinstance(v, (int, float)) else str(v))
 
 
 # ---------------------------------------------------------------- the rules
@@ -427,6 +658,14 @@ def fib_rules():
             "shift_to": config.COINDCX_LIVE_FIB_SHIFT_TO_R, "hold_days": config.COINDCX_LIVE_FIB_HOLD_DAYS}
 
 
+def tl_rules():
+    """The exits of a TL trade that is not with-trend (breaks; touches when on): the demo's, or the journal's
+    settings (2026-12-06). Kept on the order from 6 Dec, like fib and with-trend trades."""
+    return {"target": config.COINDCX_LIVE_TL_TARGET_R, "step": config.COINDCX_LIVE_TL_TRAIL_STEP_R,
+            "gap": config.COINDCX_LIVE_TL_TRAIL_GAP_R, "shift_at": config.COINDCX_LIVE_TL_SHIFT_AT_R,
+            "shift_to": config.COINDCX_LIVE_TL_SHIFT_TO_R, "hold_days": 0}
+
+
 def trend_rules():
     return {"target": config.COINDCX_LIVE_TREND_TARGET_R, "step": config.COINDCX_LIVE_TREND_TRAIL_STEP_R,
             "gap": config.COINDCX_LIVE_TREND_TRAIL_GAP_R, "shift_at": config.COINDCX_LIVE_TREND_SHIFT_AT_R,
@@ -440,8 +679,12 @@ def btc_bias(daily, ts):
     """The journal's BTC day (mktTrend, v.217+) for the UTC day holding ts, read at its 00:00 UTC start from the
     daily candles closed by then: "bull" when the last close is >= 0.75 ATR14 above its EMA20 (seeded on the first
     close) and the EMA is above its value 5 days before, "bear" the mirror, else "side"; None with too few candles."""
-    day = int(ts) - int(ts) % DAY
-    closed = [c for c in daily if c[0] + DAY <= day and min(c[1:5]) > 0]
+    return btc_trend(daily, int(ts) - int(ts) % DAY, DAY)
+
+
+def btc_trend(candles, ts, period):
+    """btc_bias's calc (EMA20, ATR14, 5-candle slope, 0.75 ATR) on candles of `period` seconds closed by ts."""
+    closed = [c for c in candles if c[0] + period <= ts and min(c[1:5]) > 0]
     if len(closed) < BIAS_WARM:
         return None
     a, ema, rows = 2 / (BIAS_EMA + 1), None, []
@@ -455,6 +698,20 @@ def btc_bias(daily, ts):
         return None
     dist, slope = (close - e) / atr, (e - rows[-1 - BIAS_SLOPE][1]) / atr
     return "bull" if dist >= BIAS_BAND and slope > 0 else "bear" if dist <= -BIAS_BAND and slope < 0 else "side"
+
+
+def btc_4h_candles(now):
+    """Bitunix BTC 4h candles of the last 30 days (closed ones only: Bitunix serves no forming candle)."""
+    pair = bitunix_data.bitunix_pair("BTCUSD")
+    return scanner.clean_candles(bitunix_data.klines(pair, "4h", int(now - 30 * DAY), int(now)))
+
+
+def btc_trend_at(ts, now, daily=daily_candles, btc_4h=btc_4h_candles):
+    """The with-trend setup's BTC trend at an alert: 4h candles closed by the alert (lakky, 2026-12-05, "go with
+    4h"), or the BTC day (COINDCX_LIVE_TREND_TF "1d", the 4 Dec rule)."""
+    if config.COINDCX_LIVE_TREND_TF == "4h":
+        return btc_trend(btc_4h(now), int(ts), 4 * 3600)
+    return btc_bias(daily("BTCUSD", now), ts)
 
 
 def with_trend(bias, side):
@@ -482,7 +739,8 @@ def minute_candles(symbol, start, end):
 
 # ---------------------------------------------------------------- the tick
 
-def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc_move=btc_move_today, btc_at=btc_move_at):
+def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc_move=btc_move_today, btc_at=btc_move_at,
+          btc_4h=btc_4h_candles):
     plan, symbol = record["plan"], record["symbol"]
     side = plan["side"]
     broken = bool(record.get("broken"))
@@ -495,17 +753,33 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     head = head_of(order)
     trend = None
     if not fib and config.COINDCX_LIVE_TREND_TL and symbol in config.COINDCX_LIVE_TREND_COINS:
-        bias = btc_bias(daily("BTCUSD", now), order["sent_ts"])
-        order["btc_day"] = bias
+        try:
+            bias = btc_trend_at(order["sent_ts"], now, daily, btc_4h)
+        except Exception as error:  # noqa: BLE001 - BTC candles down: read as unknown, below
+            print(f"coindcx live: BTC trend unavailable for {head}: {str(error)[:120]}")
+            bias = None
+        if bias is None and not broken and not config.COINDCX_LIVE_TOUCHES:
+            # A touch is traded only with the trend, so an unknown trend (Bitunix down, too few candles) is
+            # asked again next tick while the alert is fresh. It used to be skipped for good, and a fetch
+            # error even turned a break into "alert unreadable" (weekly audit, 2026-12-06).
+            print(f"coindcx live: {head} waits: BTC {config.COINDCX_LIVE_TREND_TF} trend unknown, asked again next tick")
+            return None
+        order["btc_day"], order["btc_tf"] = bias, config.COINDCX_LIVE_TREND_TF
         if with_trend(bias, side):
             trend = True
             order.update(setup="trend", plan_entry=float(plan["entry"]), rules=trend_rules())
             head = head_of(order)
     if broken and config.COINDCX_LIVE_BREAK_SL == "alert" and not trend:
         order["alert_sl"] = alert_sl(plan)
+    if not fib and not trend:
+        order["rules"] = tl_rules()
     state["orders"][record["id"]] = order
+    if broken and not trend and not config.COINDCX_LIVE_BREAKS:
+        order["reason"] = "TL breaks are off (journal settings)"
+        note(state, f"⏭️ {head} skipped: {order['reason']}", now)
+        return order
     if not broken and not fib and not trend and not config.COINDCX_LIVE_TOUCHES:
-        order["reason"] = f"touch not with the BTC day trend (BTC day {order.get('btc_day') or 'unknown'})"
+        order["reason"] = f"touch not with the BTC trend (BTC {order.get('btc_tf', '1d')} {order.get('btc_day') or 'unknown'})"
         note(state, f"⏭️ {head} skipped: {order['reason']}", now)
         return order
     order["reason"] = blocked(state, order, now, btc_move)
@@ -535,6 +809,18 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     return submit(state, ex, order, head, float(plan["entry"]), broken, now, daily, price_now)
 
 
+def setup_of(order):
+    """Which of the bot's strategies an order belongs to: "trend" (TL with the BTC trend), "fib" or "tl"."""
+    return "trend" if order.get("setup") == "trend" else "fib" if order.get("kind") == "fib" else "tl"
+
+
+def setup_risk(order):
+    """USDT a trade of this strategy loses at its stop: its own risk from the journal, else COINDCX_LIVE_RISK."""
+    own = {"trend": config.COINDCX_LIVE_TREND_RISK, "fib": config.COINDCX_LIVE_FIB_RISK,
+           "tl": config.COINDCX_LIVE_TL_RISK}[setup_of(order)]
+    return own if own > 0 else config.COINDCX_LIVE_RISK
+
+
 def alert_sl(plan):
     """The alert's own stop as a float, or None when the record has no usable one."""
     try:
@@ -546,7 +832,10 @@ def alert_sl(plan):
 
 def rules_text():
     """The trading rules in one line: posted once whenever they change (22 Nov: breaks only)."""
-    kinds = "1D TL breaks + touches" if config.COINDCX_LIVE_TOUCHES else "1D TL breaks only"
+    if config.COINDCX_LIVE_BREAKS:
+        kinds = "1D TL breaks + touches" if config.COINDCX_LIVE_TOUCHES else "1D TL breaks only"
+    else:
+        kinds = "1D TL touches, breaks off" if config.COINDCX_LIVE_TOUCHES else "1D TL breaks off"
     sl = "alert's SL" if config.COINDCX_LIVE_BREAK_SL == "alert" else "wick/body SL"
     kill = []
     if config.COINDCX_LIVE_MAX_DRAWDOWN_R > 0:
@@ -566,12 +855,18 @@ def rules_text():
 
 def drawdown(state):
     """How far the realized P&L sits below its best point so far (the start counts as 0), in money:
-    the path is the closed orders' pnl in exit order, the end point state["realized"]."""
+    the path is the closed orders' pnl in exit order, the end point state["realized"]. After a restart
+    (COINDCX_LIVE_KILL_FROM, the journal's "Restart kill switch") only trades closed since then count,
+    from 0 at the restart."""
+    since = config.COINDCX_LIVE_KILL_FROM or 0
     equity = peak = 0.0
-    closed = [o for o in state["orders"].values() if isinstance(o.get("pnl"), (int, float)) and o.get("exit_ts")]
+    closed = [o for o in state["orders"].values()
+              if isinstance(o.get("pnl"), (int, float)) and o.get("exit_ts") and o["exit_ts"] >= since]
     for o in sorted(closed, key=lambda o: o["exit_ts"]):
         equity += o["pnl"]
         peak = max(peak, equity)
+    if since:
+        return round(peak - equity, 4)
     return round(max(peak, state["realized"]) - state["realized"], 4)
 
 
@@ -587,6 +882,17 @@ def break_stop(order, entry, side):
     if gap <= 0:
         return None, "price already past the alert's stop"
     return (sl, None) if gap >= config.COINDCX_LIVE_SL_GAP_PCT else (None, None)
+
+
+def note_kill(state):
+    """The kill switch as the journal shows it: how far the closed trades sit under their best point, the limit
+    (0 = off) and the restart time, in money. Changes only when a trade closes or a setting moves."""
+    limit = config.COINDCX_LIVE_MAX_DRAWDOWN_R * config.COINDCX_LIVE_RISK if config.COINDCX_LIVE_MAX_DRAWDOWN_R > 0 else 0
+    kill = {"down": round(drawdown(state), 2), "limit": round(limit, 2), "from": int(config.COINDCX_LIVE_KILL_FROM or 0)}
+    kill["tripped"] = bool(limit) and kill["down"] >= limit - 1e-9
+    if state.get("kill") != kill:
+        state["kill"] = kill
+    return kill
 
 
 def blocked(state, order, now, btc_move=btc_move_today):
@@ -647,11 +953,11 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
         if sl is None:
             sl = wick_body_stop(daily(symbol, now), int(now) if order.get("line") else order["sent_ts"], entry, side)
         if sl is None:
-            order.update(status="skipped", reason="no wick or body 0.75% past entry")
+            order.update(status="skipped", reason=f"no wick or body {config.COINDCX_LIVE_SL_GAP_PCT:g}% past entry")
             note(state, f"⏭️ {head} skipped: {order['reason']}", now)
             return order
         ins = ex.instrument(pair)
-        qty, risk = quantity(entry, sl, ins)
+        qty, risk = quantity(entry, sl, ins, setup_risk(order))
         if not qty:
             order.update(status="skipped", reason=risk)
             note(state, f"⏭️ {head} skipped: {risk}", now)
@@ -821,6 +1127,121 @@ def seen_gone(order, now):
 
 
 EXIT_RETRY_SECONDS = 300     # a market exit is sent again only if the position is still there after this
+OUTSIDE_WAIT_SECONDS = 1800  # no 1m prices for a gone trade this long: booked at its stop, as before 6 Dec
+
+
+FILL_SLACK_SECONDS = 900      # a closing fill counts up to this long after the bot booked the trade
+REBOOK_EVERY_SECONDS = 1800   # trades whose closing fill was not found are asked again this often
+REBOOK_TRIES = 5
+
+
+def closing_price(order, fills, until):
+    """The price the exchange closed this trade at: the average of the closing-side fills of its pair from
+    its fill to `until`, oldest first, up to its size. None when they cover less than half of it."""
+    side = "buy" if order["side"] == "short" else "sell"
+    start = int(order.get("fill_ts") or order.get("placed_ts") or 0) - 120
+    want, got, value = float(order.get("qty") or 0), 0.0, 0.0
+    if not want:
+        return None
+    for f in sorted((f for f in fills if f["pair"] == order["pair"] and f["side"] == side and start <= f["ts"] <= until),
+                    key=lambda f: f["ts"]):
+        got, value = got + f["qty"], value + f["qty"] * f["price"]
+        if got >= want * 0.999:
+            break
+    return round(value / got, 10) if got >= want * 0.5 else None
+
+
+def why_closed(order, price):
+    """"SL" when the exchange closed at (or past) the trade's stop, give or take 0.3% of slippage, else
+    "closed outside the bot" (by hand, or by the exchange before the stop)."""
+    stop = stop_level(order)
+    past = price <= stop * 1.003 if order["side"] == "long" else price >= stop * 0.997
+    return "SL" if past else "closed outside the bot"
+
+
+def book_at(order, price):
+    """R and money of a closed trade at `price`, fees off (as every exit the bot books)."""
+    r = demo.move_r(order, price) - config.COINDCX_DEMO_ROUND_TRIP_COST_PCT / order["stop_pct"]
+    return round(r, 3), round(order["risk"] * r, 4)
+
+
+def rebook_closed(state, ex, now):
+    """Closed trades booked without the exchange's own closing price (before 6 Dec every gone position was booked
+    at its full stop) get it now: R, money and the realized total move to what the exchange filled.
+
+    lakky, 2026-12-06: "Fix that -23usd". 14 of the 18 CoinDCX trades from 14 Nov to 5 Dec had closed above
+    their stop (the 11 with-trend shorts of 5 Dec all in profit), yet were booked at -1R: realized -23.77
+    USDT where the exchange's fills make it about +7.7. The kill switch counts only trades closed since its
+    restart, so a rebooked old trade changes no trading."""
+    todo = [o for o in state["orders"].values()
+            if o.get("status") == "closed" and o.get("fill_ts") and o.get("r") is not None and o.get("booked") != "fill"
+            and o.get("qty") and o.get("rebook_tries", 0) < REBOOK_TRIES and now - int(o.get("exit_ts") or now) < 60 * DAY]
+    if not todo or now - int(state.get("rebook_at") or 0) < REBOOK_EVERY_SECONDS:
+        return 0
+    state["rebook_at"] = int(now)
+    try:
+        fills = ex.fills(min(int(o["fill_ts"]) for o in todo) - 120, int(now))
+    except Exception as error:  # noqa: BLE001 - asked again in half an hour
+        print(f"coindcx live: closing fills unavailable: {str(error)[:120]}")
+        return 0
+    done = 0
+    for o in sorted(todo, key=lambda o: o["exit_ts"]):
+        price = closing_price(o, fills, int(o["exit_ts"]) + FILL_SLACK_SECONDS)
+        if price is None:
+            o["rebook_tries"] = o.get("rebook_tries", 0) + 1
+            continue
+        r, money = book_at(o, price)
+        was_r, was = o["r"], float(o.get("pnl") or 0)
+        state["realized"] = round(state["realized"] + money - was, 4)
+        o.update(exit_price=price, r=r, pnl=money, booked="fill", booked_was=[was_r, was])
+        if o.get("exit_why") in (None, "SL"):
+            o["exit_why"] = why_closed(o, price)
+        o.pop("rebook_tries", None)
+        done += 1
+        if abs(money - was) >= 0.005:
+            note(state, f"🔁 {head_of(o)} re-booked at the exchange's close {scanner.price_text(price)}: "
+                        f"{was_r:+.2f}R → {r:+.2f}R ({money - was:+.2f} USDT) · total {state['realized']:+.2f}", now)
+    return done
+
+
+def closed_outside(order, now, candles=None):
+    """How a position that is gone closed, from Bitunix 1m candles since the last minute the bot checked:
+    None = its stop traded (booked at the stop), a price = the stop never traded, so it was closed some other
+    way (by hand, or by the exchange) at about the last close, False = prices unavailable (ask again next tick).
+
+    lakky, 2026-12-06: 11 with-trend shorts were all closed at once on 5 Dec 18:53 IST, every one in profit
+    (+0.06R to +0.62R, about +6.45 USDT), and the bot booked each as its full stop (-1R, -20.14 USDT in all):
+    a gone position always read as stopped out. That tripped the kill switch and every alert after was skipped."""
+    candles = candles or minute_candles
+    try:
+        bars = [c for c in candles(order["symbol"], int(order.get("checked_until") or order.get("fill_ts") or now - 600), now)
+                if c[0] + 60 <= now]
+    except Exception as error:  # noqa: BLE001 - Bitunix down: ask again, for half an hour at most
+        print(f"coindcx live: {head_of(order)} gone, prices unavailable: {str(error)[:120]}")
+        return False if now - order.get("gone_since", now) < OUTSIDE_WAIT_SECONDS else None
+    if not bars:
+        return None                      # nothing traded since the last check: the stop, as before
+    stop = stop_level(order)
+    hit = (min(c[3] for c in bars) <= stop) if order["side"] == "long" else (max(c[2] for c in bars) >= stop)
+    return None if hit else float(bars[-1][4])
+
+
+_FILLS = {}
+
+
+def exchange_fills(ex, state, now):
+    """The exchange's fills since the oldest open trade's fill, read once a tick (only when a position is gone)."""
+    key = (id(ex), int(now))
+    if key not in _FILLS:
+        _FILLS.clear()
+        since = min((int(o["fill_ts"]) for o in state["orders"].values() if o["status"] == "open" and o.get("fill_ts")),
+                    default=int(now) - DAY)
+        try:
+            _FILLS[key] = ex.fills(since - 120, int(now)) if hasattr(ex, "fills") else []
+        except Exception as error:  # noqa: BLE001 - no fills: the 1m candles / stop, as before
+            print(f"coindcx live: fills unavailable: {str(error)[:120]}")
+            _FILLS[key] = []
+    return _FILLS[key]
 
 
 def manage(state, ex, now, positions, open_ids, candles=minute_candles):
@@ -838,9 +1259,21 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                              position_id=pos.get("id"))
                     rebase_on_fill(o, o["fill_price"])
                     ensure_tick(ex, o)
-                    ex.set_stop(o["position_id"], stop_level(o))
-                    o["stop_sent"] = stop_level(o)
                     note(state, entry_line(o, head), now, "entry")
+                    try:
+                        ex.set_stop(o["position_id"], stop_level(o))
+                    except RuntimeError as error:
+                        if "Trigger price" not in str(error):
+                            raise
+                        # Gemini audit check 2026-12-06: price ran past the stop between the fill and this
+                        # tick, so the exchange refuses the first stop. It used to raise here every tick and
+                        # leave the position open with no stop at all: now it closes at market.
+                        ex.exit(o["position_id"])
+                        o.update(exit_sent=int(now), exit_price=stop_level(o), stop_why="stop passed before it went in, market exit")
+                        note(state, f"🔒 **{head}** price already past the stop ({p(stop_level(o))}) at the fill: closed at market",
+                             now, "warn")
+                        continue
+                    o["stop_sent"] = stop_level(o)
                 elif o.get("exchange_id") not in open_ids and not str(o.get("exchange_id", "")).startswith("dry-"):
                     if not seen_gone(o, now):
                         continue
@@ -859,8 +1292,19 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
             if not held:
                 if not seen_gone(o, now):
                     continue
+                outside = None
+                filled = closing_price(o, exchange_fills(ex, state, now), now) if o.get("fill_ts") else None
+                if filled is not None:           # the exchange's own closing fill: the real exit, whatever closed it
+                    o.update(exit_price=filled, booked="fill", stop_why=o.get("stop_why") or why_closed(o, filled))
+                if not o.get("exit_price"):
+                    outside = closed_outside(o, now, candles)
+                    if outside is False:
+                        continue                 # no prices to tell how it closed: asked again next tick
                 if o.get("exit_price"):          # closed at market past its moved stop: R at that price, fees off
                     r = demo.move_r(o, o["exit_price"]) - config.COINDCX_DEMO_ROUND_TRIP_COST_PCT / o["stop_pct"]
+                elif outside:                    # closed by hand (or by the exchange) before its stop: at that price
+                    r = demo.move_r(o, outside) - config.COINDCX_DEMO_ROUND_TRIP_COST_PCT / o["stop_pct"]
+                    o.update(exit_price=outside, stop_why="closed outside the bot")
                 else:
                     r = demo.full_stop_r(o) if o.get("stop_r") is None else demo.moved_stop_r(o, o["stop_r"])
                 money = o["risk"] * r
@@ -896,21 +1340,21 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                 # a move that failed (SUI 18-21 Nov: 422 off the price step) is sent again every tick until taken
                 pid = o.get("position_id") or pos.get("id")
                 sign = 1 if o["side"] == "long" else -1
-                crossed = last is not None and o.get("stop_r") is not None and sign * (last - want) <= 0
+                crossed = last is not None and sign * (last - want) <= 0
                 try:
                     if crossed:
                         raise RuntimeError("Trigger price already passed by the last close")
                     ex.set_stop(pid, want)
                 except RuntimeError as error:
-                    if "Trigger price" not in str(error) or o.get("stop_r") is None:
+                    if "Trigger price" not in str(error):
                         raise
                     # price is already past the moved stop: the trail / shift stop is hit, so the trade
                     # exits at market (SUI 21 Nov: +1.5R stop refused, price back above it)
                     ex.exit(pid)
                     o.update(exit_sent=int(now), exit_price=last if last is not None else want,
                              stop_why=f"{o.get('stop_why') or 'stop'} passed, market exit")
-                    note(state, f"🔒 **{head}** price already past the {o['stop_r']:+.2f}R stop ({p(want)}): "
-                                f"closed at market", now)
+                    which = f"{o['stop_r']:+.2f}R stop" if o.get("stop_r") is not None else "stop"
+                    note(state, f"🔒 **{head}** price already past the {which} ({p(want)}): closed at market", now, "warn")
                     continue
                 o["stop_sent"] = want
                 if o.pop("exit_sent", None):
@@ -935,7 +1379,7 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
 
 def tick(state, ex, records, now, **hooks):
     manage_hooks = {k: v for k, v in hooks.items() if k == "candles"}
-    place_hooks = {k: v for k, v in hooks.items() if k in ("daily", "price_now", "btc_move", "btc_at")}
+    place_hooks = {k: v for k, v in hooks.items() if k in ("daily", "price_now", "btc_move", "btc_at", "btc_4h")}
     confirm_hooks = {k: v for k, v in hooks.items() if k in ("hourly", "daily", "price_now", "btc_move")}
     try:
         positions = ex.positions()
@@ -1083,8 +1527,11 @@ def run_tick(now=None, dry_run=False, remote=False):
         return None
     if state is not None and not dry_run:
         drop_dry_orders(state)
-    if state is None:
+    fresh_state = state is None
+    if fresh_state:
         state = new_state(now)
+    apply_settings(state, now)          # the journal's Settings → Auto trade, over config.py (2026-12-06)
+    if fresh_state:
         until = state.get("until_ts")
         note(state, f"started: trades {rules_text()} "
                     + (f"until {datetime.fromtimestamp(until, scanner.IST):%d %b %H:%M IST}, " if until else "with no end date, ")
@@ -1101,6 +1548,8 @@ def run_tick(now=None, dry_run=False, remote=False):
                     f"{state['realized']:+.2f} so far)", now)
     ex = drop_dead_delta(state, ex, now)
     tick(state, ex, remote_records() if remote else demo.load_records(), now)
+    rebook_closed(state, ex, now)       # past trades at the exchange's own closing price (2026-12-06)
+    note_kill(state)
     if not dry_run:
         post(state)
         save_state(state)
