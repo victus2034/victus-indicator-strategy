@@ -514,7 +514,17 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     head = head_of(order)
     trend = None
     if not fib and config.COINDCX_LIVE_TREND_TL and symbol in config.COINDCX_LIVE_TREND_COINS:
-        bias = btc_trend_at(order["sent_ts"], now, daily, btc_4h)
+        try:
+            bias = btc_trend_at(order["sent_ts"], now, daily, btc_4h)
+        except Exception as error:  # noqa: BLE001 - BTC candles down: read as unknown, below
+            print(f"coindcx live: BTC trend unavailable for {head}: {str(error)[:120]}")
+            bias = None
+        if bias is None and not broken and not config.COINDCX_LIVE_TOUCHES:
+            # A touch is traded only with the trend, so an unknown trend (Bitunix down, too few candles) is
+            # asked again next tick while the alert is fresh. It used to be skipped for good, and a fetch
+            # error even turned a break into "alert unreadable" (weekly audit, 2026-12-06).
+            print(f"coindcx live: {head} waits: BTC {config.COINDCX_LIVE_TREND_TF} trend unknown, asked again next tick")
+            return None
         order["btc_day"], order["btc_tf"] = bias, config.COINDCX_LIVE_TREND_TF
         if with_trend(bias, side):
             trend = True
