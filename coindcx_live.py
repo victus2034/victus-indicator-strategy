@@ -1092,9 +1092,21 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                              position_id=pos.get("id"))
                     rebase_on_fill(o, o["fill_price"])
                     ensure_tick(ex, o)
-                    ex.set_stop(o["position_id"], stop_level(o))
-                    o["stop_sent"] = stop_level(o)
                     note(state, entry_line(o, head), now, "entry")
+                    try:
+                        ex.set_stop(o["position_id"], stop_level(o))
+                    except RuntimeError as error:
+                        if "Trigger price" not in str(error):
+                            raise
+                        # Gemini audit check 2026-12-06: price ran past the stop between the fill and this
+                        # tick, so the exchange refuses the first stop. It used to raise here every tick and
+                        # leave the position open with no stop at all: now it closes at market.
+                        ex.exit(o["position_id"])
+                        o.update(exit_sent=int(now), exit_price=stop_level(o), stop_why="stop passed before it went in, market exit")
+                        note(state, f"🔒 **{head}** price already past the stop ({p(stop_level(o))}) at the fill: closed at market",
+                             now, "warn")
+                        continue
+                    o["stop_sent"] = stop_level(o)
                 elif o.get("exchange_id") not in open_ids and not str(o.get("exchange_id", "")).startswith("dry-"):
                     if not seen_gone(o, now):
                         continue
@@ -1158,21 +1170,21 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                 # a move that failed (SUI 18-21 Nov: 422 off the price step) is sent again every tick until taken
                 pid = o.get("position_id") or pos.get("id")
                 sign = 1 if o["side"] == "long" else -1
-                crossed = last is not None and o.get("stop_r") is not None and sign * (last - want) <= 0
+                crossed = last is not None and sign * (last - want) <= 0
                 try:
                     if crossed:
                         raise RuntimeError("Trigger price already passed by the last close")
                     ex.set_stop(pid, want)
                 except RuntimeError as error:
-                    if "Trigger price" not in str(error) or o.get("stop_r") is None:
+                    if "Trigger price" not in str(error):
                         raise
                     # price is already past the moved stop: the trail / shift stop is hit, so the trade
                     # exits at market (SUI 21 Nov: +1.5R stop refused, price back above it)
                     ex.exit(pid)
                     o.update(exit_sent=int(now), exit_price=last if last is not None else want,
                              stop_why=f"{o.get('stop_why') or 'stop'} passed, market exit")
-                    note(state, f"🔒 **{head}** price already past the {o['stop_r']:+.2f}R stop ({p(want)}): "
-                                f"closed at market", now)
+                    which = f"{o['stop_r']:+.2f}R stop" if o.get("stop_r") is not None else "stop"
+                    note(state, f"🔒 **{head}** price already past the {which} ({p(want)}): closed at market", now, "warn")
                     continue
                 o["stop_sent"] = want
                 if o.pop("exit_sent", None):

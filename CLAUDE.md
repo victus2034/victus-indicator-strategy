@@ -692,5 +692,10 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   Bitunix 1m candles since the last check: stop traded = the stop as before; not = the last close, exit
   "closed outside the bot"; Bitunix down = asked again for up to 30 min, then the stop. The 5 Dec bookings stay
   in the state; the journal's Restart kill switch clears their effect.
+- **First stop already passed = market exit (2026-12-06, Gemini audit check).** A fill whose stop price traded before
+  the next tick got "Trigger price ..." from the exchange on its first stop; `manage` raised every tick and the position
+  sat with no stop (only a warn line, not posted by default). Now the first stop's refusal, or an open trade with no
+  stop whose last 1m close is past the SL, closes at market like a passed moved stop; the ENTRY line goes out before
+  the stop is sent. `tests/test_coindcx_live.py::FirstStopPassed`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
