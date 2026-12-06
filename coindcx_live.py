@@ -367,15 +367,19 @@ def apply_settings(state, now, path=None):
     for name, value in values.items():
         setattr(config, name, value)
     names = {spec[0]: key for key, spec in SETTINGS.items()}
-    record = {"at": at, "used": sorted(names[n] for n in values), "bad": bad}
-    if state.get("settings") != record:
-        if values or bad or state.get("settings"):
+    # "own": the bot's value of each setting the file changes (config.py / the variables), for the journal's "was"
+    record = {"at": at, "used": sorted(names[n] for n in values), "bad": bad,
+              "own": {names[n]: fmt_value(old[n]) for n in values}}
+    prev = state.get("settings") or {}
+    if any(prev.get(k) != record[k] for k in ("at", "used", "bad")):
+        if values or bad or prev:
             changed = [f"{names[n]} {fmt_setting(old[n], n)} → {fmt_setting(v, n)}" for n, v in values.items() if old[n] != v]
             note(state, f"⚙️ settings from the journal (saved {at}): "
                         + (", ".join(changed) if changed else "nothing different from the bot's own") if at or values
                  else "⚙️ no journal settings: the bot runs on its own config", now)
             if bad:
                 note(state, "⚠️ journal settings NOT used: " + "; ".join(bad)[:600], now, "warn")
+    if prev != record:
         state["settings"] = record
     snapshot = {key: fmt_value(getattr(config, spec[0])) for key, spec in SETTINGS.items()}
     if state.get("config") != snapshot:

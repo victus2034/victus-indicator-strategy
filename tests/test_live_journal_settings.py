@@ -59,7 +59,7 @@ class Read(Base):
         risk = config.COINDCX_LIVE_RISK
         s = self.apply()
         self.assertEqual(config.COINDCX_LIVE_RISK, risk)
-        self.assertEqual(s["settings"], {"at": None, "used": [], "bad": []})
+        self.assertEqual(s["settings"], {"at": None, "used": [], "bad": [], "own": {}})
         self.assertEqual(s["config"]["risk"], risk)
         self.assertEqual(s["config"]["fibLevels"], list(config.COINDCX_LIVE_FIB_LEVELS))
         self.assertEqual(set(s["config"]), set(live.SETTINGS))
@@ -75,6 +75,8 @@ class Read(Base):
         self.assertEqual(config.COINDCX_LIVE_MAX_LEVERAGE, 10)
         self.assertEqual(s["settings"]["used"], ["fibLevels", "maxLev", "risk", "slGap", "trend", "trendTf"])
         self.assertEqual(s["config"]["risk"], 2.0)
+        self.assertEqual(s["settings"]["own"]["risk"], 1.0)                   # the bot's own value, for "was"
+        self.assertEqual(s["settings"]["own"]["fibLevels"], ["L2", "L4"])
         self.assertIn("risk 1 → 2", s["events"][0]["text"])
         self.assertEqual(s["events"][0]["kind"], "info")
 
