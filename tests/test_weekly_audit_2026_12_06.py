@@ -18,7 +18,7 @@ class UnknownTrendTests(unittest.TestCase):
         o = s["orders"][r["id"]]
         self.assertNotEqual(o["status"], "error")                 # was "alert unreadable": the break was lost
         self.assertEqual(ex.orders[0]["type"], "market_order")
-        self.assertNotIn("rules", o)                              # unknown trend: the old break exits
+        self.assertEqual(o["rules"], live.tl_rules())  # the demo's TL exits, kept on the order since 6 Dec
 
     def test_a_touch_waits_and_trades_once_the_trend_is_read(self):
         for bad in (down, lambda now: []):

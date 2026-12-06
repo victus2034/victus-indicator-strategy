@@ -797,6 +797,19 @@ COINDCX_LIVE_TREND_TRAIL_STEP_R = 0.5
 COINDCX_LIVE_TREND_TRAIL_GAP_R = 0.5
 COINDCX_LIVE_TREND_SHIFT_AT_R = 1.0
 COINDCX_LIVE_TREND_SHIFT_TO_R = 0.5
+# TL breaks on/off (lakky, 2026-12-06: change the bot's settings from the journal). Off = only the with-trend
+# setup and fibs trade. VICTUS_COINDCX_LIVE_BREAKS=0 = off.
+COINDCX_LIVE_BREAKS = env_flag("VICTUS_COINDCX_LIVE_BREAKS", True)
+# Kill switch restart: only trades closed at or after this time (epoch seconds) count toward the drawdown.
+# 0 = since the bot started. Set from the journal's "Restart kill switch" (bot_settings.json, killFrom).
+COINDCX_LIVE_KILL_FROM = env_float("VICTUS_COINDCX_LIVE_KILL_FROM", 0.0)
+# Exits of the TL trades that are not with-trend (breaks, and touches when on): the demo's unless the journal's
+# bot settings say otherwise. Stored on each order when it is placed, so a change never touches an open trade.
+COINDCX_LIVE_TL_TARGET_R = COINDCX_DEMO_TARGET_R
+COINDCX_LIVE_TL_TRAIL_STEP_R = COINDCX_DEMO_TRAIL_STEP_R
+COINDCX_LIVE_TL_TRAIL_GAP_R = COINDCX_DEMO_TRAIL_GAP_R
+COINDCX_LIVE_TL_SHIFT_AT_R = COINDCX_DEMO_SHIFT_AT_R
+COINDCX_LIVE_TL_SHIFT_TO_R = COINDCX_DEMO_SHIFT_TO_R
 # Delta-listed coins trade on Delta India (lakky, 2026-11-15: lower fees) once DELTA_API_KEY /
 # DELTA_API_SECRET reach the bot; VICTUS_LIVE_DELTA=0 keeps everything on CoinDCX.
 LIVE_DELTA = env_flag("VICTUS_LIVE_DELTA", True)

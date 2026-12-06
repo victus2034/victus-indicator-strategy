@@ -172,7 +172,7 @@ class Place(unittest.TestCase):
         live.tick(s, ex, [r], NOW, **DOWN)
         o = s["orders"][r["id"]]
         self.assertEqual(ex.orders[0]["type"], "market_order")
-        self.assertNotIn("rules", o)                                        # the demo exits (0.25R trail, +0.75R shift)
+        self.assertEqual(o["rules"], live.tl_rules())  # the demo's TL exits, kept on the order since 6 Dec
         self.assertEqual(live.head_of(o), "SOL TL BR BUY")
 
     def test_one_trade_per_coin_across_both(self):
