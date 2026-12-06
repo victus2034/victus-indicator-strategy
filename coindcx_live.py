@@ -548,12 +548,18 @@ def quantity(entry, sl, ins, risk=None):
             return 0, f"min order {least:g} risks {least * per_unit:.2f} > {cap:g}x plan"
     if qty <= 0:
         return 0, "quantity rounds to 0"
-    notional = float(ins.get("min_notional") or 0)
+    # The smallest order value, with MIN_NOTIONAL_SPARE to spare: CoinDCX checks it in INR on an INR-margined wallet,
+    # at the price when the order lands. On 5 Dec 05:39 IST six TL break orders sized at ~6 USDT were refused
+    # ("Minimum order value should be 636.0 INR"), as was the self-test's until it kept 20% spare.
+    notional = float(ins.get("min_notional") or 0) * MIN_NOTIONAL_SPARE
     if notional and qty * entry < notional:
         qty = step_round(notional / entry, step, up=True)
         if qty * per_unit > cap * risk:
             return 0, f"min notional {notional:g} risks {qty * per_unit:.2f} > {cap:g}x plan"
     return qty, qty * per_unit
+
+
+MIN_NOTIONAL_SPARE = 1.2
 
 
 # ---------------------------------------------------------------- state
@@ -1593,7 +1599,7 @@ def self_test(symbol, ex=None, wait=5, price=None):
     notional, qstep = float(ins.get("min_notional") or 0), float(ins.get("quantity_increment") or least)
     if notional:                       # the smallest order CoinDCX takes, with 20% to spare
         price = price or bitunix_data.last_price(bitunix_data.pair_for(symbol, scanner.delta_contract(symbol)))
-        least = max(least, step_round(notional * 1.2 / price, qstep, up=True))
+        least = max(least, step_round(notional * MIN_NOTIONAL_SPARE / price, qstep, up=True))
     step("instrument", least > 0 and tick > 0, f"{pair} qty {least:g} tick {tick:g} min notional {notional:g}")
     if held():
         step("no position before the test", False, "a position is already open - test not run")

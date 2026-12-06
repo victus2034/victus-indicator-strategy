@@ -185,3 +185,24 @@ class RiskPerStrategy(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MinOrderValue(unittest.TestCase):
+    """5 Dec 05:39 IST: TL break orders at ~6 USDT were refused ("Minimum order value should be 636.0 INR")."""
+
+    INS = {"min_notional": 6, "quantity_increment": 0.1, "min_quantity": 0.1}
+
+    def test_sized_with_twenty_percent_spare(self):
+        qty, risk = live.quantity(0.223, 0.26, self.INS, risk=1.0)          # 1 / 0.037 = 27.0 -> 6.02 USDT
+        self.assertAlmostEqual(qty, 32.3)                                     # 6 x 1.2 / 0.223 = 32.29 -> 32.3
+        self.assertGreaterEqual(qty * 0.223, 7.2)
+        self.assertAlmostEqual(risk, 32.3 * 0.037, places=6)
+
+    def test_big_enough_order_is_left_alone(self):
+        qty, _ = live.quantity(0.223, 0.23, self.INS, risk=1.0)              # 1 / 0.007 = 142.8 -> 31.8 USDT
+        self.assertAlmostEqual(qty, 142.8)
+
+    def test_spare_past_the_risk_cap_is_skipped(self):
+        qty, why = live.quantity(0.223, 0.5, self.INS, risk=0.2)             # 32.3 x 0.277 = 8.9 > 5 x 0.2
+        self.assertEqual(qty, 0)
+        self.assertIn("min notional 7.2", why)
