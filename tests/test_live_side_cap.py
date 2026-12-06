@@ -88,3 +88,18 @@ class SideCap(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FillsCache(unittest.TestCase):
+    def test_a_new_exchange_is_asked_again(self):
+        """CI 6 Dec: the fills cache was keyed by id(ex); a new FakeExchange reused a freed one's id and got its fills."""
+        class Ex:
+            def __init__(self, rows):
+                self.rows = rows
+
+            def fills(self, since, until):
+                return self.rows
+        st = {"orders": {}}
+        self.assertEqual(live.exchange_fills(Ex([1]), st, NOW), [1])
+        for _ in range(50):                      # freed objects' ids get reused: every new one must be asked
+            self.assertEqual(live.exchange_fills(Ex([]), st, NOW), [])

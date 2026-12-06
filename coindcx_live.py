@@ -1226,22 +1226,22 @@ def closed_outside(order, now, candles=None):
     return None if hit else float(bars[-1][4])
 
 
-_FILLS = {}
+_FILLS = {"ex": None, "now": None, "rows": []}
 
 
 def exchange_fills(ex, state, now):
-    """The exchange's fills since the oldest open trade's fill, read once a tick (only when a position is gone)."""
-    key = (id(ex), int(now))
-    if key not in _FILLS:
-        _FILLS.clear()
+    """The exchange's fills since the oldest open trade's fill, read once a tick (only when a position is gone).
+    Cached on the exchange object itself, not id(ex): a new exchange can reuse a freed one's id (CI, 6 Dec)."""
+    if _FILLS["ex"] is not ex or _FILLS["now"] != int(now):
         since = min((int(o["fill_ts"]) for o in state["orders"].values() if o["status"] == "open" and o.get("fill_ts")),
                     default=int(now) - DAY)
         try:
-            _FILLS[key] = ex.fills(since - 120, int(now)) if hasattr(ex, "fills") else []
+            rows = ex.fills(since - 120, int(now)) if hasattr(ex, "fills") else []
         except Exception as error:  # noqa: BLE001 - no fills: the 1m candles / stop, as before
             print(f"coindcx live: fills unavailable: {str(error)[:120]}")
-            _FILLS[key] = []
-    return _FILLS[key]
+            rows = []
+        _FILLS.update(ex=ex, now=int(now), rows=rows)
+    return _FILLS["rows"]
 
 
 def manage(state, ex, now, positions, open_ids, candles=minute_candles):
