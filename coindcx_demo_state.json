@@ -1,5 +1,5 @@
 {
- "balance": 554.6779,
+ "balance": 664.4525,
  "orders": {
   "fib|1000PEPEUSD|1d|1|1791417600|0.0056871|1|L1@1794387773": {
    "balance_after": 923.2764,
@@ -122,10 +122,13 @@
    "tp": 2358.8146874999993
   },
   "fib|HYPEUSD|1d|-1|1796083200|54.624|1|L2@1796553315": {
-   "best_r": 1.472987620514584,
+   "balance_after": 664.4525,
+   "best_r": 1.506098017962398,
    "capped": false,
-   "checked_until": 1796648220,
+   "checked_until": 1796648340,
    "entry": 62.51205,
+   "exit_ts": 1796648280,
+   "exit_why": "Trail TP",
    "fill_ts": 1796554860,
    "id": "fib|HYPEUSD|1d|-1|1796083200|54.624|1|L2@1796553315",
    "level": "L2",
@@ -133,18 +136,20 @@
    "margin": 104.89,
    "pair": "B-HYPE_USDT",
    "placed_ts": 1796553315,
+   "pnl": 109.7746,
    "position": 2097.77,
+   "r": 1.4637,
    "risk": 75.0,
    "sent_ts": 1796553315,
    "side": "short",
    "sl": 64.74699749999999,
-   "status": "open",
+   "status": "won",
    "stop_pct": 3.5752266962929387,
-   "stop_r": 0.75,
-   "stop_why": "SL shift",
+   "stop_r": 1.5,
+   "stop_why": "Trail TP",
    "symbol": "HYPEUSD",
    "tf": "1D",
-   "tgt_r": 1.5,
+   "tgt_r": 1.75,
    "tp": 59.15962875000002
   },
   "fib|INJUSD|1d|-1|1793836800|6.558|1|L2@1794891803": {
@@ -242,7 +247,7 @@
   "fib|NEARUSD|1d|1|1786406400|6.019|2|L4@1794673984": {
    "best_r": 0.8075436497475318,
    "capped": false,
-   "checked_until": 1796648220,
+   "checked_until": 1796648520,
    "entry": 3.0602199999999997,
    "fill_ts": 1794687240,
    "id": "fib|NEARUSD|1d|1|1786406400|6.019|2|L4@1794673984",
