@@ -728,6 +728,12 @@ COINDCX_LIVE_MAX_OPEN = int(env_float("VICTUS_COINDCX_LIVE_MAX_OPEN", 0))
 # Replay Jan 2025 - Nov 2026 (research/open_risk_cap_replay.py): no cap +127R / max DD -50R / worst day -10.5R,
 # 5 a day +102R / -26R / -7.3R. 0 = no limit.
 COINDCX_LIVE_MAX_SIDE_PER_DAY = int(env_float("VICTUS_COINDCX_LIVE_MAX_SIDE_PER_DAY", 5))
+# At most N new trades (either side) in the last hour / 4 hours / 24 hours (lakky, 2026-12-07: "add per day and per hour trade
+# like 5 trade per day or 5 per hour or 5 per 4 hour"). Rolling windows over orders sent to the exchange; the journal's
+# Settings -> Auto trade sets them. 0 = no limit (the default, so nothing changes until he sets one).
+COINDCX_LIVE_MAX_PER_HOUR = int(env_float("VICTUS_COINDCX_LIVE_MAX_PER_HOUR", 0))
+COINDCX_LIVE_MAX_PER_4H = int(env_float("VICTUS_COINDCX_LIVE_MAX_PER_4H", 0))
+COINDCX_LIVE_MAX_PER_DAY = int(env_float("VICTUS_COINDCX_LIVE_MAX_PER_DAY", 0))
 # Kill switch (lakky, 2026-11-22, decision card "Breaks only + own SL + kill fix"): no new trade once the
 # realized P&L is COINDCX_LIVE_MAX_DRAWDOWN_R x COINDCX_LIVE_RISK below its best point (0 at the start).
 # Breaks only, Jan 2025 - Nov 2026 under the account rules: max drawdown 13.2R, worst run 7 losses, never

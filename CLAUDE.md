@@ -610,6 +610,10 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   that side were sent to the exchange the same UTC day; open trades are untouched. Replay Jan 2025 - Nov 2026
   (`research/open_risk_cap_replay.py`): no cap +127R / max DD -50R / worst day -10.5R, 5 a day +102R / -26R / -7.3R; hour-window
   caps no better (84% of fills land at the 00:00 UTC daily close). `tests/test_live_side_cap.py`.
+- **New-trade rate caps (2026-12-07, lakky: "add per day and per hour trade like 5 trade per day or 5 per hour or 5 per 4 hour").**
+  `COINDCX_LIVE_MAX_PER_HOUR` / `_PER_4H` / `_PER_DAY` (0 = off, the default): no new order while that many orders (either side)
+  were sent to the exchange in the last 1h / 4h / 24h (rolling, `coindcx_live.blocked`). The journal sets them (`maxPerHour`,
+  `maxPer4h`, `maxPerDay`, and the older side cap as `maxSidePerDay`); the rules line names them. `tests/test_live_rate_caps.py`.
 - **No cap on open live trades (2026-11-23, lakky: "Stop this 5 trade limit").** `COINDCX_LIVE_MAX_OPEN` 0 (default) =
   no limit; N > 0 (`VICTUS_COINDCX_LIVE_MAX_OPEN`) caps it again. One trade per coin and the 15R kill switch stay. The miss
   audit (`research/live_bot_miss_audit.py`, part `bot-misses`) found the cap skipped ARB (+1.49R) and TAO on 15 Nov;
