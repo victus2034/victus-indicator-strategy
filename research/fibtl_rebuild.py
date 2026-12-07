@@ -232,6 +232,8 @@ def live_match(state: Path, recs, since_live: float):
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--since", default="2026-06-01")
+    # File prefix: the 2025 history (lakky, 2026-12-07) is written beside the live rebuild, under its own name.
+    parser.add_argument("--name", default="fibtl_rebuild")
     parser.add_argument("--state", default="")
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
@@ -244,17 +246,17 @@ def main() -> None:
 
     got, opens = replay_all(since, now, args.limit)
     recs, results = records(got, opens)
-    with (OUT / "fibtl_rebuild_records.jsonl").open("w", encoding="utf-8") as fh:
+    with (OUT / f"{args.name}_records.jsonl").open("w", encoding="utf-8") as fh:
         for r in sorted(recs, key=lambda r: r["sent_ts"]):
             fh.write(json.dumps(r, sort_keys=True, default=str) + "\n")
-    (OUT / "fibtl_rebuild_results.json").write_text(json.dumps(results, sort_keys=True, default=str), encoding="utf-8")
+    (OUT / f"{args.name}_results.json").write_text(json.dumps(results, sort_keys=True, default=str), encoding="utf-8")
     meta = {"since": pd.Timestamp(since, unit="s", tz="UTC").isoformat(),
             "cutoff": pd.Timestamp(now, unit="s", tz="UTC").isoformat(),
             "built_at": pd.Timestamp(now, unit="s", tz="UTC").isoformat(),
             "rows": len(recs), "fib": sum(1 for r in recs if r["kind"] == "fib"),
             "trendline": sum(1 for r in recs if r["kind"] == "trendline" and not r.get("broken")),
             "tl_broken": sum(1 for r in recs if r.get("broken"))}
-    (OUT / "fibtl_rebuild_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    (OUT / f"{args.name}_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
 
     news = sum(1 for r in results.values() if r.get("news_window"))
     text = [f"# Fib + trendline backtest rebuilt under today's rules ({args.since} to "
@@ -268,7 +270,7 @@ def main() -> None:
         text += [""] + live_match(Path(args.state), recs, pd.Timestamp("2026-10-21 21:00", tz=IST).timestamp())
     levels = Counter((r["kind"], r.get("level")) for r in recs)
     text += ["", "Alerts by level: " + ", ".join(f"{k[1] or 'TL'} {v}" for k, v in sorted(levels.items(), key=str)), ""]
-    (OUT / "SUMMARY.md").write_text("\n".join(text) + "\n", encoding="utf-8")
+    (OUT / ("SUMMARY.md" if args.name == "fibtl_rebuild" else f"SUMMARY_{args.name}.md")).write_text("\n".join(text) + "\n", encoding="utf-8")
     print("\n".join(text))
 
 
