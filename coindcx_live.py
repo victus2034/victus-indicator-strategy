@@ -297,6 +297,10 @@ SETTINGS = {
     "minOrderX": ("COINDCX_LIVE_MIN_ORDER_MAX_X", NUM, 1.0, 10.0),
     "maxOpen": ("COINDCX_LIVE_MAX_OPEN", INT, 0, 50),               # 0 = no cap
     "killR": ("COINDCX_LIVE_MAX_DRAWDOWN_R", NUM, 0.0, 100.0),      # 0 = off
+    "maxSidePerDay": ("COINDCX_LIVE_MAX_SIDE_PER_DAY", INT, 0, 50),  # new buys / sells a UTC day, 0 = no limit
+    "maxPerHour": ("COINDCX_LIVE_MAX_PER_HOUR", INT, 0, 50),        # new trades in the last hour, 0 = no limit
+    "maxPer4h": ("COINDCX_LIVE_MAX_PER_4H", INT, 0, 50),            # ... in the last 4 hours
+    "maxPerDay": ("COINDCX_LIVE_MAX_PER_DAY", INT, 0, 100),         # ... in the last 24 hours
     "killFrom": ("COINDCX_LIVE_KILL_FROM", TS, 0, 0),
     # risk a trade per strategy (0 = "risk" above)
     "tlRisk": ("COINDCX_LIVE_TL_RISK", NUM, 0.0, 25.0),
@@ -856,6 +860,9 @@ def rules_text():
              f"+{config.COINDCX_LIVE_TREND_SHIFT_TO_R:g}R") if config.COINDCX_LIVE_TREND_TL else ""
     cap = (f"; at most {config.COINDCX_LIVE_MAX_SIDE_PER_DAY} new buys / sells a day"
            if config.COINDCX_LIVE_MAX_SIDE_PER_DAY > 0 else "")
+    rate = [f"{n} per {label}" for n, label in ((config.COINDCX_LIVE_MAX_PER_HOUR, "hour"), (config.COINDCX_LIVE_MAX_PER_4H, "4 hours"),
+                                                (config.COINDCX_LIVE_MAX_PER_DAY, "day")) if n > 0]
+    cap += ("; at most " + ", ".join(rate) + " new trades") if rate else ""
     return f"{kinds}, {sl} on breaks, kill switch " + (" or ".join(kill) if kill else "off") + fib + trend + cap
 
 
@@ -921,6 +928,13 @@ def blocked(state, order, now, btc_move=btc_move_today):
                 and o.get("side") == order["side"] and int(o.get("placed_ts") or 0) // DAY == today]
         if len(sent) >= cap:
             return f"{len(sent)} new {'buys' if order['side'] == 'long' else 'sells'} already today (limit {cap} a day)"
+    for cap, span, label in ((config.COINDCX_LIVE_MAX_PER_HOUR, 3600, "hour"), (config.COINDCX_LIVE_MAX_PER_4H, 4 * 3600, "4 hours"),
+                              (config.COINDCX_LIVE_MAX_PER_DAY, DAY, "24 hours")):
+        if cap > 0:
+            sent = [o for o in state["orders"].values() if o is not order and o.get("exchange_id")
+                    and now - span < int(o.get("placed_ts") or 0) <= now]
+            if len(sent) >= cap:
+                return f"{len(sent)} new trades in the last {label} already (limit {cap})"
     if config.COINDCX_LIVE_BTC_FILTER == "so_far":
         move = btc_move(now)
         if move is None or abs(move) > 1.5:
