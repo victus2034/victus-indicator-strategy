@@ -415,8 +415,8 @@
     "stopped_out": false
   },
   "BHARTIHEXA.NS|1w|long|1539.11|1484.14": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "BHARTIHEXA.NS|1w|long|1579.09|1528.12": {
@@ -840,7 +840,7 @@
   },
   "DELHIVERY.NS|1w|short|469.821|481.95": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "DIXON.NS|1M|long|11680.7|7739.22": {
@@ -962,6 +962,7 @@
   },
   "EXIDEIND.NS|1d|long|368.317|356.197": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "EXIDEIND.NS|1d|long|377.132|365.893": {
@@ -1507,10 +1508,6 @@
     "reached_entry": false,
     "stopped_out": false
   },
-  "IRCTC.NS|1d|short|465.406|474.6": {
-    "reached_entry": false,
-    "stopped_out": false
-  },
   "IREDA.NS|1w|long|117.931|113.491": {
     "reached_entry": false,
     "stopped_out": false
@@ -1660,7 +1657,7 @@
   "JYOTICNC.NS|1M|short|1088.41|1215.49": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "JYOTICNC.NS|1M|short|1190.07|1230": {
     "reached_entry": true,
@@ -2395,6 +2392,7 @@
   },
   "REDINGTON.NS|1M|long|316.814|287.72": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "REDINGTON.NS|1M|long|341.915|262.619": {
@@ -2598,8 +2596,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1796702520.390697,
-  "_last_check|nse": 1796702520.390697,
+  "_last_check|crypto": 1796702792.123781,
+  "_last_check|nse": 1796702792.123781,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1796618816.392162,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3513,7 +3511,7 @@
   "_level_ready|ETHUSD|30m|short|2725.55|2746.49": 1790673693.727535,
   "_level_ready|ETHUSD|30m|short|2736|2751.5": 1790915161.963091,
   "_level_ready|EXIDEIND.NS|1M|long|347.742|279.591": 1793764008.797417,
-  "_level_ready|EXIDEIND.NS|1d|long|368.317|356.197": 1796617605.959895,
+  "_level_ready|EXIDEIND.NS|1d|long|368.317|356.197": 1796702792.123781,
   "_level_ready|EXIDEIND.NS|1d|long|377.132|365.893": 1796356021.58841,
   "_level_ready|EXIDEIND.NS|1d|short|378.596|383.1": 1794541608.650168,
   "_level_ready|EXIDEIND.NS|1d|short|380.873|395.669": 1794546712.58124,
@@ -4657,7 +4655,7 @@
   "_level_ready|RECLTD.NS|1d|short|305.17|308": 1796110329.817712,
   "_level_ready|RECLTD.NS|1d|short|314.812|328.122": 1794456993.186632,
   "_level_ready|RECLTD.NS|1w|long|282.453|266.972": 1793764008.797417,
-  "_level_ready|REDINGTON.NS|1M|long|316.814|287.72": 1796274098.61124,
+  "_level_ready|REDINGTON.NS|1M|long|316.814|287.72": 1796702792.123781,
   "_level_ready|REDINGTON.NS|1M|long|341.915|262.619": 1794973600.547603,
   "_level_ready|REDINGTON.NS|1d|long|320.786|312.5": 1793677896.558765,
   "_level_ready|REDINGTON.NS|1d|long|325.643|320.4": 1793943696.191962,
@@ -5242,7 +5240,7 @@
   "_ready|ETHUSD|4h": 1789488358.32405,
   "_ready|EUL/USDT|30m": 1789439750.580446,
   "_ready|EXIDEIND.NS|1M": 1793764008.797417,
-  "_ready|EXIDEIND.NS|1d": 1796617605.959895,
+  "_ready|EXIDEIND.NS|1d": 1796702792.123781,
   "_ready|EXIDEIND.NS|1w": 1796269607.084117,
   "_ready|FACT.NS|1M": 1792641484.218837,
   "_ready|FACT.NS|1d": 1794887199.104532,
@@ -5559,7 +5557,7 @@
   "_ready|RE/USDT|4h": 1788948356.002419,
   "_ready|RECLTD.NS|1d": 1796110329.817712,
   "_ready|RECLTD.NS|1w": 1793764008.797417,
-  "_ready|REDINGTON.NS|1M": 1796274098.61124,
+  "_ready|REDINGTON.NS|1M": 1796702792.123781,
   "_ready|REDINGTON.NS|1d": 1796019713.013455,
   "_ready|REDINGTON.NS|1w": 1796274098.61124,
   "_ready|RIVERUSD|1d": 1791778893.859646,
