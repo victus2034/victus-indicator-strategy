@@ -20,8 +20,8 @@
   "fill_ts": 1796634000,
   "filled": true,
   "half": true,
-  "outcome": "open",
-  "r1": false,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
   "resolved": false,
   "sl": false
@@ -1158,14 +1158,15 @@
  "fib|AARTIIND.NS|4h|-1|1794541500|433.3999938964844|2@1796284221": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796715900,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|AARTIIND.NS|4h|1|1781149500|551.75|2@1790741090": {
@@ -1490,16 +1491,31 @@
  },
  "fib|AAVEUSD|4h|-1|1796140800|70.77|2@1796561133": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796698800,
   "fill_ts": 1796608800,
   "filled": true,
   "half": true,
-  "outcome": "open",
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
+ },
+ "fib|AAVEUSD|4h|-1|1796140800|70.77|2|L4@1796722168": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796731200,
+  "fill_ts": 1796724000,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "fib|AAVEUSD|4h|-1|1796140800|85.11|1|L2@1796357006": {
   "ambiguous": false,
@@ -1951,14 +1967,15 @@
  "fib|ABSLAMC.NS|1d|-1|1789065000|800.5|2@1795586393": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796708700,
   "fill_ts": 1795664700,
   "filled": true,
   "half": true,
-  "outcome": "1R",
+  "outcome": "2R",
   "r1": true,
-  "r2": false,
-  "resolved": false,
+  "r2": true,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|ABSLAMC.NS|1d|-1|1789065000|942.5|2@1791184475": {
@@ -2100,22 +2117,23 @@
  "fib|ABSLAMC.NS|4h|1|1793591100|998.2999877929688|1|L2@1796117730": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796708700,
   "fill_ts": 1796269500,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "fib|ABSLAMC.NS|4h|1|1793591100|998.2999877929688|2@1796358353": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796708700,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -2251,15 +2269,16 @@
  },
  "fib|ACC.NS|4h|1|1793087100|1290.5999755859375|2@1796275209": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796723100,
   "fill_ts": 1796363100,
   "filled": true,
-  "half": false,
-  "outcome": "open",
+  "half": true,
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|ACC.NS|4h|1|1793087100|1290.5999755859375|2|L4@1796371085": {
@@ -3484,14 +3503,15 @@
  "fib|AFFLE.NS|4h|-1|1796010300|1585.0|1|L2@1796617945": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796629500,
   "filled": true,
   "half": true,
-  "outcome": "1R",
+  "outcome": "2R",
   "r1": true,
-  "r2": false,
-  "resolved": false,
+  "r2": true,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|AFFLE.NS|4h|-1|1796010300|1585.0|2@1796632211": {
@@ -4224,6 +4244,19 @@
   "resolved": true,
   "sl": false
  },
+ "fib|AMBER.NS|1M|-1|1777573800|5855.5|1|L2@1796714889": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|AMBER.NS|1d|-1|1787855400|5855.5|1|L1@1794369443": {
   "ambiguous": false,
   "be": false,
@@ -4264,6 +4297,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "fib|AMBER.NS|1w|-1|1777833000|5855.5|1|L2@1796714889": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|AMBER.NS|4h|-1|1791359100|6380.0|1|L2@1792555383": {
@@ -5118,6 +5164,32 @@
   "r1": true,
   "r2": false,
   "resolved": true,
+  "sl": false
+ },
+ "fib|ANTHEM.NS|4h|1|1794973500|1109.0|1|L2@1796716943": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "fib|ANTHEM.NS|4h|1|1794973500|1109.0|2@1796721650": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|APARINDS.NS|1M|1|1743445800|19265.0|1|L1@1792726967": {
@@ -6057,6 +6129,32 @@
   "resolved": true,
   "sl": false
  },
+ "fib|ASTRAL.NS|4h|-1|1795664700|1216.300048828125|1|L2@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "fib|ASTRAL.NS|4h|-1|1795664700|1216.300048828125|2@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|ATGL.NS|1d|-1|1789669800|519.0499877929688|1|L1@1793783368": {
   "ambiguous": false,
   "be": false,
@@ -6251,6 +6349,32 @@
   "end_ts": null,
   "fill_ts": 1793298600,
   "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "fib|ATUL.NS|4h|-1|1794195900|4971.0|1|L2@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "fib|ATUL.NS|4h|-1|1794195900|4971.0|2@1796705969": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -7085,15 +7209,16 @@
  },
  "fib|BAJAJHFL.NS|1d|1|1792953000|83.75|2|L4@1796356012": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
-  "half": false,
-  "outcome": "open",
+  "be": true,
+  "end_ts": 1796719500,
+  "fill_ts": 1796708700,
+  "filled": true,
+  "half": true,
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|BAJAJHFL.NS|4h|-1|1770090300|72.75|2@1791364190": {
@@ -7167,15 +7292,16 @@
  },
  "fib|BAJAJHFL.NS|4h|1|1792986300|83.62000274658203|2|L4@1796356012": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
-  "half": false,
-  "outcome": "open",
+  "be": true,
+  "end_ts": 1796719500,
+  "fill_ts": 1796708700,
+  "filled": true,
+  "half": true,
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|BALKRISIND.NS|1M|-1|1722450600|1964.699951171875|1|L1@1793851782": {
@@ -7503,8 +7629,8 @@
   "fill_ts": 1796363100,
   "filled": true,
   "half": true,
-  "outcome": "open",
-  "r1": false,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
   "resolved": false,
   "sl": false
@@ -7612,8 +7738,8 @@
   "fill_ts": 1796363100,
   "filled": true,
   "half": true,
-  "outcome": "open",
-  "r1": false,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
   "resolved": false,
   "sl": false
@@ -7940,23 +8066,24 @@
  "fib|BCHUSD|4h|-1|1796328000|148.95|2@1796589948": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796720400,
   "fill_ts": 1796612400,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "fib|BCHUSD|4h|-1|1796328000|148.95|2|L4@1796658200": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
-  "half": false,
+  "fill_ts": 1796716800,
+  "filled": true,
+  "half": true,
   "outcome": "open",
   "r1": false,
   "r2": false,
@@ -9109,6 +9236,19 @@
   "resolved": true,
   "sl": false
  },
+ "fib|BIOCON.NS|1d|-1|1784140200|318.3999938964844|2@1796714027": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796715900,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|BIOCON.NS|1w|-1|1783881000|318.3999938964844|1|L1@1793245698": {
   "ambiguous": false,
   "be": true,
@@ -9141,8 +9281,8 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796668200,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -10468,14 +10608,15 @@
  "fib|CARBORUNIV.NS|1d|-1|1790188200|964.9000244140625|1|L2@1796103306": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796708700,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|CARBORUNIV.NS|1d|-1|1790188200|987.2999877929688|1|L1@1793764080": {
@@ -14195,6 +14336,19 @@
   "resolved": true,
   "sl": false
  },
+ "fib|DALBHARAT.NS|1d|1|1793298600|1600.0|2|L4@1796717442": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|DALBHARAT.NS|1w|1|1584901800|2548.39990234375|1|L2@1792640596": {
   "ambiguous": false,
   "be": false,
@@ -14400,6 +14554,19 @@
   "resolved": true,
   "sl": false
  },
+ "fib|DALBHARAT.NS|4h|1|1793331900|1598.9000244140625|2|L4@1796717442": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|DATAPATTNS.NS|1M|1|1740767400|5000.0|1|L1@1792640596": {
   "ambiguous": false,
   "be": false,
@@ -14475,7 +14642,7 @@
   "end_ts": null,
   "fill_ts": 1792607400,
   "filled": true,
-  "half": false,
+  "half": true,
   "outcome": "open",
   "r1": false,
   "r2": false,
@@ -14748,6 +14915,19 @@
   "sl": true
  },
  "fib|DEEPAKNTR.NS|1w|-1|1778437800|1421.199951171875|1|L2@1793332054": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "fib|DEEPAKNTR.NS|1w|-1|1778437800|1421.199951171875|2@1796702019": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
@@ -16214,6 +16394,20 @@
   "resolved": true,
   "sl": false
  },
+ "fib|ENAUSD|4h|-1|1796126400|0.07748|2|L4@1796752866": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796756400,
+  "fill_ts": 1796756400,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
  "fib|ENAUSD|4h|1|1789344000|0.29469|2@1791893892": {
   "ambiguous": false,
   "be": false,
@@ -16627,15 +16821,16 @@
  },
  "fib|ESCORTS.NS|1d|1|1794940200|2793.60009765625|1|L2@1796281542": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796715900,
   "fill_ts": 1796355900,
   "filled": true,
-  "half": false,
-  "outcome": "open",
+  "half": true,
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|ESCORTS.NS|1d|1|1794940200|2793.60009765625|2@1796359231": {
@@ -16696,15 +16891,16 @@
  },
  "fib|ESCORTS.NS|4h|1|1794973500|2791.10009765625|1|L2@1796281542": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796715900,
   "fill_ts": 1796355900,
   "filled": true,
-  "half": false,
-  "outcome": "open",
+  "half": true,
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|ESCORTS.NS|4h|1|1794973500|2791.10009765625|2@1796359231": {
@@ -17222,15 +17418,16 @@
  },
  "fib|EXIDEIND.NS|1d|1|1792693800|416.79998779296875|2@1796615764": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796705100,
   "fill_ts": 1796622300,
   "filled": true,
-  "half": false,
-  "outcome": "open",
+  "half": true,
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|EXIDEIND.NS|1w|-1|1786300200|328.6499938964844|1|L1@1793782153": {
@@ -17536,15 +17733,16 @@
  },
  "fib|FEDERALBNK.NS|4h|-1|1796024700|342.1499938964844|1|L2@1796361732": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
-  "half": false,
-  "outcome": "open",
+  "be": true,
+  "end_ts": 1796719500,
+  "fill_ts": 1796701500,
+  "filled": true,
+  "half": true,
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|FEDERALBNK.NS|4h|1|1778643900|371.70001220703125|1|L2@1793688202": {
@@ -18175,15 +18373,16 @@
  },
  "fib|FORCEMOT.NS|1w|-1|1771180200|16184.0|2|L4@1796187729": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796581800,
   "fill_ts": 1796236200,
   "filled": true,
   "half": true,
-  "outcome": "open",
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|FORCEMOT.NS|4h|-1|1792381500|16184.0|1|L2@1793072597": {
@@ -18315,8 +18514,8 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -18339,6 +18538,20 @@
   "sl": true
  },
  "fib|FORTIS.NS|1w|-1|1760293800|704.9500122070312|1|L2@1796287279": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796668200,
+  "fill_ts": 1796668200,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "fib|FORTIS.NS|1w|-1|1760293800|704.9500122070312|2@1796701518": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
@@ -18382,15 +18595,16 @@
  "fib|FORTIS.NS|4h|-1|1787888700|705.0999755859375|2|L4@1796286437": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796287500,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "fib|FSL.NS|1M|1|1654021800|422.29998779296875|1|L2@1793591264": {
   "ambiguous": false,
@@ -18570,6 +18784,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "fib|GABRIEL.NS|1d|-1|1794421800|1398.199951171875|1|L2@1796721650": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|GABRIEL.NS|1d|1|1774809000|1600.0|1|L1@1792728838": {
@@ -19053,6 +19280,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "fib|GICRE.NS|4h|-1|1796010300|330.70001220703125|1|L2@1796718304": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|GICRE.NS|4h|-1|1796010300|333.5|1|L2@1796373046": {
@@ -20161,6 +20401,19 @@
   "resolved": true,
   "sl": true
  },
+ "fib|GODIGIT.NS|4h|-1|1795664700|232.25|1|L2@1796711663": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|GODIGIT.NS|4h|1|1789962300|293.6000061035156|2@1793332054": {
   "ambiguous": false,
   "be": true,
@@ -20463,6 +20716,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "fib|GODREJIND.NS|4h|1|1793591100|1177.5999755859375|2@1796709079": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|GODREJPROP.NS|1d|-1|1788373800|1468.4000244140625|1|L1@1793685050": {
@@ -22156,15 +22422,16 @@
  },
  "fib|HINDPETRO.NS|1d|-1|1770057000|316.20001220703125|1|L2@1794542271": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796701500,
   "fill_ts": 1794887100,
   "filled": true,
   "half": true,
-  "outcome": "open",
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|HINDPETRO.NS|1d|-1|1770057000|316.20001220703125|2@1794378497": {
@@ -22266,18 +22533,59 @@
  },
  "fib|HSCL.NS|1d|-1|1789929000|484.1499938964844|1|L2@1793850487": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796701500,
   "fill_ts": 1794195900,
   "filled": true,
   "half": true,
   "outcome": "1R",
   "r1": true,
   "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "fib|HSCL.NS|1d|-1|1789929000|484.1499938964844|2@1796705969": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796708700,
+  "fill_ts": 1796708700,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "fib|HSCL.NS|1d|-1|1789929000|484.1499938964844|2|L4@1796706468": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796708700,
+  "filled": true,
+  "half": true,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
   "resolved": false,
   "sl": false
  },
  "fib|HSCL.NS|1w|-1|1784485800|484.1499938964844|1|L1@1794196098": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796668200,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "fib|HSCL.NS|1w|-1|1784485800|484.1499938964844|1|L2@1796706468": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
@@ -22316,6 +22624,33 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "fib|HSCL.NS|4h|-1|1789962300|485.3500061035156|2@1796705969": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796708700,
+  "fill_ts": 1796708700,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "fib|HSCL.NS|4h|-1|1789962300|485.3500061035156|2|L4@1796706468": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796708700,
+  "filled": true,
+  "half": true,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|HUDCO.NS|1d|-1|1778178600|141.80999755859375|1|L1@1794368888": {
@@ -23960,15 +24295,16 @@
  },
  "fib|IKS.NS|1M|1|1743445800|1970.0|2@1792640596": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796581800,
   "fill_ts": 1795631400,
   "filled": true,
   "half": true,
-  "outcome": "open",
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|IKS.NS|1d|-1|1790101800|1582.5|1|L1@1793084904": {
@@ -24015,15 +24351,16 @@
  },
  "fib|IKS.NS|1w|1|1743964200|1970.0|2@1792640596": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796581800,
   "fill_ts": 1795631400,
   "filled": true,
   "half": true,
-  "outcome": "open",
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|IKS.NS|4h|-1|1790135100|1583.199951171875|1|L2@1793764080": {
@@ -24429,6 +24766,19 @@
   "resolved": true,
   "sl": false
  },
+ "fib|IOB.NS|1d|-1|1794335400|29.670000076293945|1|L2@1796703746": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|IOB.NS|1d|1|1792953000|33.040000915527344|1|L2@1794819506": {
   "ambiguous": false,
   "be": false,
@@ -24594,6 +24944,19 @@
   "resolved": true,
   "sl": false
  },
+ "fib|IOB.NS|4h|-1|1794368700|29.670000076293945|1|L2@1796703746": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|IOB.NS|4h|1|1792986300|33.029998779296875|1|L2@1794819506": {
   "ambiguous": false,
   "be": false,
@@ -24665,15 +25028,16 @@
  },
  "fib|IPCALAB.NS|1d|-1|1789669800|1458.4000244140625|2|L4@1796269624": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796712300,
   "fill_ts": 1796273100,
   "filled": true,
   "half": true,
-  "outcome": "open",
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|IPCALAB.NS|1d|1|1786300200|2038.0|1|L1@1793332054": {
@@ -24748,15 +25112,16 @@
  },
  "fib|IPCALAB.NS|4h|-1|1789717500|1464.9000244140625|2|L4@1796269624": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796715900,
   "fill_ts": 1796273100,
   "filled": true,
   "half": true,
-  "outcome": "open",
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|IPCALAB.NS|4h|1|1786347900|2037.5|1|L2@1792727613": {
@@ -25039,14 +25404,15 @@
  "fib|IRCTC.NS|1d|-1|1794335400|441.0|1|L2@1796097001": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796705100,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|IRCTC.NS|1d|-1|1794335400|441.0|2@1795751901": {
@@ -25159,6 +25525,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "fib|IRCTC.NS|4h|-1|1795751100|438.70001220703125|1|L2@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|IRCTC.NS|4h|1|1793346300|467.6000061035156|1|L2@1793936892": {
@@ -25913,7 +26292,7 @@
   "end_ts": null,
   "fill_ts": 1796633100,
   "filled": true,
-  "half": false,
+  "half": true,
   "outcome": "open",
   "r1": false,
   "r2": false,
@@ -25980,8 +26359,8 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796581800,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -25993,8 +26372,8 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796581800,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -26076,7 +26455,7 @@
   "end_ts": null,
   "fill_ts": 1796633100,
   "filled": true,
-  "half": false,
+  "half": true,
   "outcome": "open",
   "r1": false,
   "r2": false,
@@ -26085,15 +26464,16 @@
  },
  "fib|JSL.NS|1M|1|1743445800|884.0|1|L2@1796104670": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796581800,
   "fill_ts": 1796149800,
   "filled": true,
   "half": true,
-  "outcome": "open",
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|JSL.NS|1M|1|1743445800|884.0|2@1792731243": {
@@ -26275,6 +26655,19 @@
   "r2": true,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "fib|JSL.NS|4h|-1|1796024700|698.3499755859375|1|L2@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|JSL.NS|4h|-1|1796024700|703.5|1|L2@1796357006": {
@@ -26513,14 +26906,15 @@
  "fib|JSWINFRA.NS|1w|1|1775413800|375.5|2@1793159284": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796581800,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|JSWINFRA.NS|4h|-1|1790048700|303.29998779296875|1|L2@1794815301": {
@@ -26652,8 +27046,8 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796668200,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -26979,6 +27373,19 @@
   "resolved": true,
   "sl": false
  },
+ "fib|KAJARIACER.NS|1d|1|1793212200|1255.699951171875|1|L2@1796705109": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|KAJARIACER.NS|1w|-1|1727029800|758.7000122070312|1|L2@1793591264": {
   "ambiguous": false,
   "be": false,
@@ -27149,23 +27556,24 @@
  },
  "fib|KAJARIACER.NS|4h|1|1794973500|1255.699951171875|2@1796369421": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796705100,
   "fill_ts": 1796377500,
   "filled": true,
-  "half": false,
-  "outcome": "open",
+  "half": true,
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|KAJARIACER.NS|4h|1|1794973500|1255.699951171875|2|L4@1796615253": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -27577,6 +27985,19 @@
   "resolved": false,
   "sl": false
  },
+ "fib|KEI.NS|1M|1|1743445800|5899.0|2@1796711663": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|KEI.NS|1M|1|1743445800|5899.0|2|L4@1792730659": {
   "ambiguous": false,
   "be": false,
@@ -27674,28 +28095,58 @@
  "fib|KEI.NS|4h|-1|1794455100|3635.300048828125|1|L2@1796270485": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796705100,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|KEI.NS|4h|-1|1796269500|3627.0|1|L2@1796635719": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "end_ts": 1796701500,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "fib|KEI.NS|4h|-1|1796269500|3627.0|2@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796705100,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "fib|KEI.NS|4h|-1|1796269500|3627.0|2|L4@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796705100,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "fib|KIMS.NS|1M|1|1717180200|858.0|1|L1@1793591264": {
   "ambiguous": false,
@@ -28273,6 +28724,48 @@
   "resolved": true,
   "sl": true
  },
+ "fib|KPRMILL.NS|4h|-1|1796615100|1191.300048828125|1|L2@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796719500,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "fib|KPRMILL.NS|4h|-1|1796615100|1191.300048828125|2@1796704237": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796719500,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "fib|KPRMILL.NS|4h|-1|1796615100|1191.300048828125|2|L4@1796720145": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796723100,
+  "fill_ts": 1796723100,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
  "fib|KPRMILL.NS|4h|1|1773287100|1328.300048828125|2@1791517992": {
   "ambiguous": false,
   "be": false,
@@ -28769,6 +29262,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "fib|LINDEINDIA.NS|1d|1|1793298600|7099.0|1|L2@1796712678": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796723100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|LINDEINDIA.NS|4h|-1|1792136700|5544.0|1|L2@1793677702": {
@@ -29517,6 +30023,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "fib|LTTS.NS|1M|-1|1722450600|3010.0|2@1796712170": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "fib|LTTS.NS|1d|-1|1764786600|3010.0|2|L4@1793075717": {
   "ambiguous": false,
@@ -30699,8 +31218,8 @@
   "fill_ts": 1796276700,
   "filled": true,
   "half": true,
-  "outcome": "open",
-  "r1": false,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
   "resolved": false,
   "sl": false
@@ -30781,8 +31300,8 @@
   "fill_ts": 1796276700,
   "filled": true,
   "half": true,
-  "outcome": "open",
-  "r1": false,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
   "resolved": false,
   "sl": false
@@ -31769,7 +32288,7 @@
   "end_ts": null,
   "fill_ts": 1796186700,
   "filled": true,
-  "half": false,
+  "half": true,
   "outcome": "open",
   "r1": false,
   "r2": false,
@@ -31814,6 +32333,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "fib|NATIONALUM.NS|4h|-1|1794455100|285.45001220703125|2@1796721137": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|NAUKRI.NS|1M|-1|1735669800|908.2999877929688|1|L1@1793591264": {
@@ -32548,15 +33080,16 @@
  },
  "fib|NEARUSD|4h|-1|1796328000|2.499|1|L2@1796560368": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796706000,
   "fill_ts": 1796565600,
   "filled": true,
   "half": true,
   "outcome": "1R",
   "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|NEARUSD|4h|1|1791475200|6.019|2@1791890964": {
@@ -34561,15 +35094,16 @@
  },
  "fib|OLAELEC.NS|1d|-1|1793125800|28.6299991607666|2@1796372555": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796701500,
   "fill_ts": 1796373900,
   "filled": true,
   "half": true,
   "outcome": "1R",
   "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|OLAELEC.NS|1d|-1|1793125800|28.6299991607666|2|L4@1796374712": {
@@ -34631,26 +35165,27 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
-  "r2": false,
-  "resolved": false,
-  "sl": false
- },
- "fib|OLAELEC.NS|4h|-1|1793159100|28.6299991607666|2@1796368572": {
-  "ambiguous": false,
-  "be": false,
-  "end_ts": null,
-  "fill_ts": 1796370300,
+  "fill_ts": 1796701500,
   "filled": true,
   "half": true,
   "outcome": "1R",
   "r1": true,
   "r2": false,
   "resolved": false,
+  "sl": false
+ },
+ "fib|OLAELEC.NS|4h|-1|1793159100|28.6299991607666|2@1796368572": {
+  "ambiguous": false,
+  "be": true,
+  "end_ts": 1796701500,
+  "fill_ts": 1796370300,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|OLAELEC.NS|4h|-1|1793159100|28.6299991607666|2|L4@1796374712": {
@@ -35143,15 +35678,16 @@
  "fib|ONESOURCE.NS|1w|1|1769365800|1917.800048828125|2@1796272345": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796581800,
   "fill_ts": 1796322600,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "fib|ONESOURCE.NS|1w|1|1769365800|1917.800048828125|2|L4@1792554228": {
   "ambiguous": true,
@@ -35253,15 +35789,16 @@
  },
  "fib|OPUSD|4h|-1|1795896000|0.05488|2@1796559598": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796727600,
   "fill_ts": 1796569200,
   "filled": true,
   "half": true,
   "outcome": "1R",
   "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|PAGEIND.NS|1M|1|1583001000|54349.1015625|2@1792640596": {
@@ -35919,6 +36456,33 @@
  "fib|PERSISTENT.NS|4h|1|1795059900|6441.5|2@1796288752": {
   "ambiguous": false,
   "be": false,
+  "end_ts": 1796719500,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "no fill",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "fib|PERSISTENT.NS|4h|1|1796283900|6451.0|1|L2@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "fib|PERSISTENT.NS|4h|1|1796283900|6451.0|2@1796702019": {
+  "ambiguous": false,
+  "be": false,
   "end_ts": null,
   "fill_ts": null,
   "filled": false,
@@ -36282,7 +36846,7 @@
   "end_ts": null,
   "fill_ts": 1796273100,
   "filled": true,
-  "half": false,
+  "half": true,
   "outcome": "open",
   "r1": false,
   "r2": false,
@@ -37916,6 +38480,19 @@
   "resolved": true,
   "sl": true
  },
+ "fib|PREMIERENE.NS|1d|-1|1793817000|792.9500122070312|1|L2@1796714027": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796715900,
+  "filled": true,
+  "half": true,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|PREMIERENE.NS|1d|1|1793039400|908.3499755859375|1|L1@1793854221": {
   "ambiguous": false,
   "be": true,
@@ -38055,6 +38632,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "fib|PREMIERENE.NS|4h|-1|1793850300|792.9500122070312|1|L2@1796713195": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796715900,
+  "filled": true,
+  "half": true,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "fib|PREMIERENE.NS|4h|1|1793087100|908.3499755859375|1|L2@1793859773": {
   "ambiguous": false,
@@ -38334,6 +38924,19 @@
   "resolved": true,
   "sl": false
  },
+ "fib|PTCIL.NS|1d|1|1792953000|27890.0|2@1796719662": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796723100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "fib|PTCIL.NS|4h|1|1790567100|26050.0|1|L2@1792730046": {
   "ambiguous": false,
   "be": true,
@@ -38374,6 +38977,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "fib|PTCIL.NS|4h|1|1793000700|27865.0|2@1796719662": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796723100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "fib|PWL.NS|1d|1|1780511400|159.42999267578125|1|L2@1793159284": {
@@ -38834,14 +39450,15 @@
  "fib|QQQXUSD|4h|1|1795608000|676.28|2@1796653796": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796727600,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|RADICO.NS|1d|1|1779993000|4747.0|1|L1@1792564440": {
@@ -39991,14 +40608,15 @@
  "fib|SLVONUSD|4h|1|1796356800|42.79|2|L4@1796659022": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796731200,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|SNDKBUSD|1w|-1|1782086400|972.22|1|L1@1793212712": {
@@ -40907,15 +41525,16 @@
  },
  "fib|SUIUSD|4h|-1|1795435200|0.497|1|L2@1796561133": {
   "ambiguous": false,
-  "be": false,
-  "end_ts": null,
+  "be": true,
+  "end_ts": 1796731200,
   "fill_ts": 1796630400,
   "filled": true,
   "half": true,
-  "outcome": "open",
+  "outcome": "BE",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "fib|SUIUSD|4h|1|1792339200|1.0562|1|L2@1792636378": {
@@ -41342,8 +41961,8 @@
   "fill_ts": 1796572800,
   "filled": true,
   "half": true,
-  "outcome": "open",
-  "r1": false,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
   "resolved": false,
   "sl": false
@@ -44916,15 +45535,16 @@
  "tlbreak|AAVEUSD|4h|0|1789574400|1795233600@1796429017": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796720400,
   "fill_ts": 1796432400,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|AAVEUSD|4h|0|1795233600|1795608000@1796400005": {
   "ambiguous": false,
@@ -45673,6 +46293,32 @@
   "resolved": true,
   "sl": true
  },
+ "tlbreak|AJANTPHARM.NS|1d|0|1780425000|1792607400@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tlbreak|AJANTPHARM.NS|4h|0|1792640700|1795059900@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tlbreak|ALKEM.NS|4h|0|1792986300|1795419900@1796615253": {
   "ambiguous": false,
   "be": false,
@@ -45714,6 +46360,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tlbreak|AMBER.NS|4h|1|1787888700|1795664700@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tlbreak|AMBER.NS|4h|1|1791359100|1792122300@1793850487": {
   "ambiguous": false,
@@ -46514,6 +47173,19 @@
   "resolved": true,
   "sl": true
  },
+ "tlbreak|ATHERENERG.NS|4h|1|1794800700|1796024700@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tlbreak|ATUL.NS|1M|0|1396290600|1583001000@1793591264": {
   "ambiguous": false,
   "be": false,
@@ -46543,15 +47215,16 @@
  "tlbreak|ATUL.NS|1d|0|1743964200|1793298600@1796615253": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796705100,
   "fill_ts": 1796618700,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|ATUL.NS|1w|0|1584901800|1743964200@1793591264": {
   "ambiguous": false,
@@ -47164,14 +47837,15 @@
  "tlbreak|BEML.NS|1d|1|1761244200|1794335400@1796010657": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796013900,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tlbreak|BEML.NS|4h|0|1792986300|1793936700@1795420086": {
@@ -47315,27 +47989,29 @@
  "tlbreak|BIOCON.NS|4h|1|1787802300|1790149500@1793864995": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796712300,
   "fill_ts": 1793868300,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tlbreak|BIOCON.NS|4h|1|1790149500|1794195900@1796183293": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796712300,
   "fill_ts": 1796186700,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tlbreak|BLUESTARCO.NS|1d|1|1773167400|1777314600@1795146501": {
@@ -47916,6 +48592,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tlbreak|CASTROLIND.NS|4h|1|1790567100|1792381500@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tlbreak|CDSL.NS|1d|1|1783881000|1787769000@1794541693": {
   "ambiguous": false,
@@ -48656,14 +49345,15 @@
  "tlbreak|COLPAL.NS|4h|0|1793605500|1794973500@1796197783": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796719500,
   "fill_ts": 1796201100,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tlbreak|COLPAL.NS|4h|1|1789717500|1791517500@1795074494": {
@@ -48819,14 +49509,15 @@
  "tlbreak|COROMANDEL.NS|4h|1|1794383100|1795146300@1796629829": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796633100,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tlbreak|CPPLUS.NS|1d|1|1791916200|1793903400@1796010657": {
@@ -48855,6 +49546,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tlbreak|CPPLUS.NS|4h|1|1791949500|1796010300@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tlbreak|CREDITACC.NS|1M|0|1585679400|1638297000@1793591264": {
@@ -49037,8 +49741,8 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796668200,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -49339,6 +50043,19 @@
   "resolved": true,
   "sl": true
  },
+ "tlbreak|DEEPAKNTR.NS|1d|1|1792002600|1794421800@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tlbreak|DEEPAKNTR.NS|4h|1|1788234300|1792035900@1794383301": {
   "ambiguous": false,
   "be": false,
@@ -49366,6 +50083,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tlbreak|DEEPAKNTR.NS|4h|1|1792035900|1794469500@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tlbreak|DELHIVERY.NS|1d|1|1783621800|1788114600@1793764080": {
   "ambiguous": false,
@@ -49449,6 +50179,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tlbreak|DIXON.NS|4h|1|1790567100|1795578300@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tlbreak|DOGEUSD|1w|0|1685923200|1785110400@1794788940": {
@@ -49691,15 +50434,16 @@
  "tlbreak|EMMVEE.NS|4h|0|1793763900|1795405500@1796629829": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796633100,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|EMMVEE.NS|4h|1|1789962300|1794541500@1795679313": {
   "ambiguous": false,
@@ -49746,15 +50490,16 @@
  "tlbreak|ENAUSD|1d|0|1786838400|1795219200@1796429017": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796745600,
   "fill_ts": 1796443200,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|ENAUSD|4h|0|1787760000|1794686400@1795104210": {
   "ambiguous": false,
@@ -49829,15 +50574,16 @@
  "tlbreak|ENAUSD|4h|0|1795233600|1795608000@1796429017": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796734800,
   "fill_ts": 1796432400,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|ENAUSD|4h|0|1795608000|1795982400@1796285064": {
   "ambiguous": false,
@@ -49886,6 +50632,33 @@
   "be": false,
   "end_ts": 1796122800,
   "fill_ts": 1796086800,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tlbreak|ENAUSD|4h|1|1795435200|1796126400@1796760357": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796763600,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tlbreak|ENAUSD|4h|1|1796270400|1796572800@1796731554": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796738400,
+  "fill_ts": 1796734800,
   "filled": true,
   "half": true,
   "outcome": "1R",
@@ -50033,6 +50806,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tlbreak|ETHFIUSD|4h|1|1796328000|1796601600@1796760357": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796763600,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tlbreak|ETHUSD|1d|0|1744156800|1780704000@1796429017": {
   "ambiguous": false,
@@ -50266,6 +51052,19 @@
   "resolved": true,
   "sl": true
  },
+ "tlbreak|FACT.NS|4h|0|1793591100|1795592700@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tlbreak|FACT.NS|4h|1|1781581500|1787629500@1794383301": {
   "ambiguous": false,
   "be": false,
@@ -50278,6 +51077,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tlbreak|FACT.NS|4h|1|1794555900|1795664700@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tlbreak|FARTCOINUSD|4h|0|1795233600|1795608000@1795953625": {
@@ -50871,6 +51683,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tlbreak|GILLETTE.NS|1d|1|1770748200|1779820200@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tlbreak|GILLETTE.NS|1d|1|1779820200|1785090600@1796356012": {
   "ambiguous": false,
@@ -51927,15 +52752,16 @@
  "tlbreak|IFCI.NS|1d|0|1774809000|1793298600@1796615253": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796618700,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|IFCI.NS|1w|0|1688322600|1743964200@1793591264": {
   "ambiguous": false,
@@ -51966,15 +52792,16 @@
  "tlbreak|IFCI.NS|4h|0|1774856700|1793346300@1796371085": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796373900,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|IGL.NS|1d|1|1767033000|1781634600@1795405703": {
   "ambiguous": false,
@@ -52351,15 +53178,16 @@
  "tlbreak|IRCTC.NS|4h|0|1793346300|1795592700@1796284221": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796287500,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|IRCTC.NS|4h|1|1789717500|1791963900@1794383301": {
   "ambiguous": false,
@@ -52656,6 +53484,19 @@
   "resolved": false,
   "sl": false
  },
+ "tlbreak|JINDALSAW.NS|1d|1|1792089000|1794853800@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tlbreak|JINDALSAW.NS|4h|1|1792136700|1794887100@1796629829": {
   "ambiguous": false,
   "be": false,
@@ -52881,6 +53722,19 @@
   "be": false,
   "end_ts": null,
   "fill_ts": 1796186700,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tlbreak|JYOTICNC.NS|4h|1|1763970300|1789962300@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
   "filled": true,
   "half": false,
   "outcome": "open",
@@ -53280,6 +54134,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tlbreak|KEI.NS|4h|1|1792035900|1794455100@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tlbreak|KIRLOSENG.NS|1d|0|1760466600|1768933800@1793936892": {
@@ -54389,6 +55256,19 @@
   "resolved": true,
   "sl": true
  },
+ "tlbreak|NATIONALUM.NS|4h|1|1794469500|1796024700@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tlbreak|NAUKRI.NS|1d|0|1781807400|1793125800@1795060111": {
   "ambiguous": false,
   "be": false,
@@ -54906,6 +55786,19 @@
   "resolved": true,
   "sl": true
  },
+ "tlbreak|NMDC.NS|4h|1|1794368700|1796024700@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tlbreak|NUVAMA.NS|1d|1|1788287400|1791225000@1793936892": {
   "ambiguous": false,
   "be": false,
@@ -54923,14 +55816,15 @@
  "tlbreak|NUVAMA.NS|4h|0|1792727100|1795578300@1796629829": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796633100,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tlbreak|NUVAMA.NS|4h|1|1788320700|1791258300@1793864995": {
@@ -55873,15 +56767,16 @@
  "tlbreak|PIRAMALFIN.NS|4h|0|1776671100|1793245500@1796630689": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796705100,
   "fill_ts": 1796633100,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|PNBHOUSING.NS|4h|1|1791877500|1793245500@1794469688": {
   "ambiguous": false,
@@ -56063,6 +56958,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tlbreak|PPLPHARMA.NS|1d|1|1735583400|1794767400@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tlbreak|PPLPHARMA.NS|4h|1|1758253500|1788839100@1793591264": {
   "ambiguous": false,
@@ -56642,15 +57550,16 @@
  "tlbreak|RECLTD.NS|4h|0|1793763900|1794987900@1796197783": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796201100,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|RECLTD.NS|4h|1|1785728700|1791963900@1794196098": {
   "ambiguous": false,
@@ -56795,15 +57704,16 @@
  "tlbreak|RVNL.NS|4h|0|1792986300|1795592700@1796371085": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796373900,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tlbreak|RVNL.NS|4h|1|1782099900|1786074300@1794383301": {
   "ambiguous": false,
@@ -56943,6 +57853,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tlbreak|SLVONUSD|4h|0|1796169600|1796356800@1796774465": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796778000,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tlbreak|SLVONUSD|4h|1|1791763200|1792497600@1794197007": {
   "ambiguous": false,
@@ -58380,6 +59303,19 @@
   "resolved": true,
   "sl": false
  },
+ "tlbreak|XLMUSD|4h|1|1794412800|1794571200@1796731554": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796734800,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tlbreak|XLMUSD|4h|1|1795435200|1795766400@1796083512": {
   "ambiguous": false,
   "be": false,
@@ -58491,14 +59427,15 @@
  "tlbreak|XMRUSD|4h|1|1795680000|1796241600@1796659407": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796702400,
   "fill_ts": 1796662800,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tlbreak|XRPUSD|1d|0|1770336000|1795219200@1796429017": {
@@ -58865,8 +59802,8 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796688000,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -59623,9 +60560,50 @@
  "tl|1000PEPEUSD|4h|1|1795089600|1796083200@1796658200": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796731200,
   "fill_ts": null,
   "filled": false,
+  "half": false,
+  "outcome": "no fill",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tl|1000PEPEUSD|4h|1|1795089600|1796083200@1796720145": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796749200,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|1000PEPEUSD|4h|1|1795089600|1796083200@1796738641": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796752800,
+  "fill_ts": 1796749200,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "tl|1000PEPEUSD|4h|1|1795089600|1796083200@1796775626": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796781600,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -60079,6 +61057,20 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|360ONE.NS|4h|1|1768535100|1796024700@1796704237": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796708700,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
  },
  "tl|360ONE.NS|4h|1|1787903100|1790135100@1791359371": {
   "ambiguous": false,
@@ -61021,6 +62013,33 @@
   "resolved": true,
   "sl": true
  },
+ "tl|AAVEUSD|4h|1|1795435200|1796140800@1796729527": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796738400,
+  "fill_ts": 1796731200,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tl|AAVEUSD|4h|1|1795435200|1796140800@1796754428": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|ABBOTINDIA.NS|1d|0|1715020200|1776969000@1792727613": {
   "ambiguous": false,
   "be": false,
@@ -61205,14 +62224,15 @@
  "tl|ABBOTINDIA.NS|4h|1|1767167100|1784706300@1796290111": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796719500,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|ABBOTINDIA.NS|4h|1|1784706300|1786592700@1793866943": {
@@ -62479,6 +63499,19 @@
   "resolved": false,
   "sl": false
  },
+ "tl|AEROUSD|4h|1|1796212800|1796616000@1796774465": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|AFFLE.NS|1d|1|1767637800|1787509800@1796012033": {
   "ambiguous": false,
   "be": false,
@@ -62882,6 +63915,19 @@
   "resolved": true,
   "sl": false
  },
+ "tl|AIAENG.NS|4h|1|1793677500|1795405500@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|AIIL.NS|1d|0|1772994600|1775068200@1792728838": {
   "ambiguous": false,
   "be": false,
@@ -63135,14 +64181,28 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
   "r2": false,
   "resolved": false,
   "sl": false
+ },
+ "tl|AJANTPHARM.NS|1d|0|1775673000|1777314600@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796712300,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|AJANTPHARM.NS|1d|0|1777314600|1779993000@1791863629": {
   "ambiguous": false,
@@ -63230,41 +64290,58 @@
  "tl|AJANTPHARM.NS|1d|0|1780425000|1792607400@1796183293": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796366700,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|AJANTPHARM.NS|1d|0|1780425000|1792607400@1796365725": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796366700,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|AJANTPHARM.NS|1d|0|1792607400|1795026600@1796615253": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "end_ts": 1796712300,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "tl|AJANTPHARM.NS|1d|0|1792607400|1795026600@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796712300,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|AJANTPHARM.NS|4h|0|1777347900|1780040700@1791880405": {
   "ambiguous": false,
@@ -63393,41 +64470,44 @@
  "tl|AJANTPHARM.NS|4h|0|1780458300|1792640700@1796183293": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796366700,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|AJANTPHARM.NS|4h|0|1780458300|1792640700@1796200480": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796366700,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|AJANTPHARM.NS|4h|0|1780458300|1792640700@1796366214": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796366700,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|AJANTPHARM.NS|4h|0|1783496700|1785224700@1791436405": {
   "ambiguous": false,
@@ -63445,15 +64525,30 @@
  "tl|AJANTPHARM.NS|4h|0|1792640700|1795059900@1796615253": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "end_ts": 1796712300,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "tl|AJANTPHARM.NS|4h|0|1792640700|1795059900@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796712300,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|AKE/USDT|4h|0|1789272000|1791489600@1791690796": {
   "ambiguous": false,
@@ -63565,14 +64660,15 @@
  "tl|ALKEM.NS|4h|0|1792986300|1795419900@1796284221": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796373900,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|ALKEM.NS|4h|0|1792986300|1795419900@1796359231": {
@@ -63629,6 +64725,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|AMBER.NS|4h|1|1784187900|1787888700@1796714889": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796715900,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|AMBER.NS|4h|1|1787888700|1791359100@1792056596": {
   "ambiguous": false,
@@ -63689,15 +64798,16 @@
  "tl|AMBER.NS|4h|1|1787888700|1795664700@1796622441": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "end_ts": 1796708700,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|AMBER.NS|4h|1|1791359100|1792122300@1793765317": {
   "ambiguous": false,
@@ -64187,6 +65297,33 @@
   "resolved": true,
   "sl": true
  },
+ "tl|ANTHEM.NS|4h|0|1793677500|1794973500@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796723100,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tl|ANTHEM.NS|4h|0|1793677500|1794973500@1796720627": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|APARINDS.NS|1d|0|1779129000|1784831400@1792555383": {
   "ambiguous": false,
   "be": false,
@@ -64218,14 +65355,15 @@
  "tl|APARINDS.NS|1d|0|1784831400|1793903400@1796106327": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796712300,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|APARINDS.NS|4h|0|1785123900|1792986300@1793940045": {
@@ -64796,6 +65934,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|APOLLOTYRE.NS|1w|1|1770057000|1786991400@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|APOLLOTYRE.NS|4h|0|1781149500|1790653500@1792729434": {
   "ambiguous": false,
@@ -65501,6 +66652,19 @@
   "resolved": true,
   "sl": false
  },
+ "tl|ASTERDM.NS|4h|1|1786333500|1795578300@1796714889": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|ASTERDM.NS|4h|1|1788752700|1790221500@1794210450": {
   "ambiguous": false,
   "be": false,
@@ -65698,6 +66862,19 @@
   "resolved": true,
   "sl": false
  },
+ "tl|ATGL.NS|1d|1|1789669800|1794335400@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|ATGL.NS|4h|0|1774856700|1791445500@1792556602": {
   "ambiguous": false,
   "be": false,
@@ -65753,11 +66930,51 @@
   "resolved": false,
   "sl": false
  },
+ "tl|ATGL.NS|4h|1|1789717500|1794368700@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|ATGL.NS|4h|1|1789717500|1794368700@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|ATHERENERG.NS|4h|0|1785296700|1791517500@1792727613": {
   "ambiguous": false,
   "be": false,
   "end_ts": 1792730700,
   "fill_ts": 1792730700,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "tl|ATHERENERG.NS|4h|1|1794800700|1796024700@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796705100,
+  "fill_ts": 1796705100,
   "filled": true,
   "half": false,
   "outcome": "SL",
@@ -65838,14 +67055,15 @@
  "tl|ATUL.NS|1d|0|1743964200|1793298600@1796270979": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796355900,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|ATUL.NS|1d|0|1768933800|1790793000@1792733622": {
@@ -65933,6 +67151,19 @@
   "sl": false
  },
  "tl|ATUL.NS|4h|0|1793331900|1795146300@1796618804": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|ATUL.NS|4h|0|1793331900|1795146300@1796701518": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
@@ -67199,15 +68430,16 @@
  "tl|BANKINDIA.NS|1w|1|1510511400|1771785000@1796377034": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796668200,
   "fill_ts": 1796581800,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|BANKINDIA.NS|4h|0|1790840700|1792035900@1792741395": {
   "ambiguous": false,
@@ -67263,6 +68495,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tl|BAYERCROP.NS|4h|0|1793763900|1795578300@1796705969": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796708700,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tl|BCHUSD|1w|0|1685923200|1782086400@1796290614": {
@@ -68066,6 +69311,19 @@
   "resolved": true,
   "sl": false
  },
+ "tl|BERGEPAINT.NS|1d|0|1773599400|1790620200@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796715900,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|BERGEPAINT.NS|1d|0|1790620200|1793125800@1794800900": {
   "ambiguous": false,
   "be": false,
@@ -68216,6 +69474,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tl|BERGEPAINT.NS|4h|0|1793173500|1795679100@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796715900,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tl|BHARTIHEXA.NS|1d|1|1751308200|1761676200@1792038119": {
@@ -68540,14 +69811,15 @@
  "tl|BIOCON.NS|4h|0|1793778300|1795419900@1796282899": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796712300,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|BIOCON.NS|4h|1|1790149500|1794195900@1795587555": {
@@ -69662,6 +70934,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|BRIGADE.NS|4h|1|1788493500|1795679100@1796712170": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|BTCUSD|1d|0|1770336000|1795219200@1796290111": {
   "ambiguous": false,
@@ -70788,6 +72073,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|CASTROLIND.NS|4h|0|1792986300|1796024700@1796716943": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|CASTROLIND.NS|4h|1|1790567100|1792381500@1793608840": {
   "ambiguous": false,
   "be": false,
@@ -71396,6 +72694,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|CENTRALBK.NS|4h|1|1778139900|1795405500@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|CENTRALBK.NS|4h|1|1784259900|1789717500@1791950308": {
   "ambiguous": false,
   "be": false,
@@ -71436,6 +72747,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|CESC.NS|1d|0|1793039400|1794940200@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|CESC.NS|4h|0|1769485500|1791445500@1792727613": {
   "ambiguous": false,
@@ -72410,6 +73734,32 @@
   "resolved": true,
   "sl": false
  },
+ "tl|CHOLAHLDNG.NS|4h|1|1783050300|1786074300@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796715900,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|CHOLAHLDNG.NS|4h|1|1783050300|1786074300@1796720145": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796723100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|CHOLAHLDNG.NS|4h|1|1786074300|1786693500@1793851159": {
   "ambiguous": false,
   "be": false,
@@ -72478,6 +73828,32 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tl|CHOLAHLDNG.NS|4h|1|1786074300|1786693500@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796715900,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|CHOLAHLDNG.NS|4h|1|1786074300|1786693500@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tl|COCHINSHIP.NS|1d|0|1739817000|1774809000@1792563250": {
@@ -73218,6 +74594,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|COROMANDEL.NS|1d|1|1785868200|1794335400@1796703746": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|COROMANDEL.NS|1d|1|1786905000|1789669800@1793856036": {
   "ambiguous": false,
   "be": false,
@@ -73432,6 +74821,20 @@
   "be": false,
   "end_ts": 1795772700,
   "fill_ts": 1795751100,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "tl|CPPLUS.NS|4h|1|1791949500|1796010300@1796714027": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796715900,
+  "fill_ts": 1796715900,
   "filled": true,
   "half": false,
   "outcome": "SL",
@@ -74434,6 +75837,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|DATAPATTNS.NS|1d|1|1787250600|1788892200@1796703746": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|DATAPATTNS.NS|4h|0|1780299900|1784605500@1791538422": {
   "ambiguous": false,
   "be": false,
@@ -74485,6 +75901,19 @@
   "r2": false,
   "resolved": true,
   "sl": true
+ },
+ "tl|DATAPATTNS.NS|4h|1|1787283900|1788925500@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|DATAPATTNS.NS|4h|1|1788925500|1793087100@1793765904": {
   "ambiguous": false,
@@ -74863,6 +76292,33 @@
   "resolved": true,
   "sl": false
  },
+ "tl|DELHIVERY.NS|4h|1|1787903100|1795751100@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796708700,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tl|DELHIVERY.NS|4h|1|1787903100|1795751100@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|DELHIVERY.NS|4h|1|1788493500|1791776700@1793341097": {
   "ambiguous": false,
   "be": false,
@@ -74959,6 +76415,19 @@
   "resolved": false,
   "sl": false
  },
+ "tl|DIXON.NS|1w|1|1758479400|1787509800@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|DIXON.NS|4h|0|1774856700|1778571900@1792400037": {
   "ambiguous": false,
   "be": false,
@@ -74992,6 +76461,20 @@
   "be": false,
   "end_ts": 1793850300,
   "fill_ts": 1793778300,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "tl|DIXON.NS|4h|1|1790567100|1795578300@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796708700,
+  "fill_ts": 1796708700,
   "filled": true,
   "half": false,
   "outcome": "SL",
@@ -75842,8 +77325,8 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796715900,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -76455,6 +77938,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|ENAUSD|4h|1|1795435200|1796126400@1796755196": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796756400,
+  "fill_ts": 1796756400,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "resolved": true,
+  "sl": true
+ },
  "tl|ENDURANCE.NS|1d|0|1746124200|1775068200@1792559045": {
   "ambiguous": false,
   "be": false,
@@ -76622,6 +78118,19 @@
   "resolved": false,
   "sl": false
  },
+ "tl|ERIS.NS|1w|1|1753641000|1765132200@1796705969": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|ERIS.NS|4h|1|1790667900|1793087100@1793764080": {
   "ambiguous": false,
   "be": false,
@@ -76677,6 +78186,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|ESCORTS.NS|1w|1|1770575400|1785695400@1796709079": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|ESCORTS.NS|4h|1|1791258300|1792136700@1793093900": {
   "ambiguous": false,
@@ -77913,9 +79435,23 @@
  "tl|FACT.NS|4h|1|1794555900|1795664700@1796617945": {
   "ambiguous": false,
   "be": false,
+  "end_ts": 1796701500,
+  "fill_ts": 1796701500,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "tl|FACT.NS|4h|1|1794555900|1795664700@1796701518": {
+  "ambiguous": false,
+  "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796705100,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -78884,6 +80420,32 @@
   "resolved": true,
   "sl": false
  },
+ "tl|FORTIS.NS|1d|1|1781029800|1783362600@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|FORTIS.NS|1d|1|1783362600|1785695400@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|FORTIS.NS|1d|1|1786300200|1787855400@1793864313": {
   "ambiguous": false,
   "be": false,
@@ -78910,6 +80472,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tl|FORTIS.NS|1w|1|1760898600|1780857000@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tl|FORTIS.NS|4h|0|1775101500|1790826300@1791862997": {
@@ -78951,6 +80526,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|FORTIS.NS|4h|1|1781063100|1783395900@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|FORTIS.NS|4h|1|1783395900|1784087100@1796290111": {
   "ambiguous": false,
   "be": false,
@@ -78964,6 +80552,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|FORTIS.NS|4h|1|1783395900|1785728700@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|FORTIS.NS|4h|1|1790063100|1793864700@1794814104": {
   "ambiguous": false,
@@ -80022,6 +81623,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|GLAXO.NS|1d|1|1750962600|1787855400@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|GLAXO.NS|1d|1|1788114600|1790533800@1795146501": {
   "ambiguous": false,
   "be": false,
@@ -80283,6 +81897,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tl|GMDCLTD.NS|4h|1|1794455100|1795751100@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tl|GODFRYPHLP.NS|1d|1|1785781800|1794421800@1796010657": {
@@ -81083,6 +82710,20 @@
  "tl|GRSE.NS|4h|1|1782099900|1787111100@1796360059": {
   "ambiguous": false,
   "be": false,
+  "end_ts": 1796705100,
+  "fill_ts": 1796701500,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tl|GRSE.NS|4h|1|1782099900|1787111100@1796701518": {
+  "ambiguous": false,
+  "be": false,
   "end_ts": null,
   "fill_ts": null,
   "filled": false,
@@ -81726,6 +83367,19 @@
   "resolved": false,
   "sl": false
  },
+ "tl|HINDCOPPER.NS|4h|0|1793763900|1795592700@1796705109": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|HINDPETRO.NS|1d|0|1740940200|1774204200@1791438799": {
   "ambiguous": false,
   "be": false,
@@ -81919,6 +83573,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|HINDPETRO.NS|4h|1|1794368700|1795405500@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|HONAUT.NS|1d|0|1778610600|1793644200@1795677512": {
   "ambiguous": false,
   "be": false,
@@ -82084,6 +83751,19 @@
   "resolved": true,
   "sl": false
  },
+ "tl|HONAUT.NS|4h|0|1793677500|1795664700@1796722663": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|HONAUT.NS|4h|1|1789717500|1790667900@1795405703": {
   "ambiguous": false,
   "be": false,
@@ -82157,8 +83837,8 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796708700,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -83448,6 +85128,33 @@
   "resolved": true,
   "sl": false
  },
+ "tl|IFCI.NS|4h|1|1791776700|1794368700@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|IFCI.NS|4h|1|1791776700|1794368700@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796723100,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
  "tl|IGL.NS|1d|1|1759861800|1762194600@1795156065": {
   "ambiguous": false,
   "be": false,
@@ -83479,14 +85186,15 @@
  "tl|IGL.NS|1d|1|1759861800|1762194600@1796101976": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796708700,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|IGL.NS|1d|1|1767033000|1781634600@1795069780": {
@@ -83545,6 +85253,19 @@
   "sl": false
  },
  "tl|IGL.NS|1w|1|1727634600|1759689000@1796097001": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|IGL.NS|1w|1|1727634600|1759689000@1796708274": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
@@ -83832,6 +85553,19 @@
   "sl": true
  },
  "tl|IKS.NS|4h|0|1779075900|1795664700@1796616249": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|IKS.NS|4h|0|1779075900|1795664700@1796708274": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
@@ -84554,14 +86288,15 @@
  "tl|IRCTC.NS|1d|1|1777919400|1786300200@1796097830": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796705100,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|IRCTC.NS|1d|1|1786300200|1789669800@1791433991": {
@@ -84635,14 +86370,15 @@
  "tl|IRCTC.NS|4h|0|1793346300|1795592700@1796269624": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796273100,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|IRCTC.NS|4h|1|1786333500|1789717500@1790749760": {
@@ -85185,14 +86921,15 @@
  "tl|JINDALSAW.NS|1d|1|1792089000|1794853800@1796269624": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "end_ts": 1796719500,
+  "fill_ts": 1796701500,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|JINDALSAW.NS|1d|1|1792089000|1794853800@1796376543": {
@@ -85280,14 +87017,15 @@
  "tl|JINDALSAW.NS|4h|1|1792136700|1794887100@1796269624": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|JINDALSAW.NS|4h|1|1792136700|1794887100@1796359231": {
@@ -86494,14 +88232,15 @@
  "tl|KAJARIACER.NS|4h|1|1786679100|1788407100@1796285064": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796715900,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|KAJARIACER.NS|4h|1|1788407100|1790739900@1795751298": {
@@ -87265,28 +89004,30 @@
  "tl|KEI.NS|1d|1|1792002600|1794421800@1796356012": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "end_ts": 1796701500,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|KEI.NS|1d|1|1792002600|1794421800@1796622441": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "end_ts": 1796701500,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|KEI.NS|4h|0|1769053500|1792741500@1795592284": {
   "ambiguous": false,
@@ -87389,41 +89130,44 @@
  "tl|KEI.NS|4h|1|1792035900|1794455100@1796287279": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "end_ts": 1796708700,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|KEI.NS|4h|1|1792035900|1794455100@1796356012": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "end_ts": 1796701500,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|KEI.NS|4h|1|1792035900|1794455100@1796622441": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "end_ts": 1796701500,
+  "fill_ts": 1796701500,
+  "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|KIMS.NS|1d|1|1786645800|1789669800@1795166892": {
   "ambiguous": false,
@@ -87539,27 +89283,29 @@
  "tl|KIMS.NS|4h|1|1786074300|1789717500@1796272825": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|KIMS.NS|4h|1|1789717500|1795578300@1796274194": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796705100,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|KIRLOSENG.NS|1d|0|1760466600|1768933800@1793868222": {
@@ -87878,6 +89624,32 @@
   "resolved": true,
   "sl": true
  },
+ "tl|KPIL.NS|4h|1|1794368700|1796024700@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|KPIL.NS|4h|1|1794368700|1796024700@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|KPRMILL.NS|1d|1|1782239400|1788114600@1791954712": {
   "ambiguous": false,
   "be": false,
@@ -88031,6 +89803,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tl|KPRMILL.NS|4h|1|1782272700|1794887100@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tl|LALPATHLAB.NS|1d|0|1775068200|1777487400@1792044536": {
@@ -88225,6 +90010,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|LALPATHLAB.NS|4h|1|1794195900|1795578300@1796714027": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|LICHSGFIN.NS|1M|0|1583001000|1654021800@1791277183": {
   "ambiguous": false,
@@ -89246,6 +91044,19 @@
   "resolved": false,
   "sl": false
  },
+ "tl|LTTS.NS|1d|1|1764786600|1766514600@1796718304": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|LTTS.NS|1d|1|1766514600|1793557800@1795578521": {
   "ambiguous": false,
   "be": false,
@@ -89596,14 +91407,15 @@
  "tl|M&MFIN.NS|1w|0|1679855400|1746383400@1793159890": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796581800,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|M&MFIN.NS|1w|0|1746383400|1753641000@1792554808": {
@@ -90113,6 +91925,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|MEDANTA.NS|4h|1|1787802300|1795664700@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|METAXUSD|1d|0|1785283200|1787097600@1793673176": {
   "ambiguous": false,
@@ -91633,6 +93458,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|NATIONALUM.NS|1d|1|1786473000|1794421800@1796715400": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796719500,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|NATIONALUM.NS|4h|0|1765251900|1791517500@1792557205": {
   "ambiguous": false,
   "be": false,
@@ -92031,6 +93869,19 @@
   "end_ts": null,
   "fill_ts": 1796622300,
   "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|NAUKRI.NS|4h|1|1793159100|1795664700@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -92915,6 +94766,19 @@
   "resolved": true,
   "sl": false
  },
+ "tl|NETWEB.NS|1d|1|1787509800|1791916200@1796714889": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796715900,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|NETWEB.NS|4h|0|1781163900|1784864700@1792740228": {
   "ambiguous": false,
   "be": false,
@@ -93059,14 +94923,28 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796715900,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
   "r2": false,
   "resolved": false,
   "sl": false
+ },
+ "tl|NETWEB.NS|4h|1|1787543100|1791949500@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796715900,
+  "fill_ts": 1796712300,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|NEULANDLAB.NS|4h|0|1778816700|1780890300@1792401832": {
   "ambiguous": false,
@@ -93349,8 +95227,21 @@
   "ambiguous": false,
   "be": false,
   "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|NH.NS|4h|1|1785296700|1795578300@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796705100,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -93664,14 +95555,15 @@
  "tl|NMDC.NS|4h|0|1792727100|1795592700@1796277939": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796708700,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|NMDC.NS|4h|0|1792727100|1795592700@1796617113": {
@@ -93714,6 +95606,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|NMDC.NS|4h|1|1794368700|1796024700@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796708700,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|NTPCGREEN.NS|1d|0|1772389800|1789497000@1792554808": {
   "ambiguous": false,
@@ -96297,6 +98202,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|PFIZER.NS|4h|1|1786506300|1787283900@1796719662": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|PFIZER.NS|4h|1|1791877500|1794368700@1795420701": {
   "ambiguous": false,
   "be": false,
@@ -96326,6 +98244,19 @@
   "sl": false
  },
  "tl|PFIZER.NS|4h|1|1791877500|1794368700@1796357873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|PFIZER.NS|4h|1|1791877500|1794368700@1796719662": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
@@ -96773,35 +98704,51 @@
  "tl|PIRAMALFIN.NS|4h|0|1776671100|1793245500@1796274194": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796625900,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|PIRAMALFIN.NS|4h|0|1776671100|1793245500@1796366699": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796625900,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|PIRAMALFIN.NS|4h|0|1776671100|1793245500@1796615764": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796618700,
   "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tl|PIRAMALFIN.NS|4h|0|1776671100|1793245500@1796702019": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
   "half": false,
   "outcome": "open",
   "r1": false,
@@ -97220,14 +99167,15 @@
  "tl|POLYMED.NS|4h|1|1786506300|1788320700@1796625515": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796705100,
   "fill_ts": 1796625900,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|POLYMED.NS|4h|1|1790221500|1791791100@1793677702": {
@@ -97540,15 +99488,16 @@
  "tl|PPLPHARMA.NS|1d|1|1735583400|1794767400@1796625515": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796723100,
   "fill_ts": 1796625900,
   "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "tl|PPLPHARMA.NS|1d|1|1743618600|1788805800@1793168917": {
   "ambiguous": false,
@@ -98766,14 +100715,15 @@
  "tl|QQQXUSD|4h|0|1795622400|1796472000@1796630689": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796706000,
   "fill_ts": null,
   "filled": false,
   "half": false,
-  "outcome": "open",
+  "outcome": "no fill",
   "r1": false,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|QQQXUSD|4h|1|1793217600|1793793600@1794238428": {
@@ -99012,6 +100962,32 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|QQQXUSD|4h|1|1796342400|1796587200@1796752042": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796752800,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|QQQXUSD|4h|1|1796342400|1796587200@1796774867": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796778000,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|RADICO.NS|1d|1|1787077800|1790101800@1791522225": {
   "ambiguous": false,
@@ -99301,6 +101277,20 @@
  "tl|RECLTD.NS|1d|1|1785695400|1794335400@1796108484": {
   "ambiguous": false,
   "be": false,
+  "end_ts": 1796715900,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "no fill",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tl|RECLTD.NS|1d|1|1785695400|1794335400@1796701518": {
+  "ambiguous": false,
+  "be": false,
   "end_ts": null,
   "fill_ts": null,
   "filled": false,
@@ -99393,6 +101383,58 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tl|RECLTD.NS|4h|1|1785728700|1794368700@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|RECLTD.NS|4h|1|1785728700|1794368700@1796715945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|RECLTD.NS|4h|1|1794368700|1796024700@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|RECLTD.NS|4h|1|1794368700|1796024700@1796720145": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tl|REDINGTON.NS|1d|0|1778697000|1784831400@1793351495": {
@@ -99874,14 +101916,15 @@
  "tl|RVNL.NS|4h|0|1792986300|1795592700@1796272825": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796701500,
   "fill_ts": 1796355900,
   "filled": true,
-  "half": false,
-  "outcome": "open",
-  "r1": false,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
   "r2": false,
-  "resolved": false,
+  "reported": true,
+  "resolved": true,
   "sl": false
  },
  "tl|RVNL.NS|4h|1|1782099900|1786074300@1794370074": {
@@ -99926,6 +101969,19 @@
   "sl": false
  },
  "tl|SBICARD.NS|1w|1|1767551400|1788719400@1796097830": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
+ "tl|SBICARD.NS|1w|1|1767551400|1788719400@1796709945": {
   "ambiguous": false,
   "be": false,
   "end_ts": null,
@@ -100119,15 +102175,42 @@
  "tl|SLVONUSD|4h|0|1796169600|1796356800@1796659817": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
+  "end_ts": 1796734800,
   "fill_ts": null,
   "filled": false,
+  "half": false,
+  "outcome": "no fill",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tl|SLVONUSD|4h|0|1796169600|1796356800@1796735926": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796770800,
+  "filled": true,
   "half": false,
   "outcome": "open",
   "r1": false,
   "r2": false,
   "resolved": false,
   "sl": false
+ },
+ "tl|SLVONUSD|4h|0|1796169600|1796356800@1796757918": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796778000,
+  "fill_ts": 1796770800,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "resolved": true,
+  "sl": true
  },
  "tl|SLVONUSD|4h|1|1791302400|1791547200@1791710912": {
   "ambiguous": false,
@@ -102494,6 +104577,19 @@
   "resolved": true,
   "sl": true
  },
+ "tl|TSLAXUSD|1d|0|1785283200|1793836800@1796740564": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|TSLAXUSD|1d|0|1790726400|1792281600@1793890100": {
   "ambiguous": false,
   "be": false,
@@ -102507,6 +104603,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "tl|TSLAXUSD|1d|0|1793836800|1795132800@1796740564": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "tl|TSLAXUSD|1d|1|1779840000|1782950400@1793157196": {
   "ambiguous": false,
@@ -102767,6 +104876,19 @@
   "r2": false,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "tl|TSLAXUSD|4h|0|1793908800|1795204800@1796740564": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "tl|TSLAXUSD|4h|0|1794168000|1794916800@1795102111": {
@@ -104443,6 +106565,19 @@
   "resolved": true,
   "sl": false
  },
+ "tl|XAUTUSD|4h|0|1796169600|1796371200@1796774069": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "tl|XAUTUSD|4h|1|1790539200|1790942400@1791426825": {
   "ambiguous": false,
   "be": false,
@@ -104919,6 +107054,35 @@
   "outcome": "1R",
   "r1": true,
   "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tl|XLMUSD|4h|1|1794412800|1794571200@1796702486": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796745600,
+  "fill_ts": 1796727600,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
+ "tl|XLMUSD|4h|1|1794412800|1794571200@1796718304": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796745600,
+  "fill_ts": 1796727600,
+  "filled": true,
+  "half": true,
+  "outcome": "1R",
+  "r1": true,
+  "r2": false,
+  "reported": true,
   "resolved": true,
   "sl": false
  },
@@ -106706,15 +108870,16 @@
  "zone|BANKINDIA.NS|1w|supply|176.944445|178.3600006@1796616249": {
   "ambiguous": false,
   "be": false,
-  "end_ts": null,
-  "fill_ts": null,
-  "filled": false,
+  "end_ts": 1796668200,
+  "fill_ts": 1796668200,
+  "filled": true,
   "half": false,
-  "outcome": "open",
+  "outcome": "SL",
   "r1": false,
   "r2": false,
-  "resolved": false,
-  "sl": false
+  "reported": true,
+  "resolved": true,
+  "sl": true
  },
  "zone|BDL.NS|1d|supply|1138.400024|1141.800049@1796097830": {
   "ambiguous": false,
@@ -106996,6 +109161,19 @@
   "resolved": true,
   "sl": false
  },
+ "zone|CONCOR.NS|1d|demand|403|406.224@1796721650": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": 1796723100,
+  "filled": true,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "zone|CONCOR.NS|1d|demand|421.4500122|423.75@1792661051": {
   "ambiguous": false,
   "be": false,
@@ -107206,11 +109384,39 @@
   "resolved": true,
   "sl": true
  },
+ "zone|DATAPATTNS.NS|1d|supply|4960.31746|5000@1796703746": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796708700,
+  "fill_ts": 1796705100,
+  "filled": true,
+  "half": true,
+  "outcome": "2R",
+  "r1": true,
+  "r2": true,
+  "reported": true,
+  "resolved": true,
+  "sl": false
+ },
  "zone|DELHIVERY.NS|1w|demand|374.4500122|377.4456123@1792640596": {
   "ambiguous": false,
   "be": false,
   "end_ts": 1792693800,
   "fill_ts": 1792693800,
+  "filled": true,
+  "half": false,
+  "outcome": "SL",
+  "r1": false,
+  "r2": false,
+  "reported": true,
+  "resolved": true,
+  "sl": true
+ },
+ "zone|DIXON.NS|1d|supply|13686|13766@1796709945": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": 1796712300,
+  "fill_ts": 1796712300,
   "filled": true,
   "half": false,
   "outcome": "SL",
@@ -107387,6 +109593,19 @@
   "reported": true,
   "resolved": true,
   "sl": true
+ },
+ "zone|GESHIP.NS|1w|supply|1783.730159|1798@1796702873": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
  },
  "zone|GILLETTE.NS|1d|supply|7530.5|7564@1793782153": {
   "ambiguous": false,
@@ -108093,6 +110312,19 @@
   "resolved": true,
   "sl": true
  },
+ "zone|LTTS.NS|1w|supply|4694.399902|4726@1796714027": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
+  "sl": false
+ },
  "zone|M&MFIN.NS|1w|demand|272.6499939|274.8311938@1792640596": {
   "ambiguous": false,
   "be": false,
@@ -108590,6 +110822,19 @@
   "r2": true,
   "reported": true,
   "resolved": true,
+  "sl": false
+ },
+ "zone|OBEROIRLTY.NS|1w|supply|1989.087302|2005@1796701518": {
+  "ambiguous": false,
+  "be": false,
+  "end_ts": null,
+  "fill_ts": null,
+  "filled": false,
+  "half": false,
+  "outcome": "open",
+  "r1": false,
+  "r2": false,
+  "resolved": false,
   "sl": false
  },
  "zone|OLAELEC.NS|1d|demand|29.18000031|29.41344031@1796270979": {
