@@ -77,7 +77,7 @@ class OnTests(unittest.TestCase):
     def test_xstocks_map_to_the_stock_ticker(self):
         # Delta's token names would map to pairs Bitunix does not list
         # (TSLAXUSDT, MRVLBUSDT); Bitunix trades the stock as TSLAUSDT.
-        pairs = {s: bitunix_data.pair_for(s, scanner.delta_contract(s)) for s in config.XSTOCK_WATCHLIST}
+        pairs = {s: bitunix_data.pair_for(s, scanner.delta_contract(s)) for s in ("TSLAXUSD", "SNDKBUSD", "QQQXUSD")}
         self.assertEqual(pairs, {
             "TSLAXUSD": "TSLAUSDT", "SNDKBUSD": "SNDKUSDT", "QQQXUSD": "QQQUSDT",
         })

@@ -17,7 +17,7 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            self.assertEqual(len(config.CRYPTO_WATCHLIST), 24)
+            self.assertEqual(len(config.CRYPTO_WATCHLIST), 27)
             self.assertLessEqual(len(config.CRYPTO_WATCHLIST), 100)
             self.assertEqual(
                 config.WATCHLIST,
@@ -34,7 +34,9 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            self.assertEqual(config.XSTOCK_WATCHLIST, ["TSLAXUSD", "SNDKBUSD", "QQQXUSD"])
+            # 2026-12-09 (lakky): xStocks, gold and silver removed - crypto only.
+            self.assertEqual(config.XSTOCK_WATCHLIST, [])
+            self.assertEqual(config.OTHER_WATCHLIST, [])
 
     def test_coin_list_review_removals_are_gone(self):
         # lakky, 2026-11-08: pump/dump charts and coins under 100M a day.
@@ -74,9 +76,9 @@ class CryptoConfigTests(unittest.TestCase):
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
             # 2026-12-09 (lakky): the no-Delta five are dropped again.
             self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, set())
-            for symbol in ("FILUSD", "ARBUSD", "BCHUSD", "ONDOUSD", "ZROUSD", "DOTUSD", "ASTERUSD", "PENGUUSD", "APTUSD",
+            for symbol in ("FILUSD", "ARBUSD", "ONDOUSD", "ZROUSD", "DOTUSD", "PENGUUSD", "APTUSD",
                            "1000SHIBUSD", "ETHFIUSD", "OPUSD", "ETCUSD", "FARTCOINUSD", "1000BONKUSD", "FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD", "AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD", "USELESSUSD", "WLFIUSD",
-                           "XPLUSD", "LTCUSD", "HBARUSD", "TIAUSD", "DASHUSD", "VVVUSD", "PUMPUSD", "LITUSD"):
+                           "XPLUSD", "LTCUSD", "HBARUSD", "TIAUSD", "DASHUSD", "PUMPUSD", "LITUSD"):
                 self.assertNotIn(symbol, config.WATCHLIST)
 
     def test_non_delta_xstock_symbols_are_gone(self):
