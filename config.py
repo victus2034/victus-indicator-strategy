@@ -87,6 +87,10 @@ CRYPTO_WATCHLIST = [
     # (messy candles / pump-dump), LTC HBAR TIA DASH VVV (a 10x+ volume day), PUMP LIT
     # (no Bitunix perp). No live coin removed: all 22 are steady at 25M+.
     "TRUMPUSD",
+    # 2026-12-09 (lakky, top 50 audit part top50: in the volume AND market-cap top 50, steady, 180+ days, no pump/dump):
+    "ASTERUSD",
+    "BCHUSD",
+    "VVVUSD",
     "XMRUSD",
     "TRXUSD",
     "XLMUSD",
@@ -129,6 +133,7 @@ DELTA_LISTED_SYMBOLS = {
     # 2026-11-14 top-30 additions; all six are live Delta perps (part top30).
     "AVAXUSD", "INJUSD", "AAVEUSD", "TAOUSD",
     # 2026-11-29 consistency additions that are live Delta perps (part vol-consistency).
+    "ASTERUSD", "BCHUSD", "VVVUSD",
     "TRUMPUSD",
     "XMRUSD",
     "TRXUSD",
