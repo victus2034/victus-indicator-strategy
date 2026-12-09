@@ -41,7 +41,11 @@ what was checked, what's next.
 
 All in `config.py`, which **is tracked in git**:
 
+<<<<<<< HEAD
 - `WATCHLIST` — the 29 symbols scanned (2026-12-09, lakky: FET ICP CRV AERO ATOM dropped, `NOT_DELTA_LISTED_CRYPTO` empty again; then trimmed to the top 30 by volume AND market cap on both brokers plus TRX XMR XLM WLD INJ TRUMP, 15 more removed: FIL ARB BCH ONDO ZRO DOT ASTER PENGU APT SHIB ETHFI OP ETC FARTCOIN BONK): 24 crypto, 3 xStocks (TSLA, SNDK, QQQ), XAUT + SLVON (64 on
+=======
+- `WATCHLIST` — the 44 symbols scanned (2026-12-09, lakky: FET ICP CRV AERO ATOM dropped, the no-Delta five; `NOT_DELTA_LISTED_CRYPTO` empty again): 39 crypto, 3 xStocks (TSLA, SNDK, QQQ), XAUT + SLVON (64 on
+>>>>>>> d8aabd700aaff6a28c7cd1dda83ef1db5e03eb8c
   2026-09-01, cut on Delta volume and again when CoinSwitch was dropped; 27 crypto added
   2026-10-13 (lakky): every CoinDCX USDT future with 24h volume >= 100M USDT that Bitunix
   lists, commodities left out - `research/coindcx_volume_probe.py`, part `coindcx`; same day

@@ -90,6 +90,19 @@ CRYPTO_WATCHLIST = [
     "XMRUSD",
     "TRXUSD",
     "XLMUSD",
+<<<<<<< HEAD
+=======
+    "DOTUSD",
+    "ASTERUSD",
+    "PENGUUSD",
+    "APTUSD",
+    "1000SHIBUSD",
+    "ETHFIUSD",
+    "OPUSD",
+    "ETCUSD",
+    "FARTCOINUSD",
+    "1000BONKUSD",
+>>>>>>> d8aabd700aaff6a28c7cd1dda83ef1db5e03eb8c
 ]
 
 # Crypto Bitunix lists but Delta does not. The 2026-10-13 six (W, OGN, DOS,
