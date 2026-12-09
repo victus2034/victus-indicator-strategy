@@ -72,10 +72,10 @@ CRYPTO_WATCHLIST = [
     "LINKUSD",
     "AVAXUSD",
     "INJUSD",
-    "FILUSD",
     "AAVEUSD",
     "TAOUSD",
-    "ARBUSD",
+    # 2026-12-09 (lakky): trimmed to the top 30 by volume AND market cap on CoinDCX+Delta, plus TRX XMR XLM WLD INJ TRUMP;
+    # removed FIL ARB BCH ONDO ZRO DOT ASTER PENGU APT SHIB ETHFI OP ETC FARTCOIN BONK.
     # 2026-11-29 (lakky, "add those"): volume CONSISTENCY, not the 100M average -
     # median day >= 10M over 30 and 90 days, >= 80% of the last 30 days and >= 70% of
     # the last 90 at that level (research/volume_consistency_audit.py, part
@@ -87,22 +87,9 @@ CRYPTO_WATCHLIST = [
     # (messy candles / pump-dump), LTC HBAR TIA DASH VVV (a 10x+ volume day), PUMP LIT
     # (no Bitunix perp). No live coin removed: all 22 are steady at 25M+.
     "TRUMPUSD",
-    "BCHUSD",
     "XMRUSD",
-    "ONDOUSD",
     "TRXUSD",
-    "ZROUSD",
     "XLMUSD",
-    "DOTUSD",
-    "ASTERUSD",
-    "PENGUUSD",
-    "APTUSD",
-    "1000SHIBUSD",
-    "ETHFIUSD",
-    "OPUSD",
-    "ETCUSD",
-    "FARTCOINUSD",
-    "1000BONKUSD",
 ]
 
 # Crypto Bitunix lists but Delta does not. The 2026-10-13 six (W, OGN, DOS,
@@ -161,25 +148,12 @@ DELTA_LISTED_SYMBOLS = {
     "NEARUSD", "SUIUSD", "ENAUSD", "WLDUSD",
     "1000PEPEUSD", "ADAUSD",
     # 2026-11-14 top-30 additions; all six are live Delta perps (part top30).
-    "AVAXUSD", "INJUSD", "FILUSD", "AAVEUSD", "TAOUSD", "ARBUSD",
+    "AVAXUSD", "INJUSD", "AAVEUSD", "TAOUSD",
     # 2026-11-29 consistency additions that are live Delta perps (part vol-consistency).
     "TRUMPUSD",
-    "BCHUSD",
     "XMRUSD",
-    "ONDOUSD",
     "TRXUSD",
-    "ZROUSD",
     "XLMUSD",
-    "DOTUSD",
-    "ASTERUSD",
-    "PENGUUSD",
-    "APTUSD",
-    "1000SHIBUSD",
-    "ETHFIUSD",
-    "OPUSD",
-    "ETCUSD",
-    "FARTCOINUSD",
-    "1000BONKUSD",
 }
 
 DELTA_API_BASE_URL = "https://api.india.delta.exchange"
