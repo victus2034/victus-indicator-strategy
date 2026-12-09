@@ -100,10 +100,7 @@ NOT_DELTA_LISTED_CRYPTO: set[str] = set()
 # Non-crypto contracts, kept apart from the crypto list.
 # XAUT replaced PAXG here: both are gold, and XAUT traded $3.0B over seven days
 # against PAXG's $749M.
-OTHER_WATCHLIST = [
-    "SLVONUSD",
-    "XAUTUSD",
-]
+OTHER_WATCHLIST: list[str] = []  # 2026-12-09 (lakky): XAUT and SLVON removed - crypto only
 
 # NVDAXUSD is back. It was dropped with QQQX, EWYB, DRAMB and CBRSB for having
 # no live data, but a re-audit on 2026-09-01 - two rounds 30s apart, the same
@@ -111,22 +108,7 @@ OTHER_WATCHLIST = [
 # fetch chain reaches Delta directly now, so that finding no longer holds.
 #
 # BZ, SAMSUNG, AXTI, SLX and MSFT dropped 2026-09-16: not listed on Delta.
-XSTOCK_WATCHLIST = [
-    # 2026-11-08 (lakky): >= 1M USD a day on Delta over both 7 and 30 days, and
-    # no pump/dump chart (research/coin_list_review.py, part coin-list). Removed
-    # SOXL (3x ETF: a 61% day, -67% in 90 days), META, NVDA, MRVL (0.3-0.5M a
-    # day). Added QQQ (2.5M a day, calm). KORU skipped (3x ETF, a 63% day).
-    "TSLAXUSD",
-    "SNDKBUSD",
-    "QQQXUSD",
-    # Dropped earlier for thin volume: FLNC, IBM, PHAROS, SOXX, NVDL, BABA,
-    # DELL, AVGO, TAIKO, TQQQ, OPENAI, AMZN, VANRY, SPY (SPY stays in the
-    # rating registry as its own sector marker).
-    #
-    # Dropped in the 2026-09-01 cut for thin seven-day Delta volume, keeping
-    # the six xStocks above: AAPLX, CRCLX, GOOGLX, COINX, MUB, SPCXX, INTCB,
-    # MSTRB, SKHYNIX, NBIS, HOOD.
-]
+XSTOCK_WATCHLIST: list[str] = []  # 2026-12-09 (lakky): TSLA, SNDK, QQQ removed - crypto only
 
 WATCHLIST = CRYPTO_WATCHLIST + OTHER_WATCHLIST + XSTOCK_WATCHLIST
 
@@ -140,10 +122,7 @@ WATCHLIST = CRYPTO_WATCHLIST + OTHER_WATCHLIST + XSTOCK_WATCHLIST
 DELTA_LISTED_SYMBOLS = {
     "BTCUSD", "ETHUSD", "SOLUSD", "XRPUSD", "HYPEUSD",
     "ZECUSD", "DOGEUSD", "UNIUSD", "LINKUSD",
-    "BNBUSD", "SLVONUSD",
-    "XAUTUSD", "TSLAXUSD", "SNDKBUSD",
-    # 2026-11-08 addition; Delta lists QQQXUSD (live perp, coin-list probe).
-    "QQQXUSD",
+    "BNBUSD",
     # 2026-10-13 CoinDCX 100M+ additions that Delta lists too (/v2/products).
     "NEARUSD", "SUIUSD", "ENAUSD", "WLDUSD",
     "1000PEPEUSD", "ADAUSD",

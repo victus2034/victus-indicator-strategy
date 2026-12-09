@@ -34,7 +34,9 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            self.assertEqual(config.XSTOCK_WATCHLIST, ["TSLAXUSD", "SNDKBUSD", "QQQXUSD"])
+            # 2026-12-09 (lakky): xStocks, gold and silver removed - crypto only.
+            self.assertEqual(config.XSTOCK_WATCHLIST, [])
+            self.assertEqual(config.OTHER_WATCHLIST, [])
 
     def test_coin_list_review_removals_are_gone(self):
         # lakky, 2026-11-08: pump/dump charts and coins under 100M a day.
