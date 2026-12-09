@@ -17,7 +17,7 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            self.assertEqual(len(config.CRYPTO_WATCHLIST), 44)
+            self.assertEqual(len(config.CRYPTO_WATCHLIST), 39)
             self.assertLessEqual(len(config.CRYPTO_WATCHLIST), 100)
             self.assertEqual(
                 config.WATCHLIST,
@@ -69,13 +69,13 @@ class CryptoConfigTests(unittest.TestCase):
 
             added = ["TRUMPUSD", "BCHUSD", "XMRUSD", "ONDOUSD", "TRXUSD", "ZROUSD", "XLMUSD", "DOTUSD",
                      "ASTERUSD", "PENGUUSD", "APTUSD", "1000SHIBUSD", "ETHFIUSD", "OPUSD", "ETCUSD",
-                     "FARTCOINUSD", "1000BONKUSD", "FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD"]
+                     "FARTCOINUSD", "1000BONKUSD"]
             for symbol in added:
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
-            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO,
-                             {"FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD"})
-            for symbol in ("AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD", "USELESSUSD", "WLFIUSD",
+            # 2026-12-09 (lakky): the no-Delta five are dropped again.
+            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, set())
+            for symbol in ("FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD", "AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD", "USELESSUSD", "WLFIUSD",
                            "XPLUSD", "LTCUSD", "HBARUSD", "TIAUSD", "DASHUSD", "VVVUSD", "PUMPUSD", "LITUSD"):
                 self.assertNotIn(symbol, config.WATCHLIST)
 

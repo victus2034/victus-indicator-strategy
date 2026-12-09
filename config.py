@@ -103,19 +103,12 @@ CRYPTO_WATCHLIST = [
     "ETCUSD",
     "FARTCOINUSD",
     "1000BONKUSD",
-    "FETUSD",
-    "ICPUSD",
-    "CRVUSD",
-    "AEROUSD",
-    "ATOMUSD",
 ]
 
 # Crypto Bitunix lists but Delta does not. The 2026-10-13 six (W, OGN, DOS,
 # MAGIC, BAT, CT) all left in the 2026-10-16 volume cut, so it is empty.
-NOT_DELTA_LISTED_CRYPTO: set[str] = {
-    # 2026-11-29 additions with no Delta perp (CoinDCX + Bitunix only).
-    "FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD",
-}
+# 2026-12-09 (lakky): FET ICP CRV AERO ATOM (the 2026-11-29 no-Delta five) dropped.
+NOT_DELTA_LISTED_CRYPTO: set[str] = set()
 
 # Non-crypto contracts, kept apart from the crypto list.
 # XAUT replaced PAXG here: both are gold, and XAUT traded $3.0B over seven days
