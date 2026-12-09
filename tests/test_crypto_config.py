@@ -17,7 +17,7 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            self.assertEqual(len(config.CRYPTO_WATCHLIST), 39)
+            self.assertEqual(len(config.CRYPTO_WATCHLIST), 24)
             self.assertLessEqual(len(config.CRYPTO_WATCHLIST), 100)
             self.assertEqual(
                 config.WATCHLIST,
@@ -53,7 +53,7 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            for symbol in ("AVAXUSD", "INJUSD", "FILUSD", "AAVEUSD", "TAOUSD", "ARBUSD"):
+            for symbol in ("AVAXUSD", "INJUSD", "AAVEUSD", "TAOUSD"):
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.DELTA_LISTED_SYMBOLS)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
@@ -67,15 +67,15 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            added = ["TRUMPUSD", "BCHUSD", "XMRUSD", "ONDOUSD", "TRXUSD", "ZROUSD", "XLMUSD", "DOTUSD",
-                     "ASTERUSD", "PENGUUSD", "APTUSD", "1000SHIBUSD", "ETHFIUSD", "OPUSD", "ETCUSD",
-                     "FARTCOINUSD", "1000BONKUSD"]
+            # 2026-12-09 (lakky): only these six stay; the other 15 were trimmed.
+            added = ["TRUMPUSD", "XMRUSD", "TRXUSD", "XLMUSD"]
             for symbol in added:
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
             # 2026-12-09 (lakky): the no-Delta five are dropped again.
             self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, set())
-            for symbol in ("FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD", "AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD", "USELESSUSD", "WLFIUSD",
+            for symbol in ("FILUSD", "ARBUSD", "BCHUSD", "ONDOUSD", "ZROUSD", "DOTUSD", "ASTERUSD", "PENGUUSD", "APTUSD",
+                           "1000SHIBUSD", "ETHFIUSD", "OPUSD", "ETCUSD", "FARTCOINUSD", "1000BONKUSD", "FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD", "AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD", "USELESSUSD", "WLFIUSD",
                            "XPLUSD", "LTCUSD", "HBARUSD", "TIAUSD", "DASHUSD", "VVVUSD", "PUMPUSD", "LITUSD"):
                 self.assertNotIn(symbol, config.WATCHLIST)
 
