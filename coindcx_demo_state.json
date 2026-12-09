@@ -1,5 +1,5 @@
 {
- "balance": 664.4525,
+ "balance": 718.079,
  "orders": {
   "fib|1000PEPEUSD|1d|1|1791417600|0.0056871|1|L1@1794387773": {
    "balance_after": 923.2764,
@@ -153,10 +153,13 @@
    "tp": 59.15962875000002
   },
   "fib|HYPEUSD|1d|-1|1796083200|54.624|2@1796822873": {
+   "balance_after": 718.079,
    "best_r": 1.184924722148754,
    "capped": false,
-   "checked_until": 1796845860,
+   "checked_until": 1796846160,
    "entry": 64.26495,
+   "exit_ts": 1796846100,
+   "exit_why": "SL shift",
    "fill_ts": 1796822880,
    "id": "fib|HYPEUSD|1d|-1|1796083200|54.624|2@1796822873",
    "level": "L3",
@@ -164,12 +167,14 @@
    "margin": 99.99,
    "pair": "B-HYPE_USDT",
    "placed_ts": 1796822873,
+   "pnl": 53.6265,
    "position": 1999.75,
+   "r": 0.715,
    "risk": 75.0,
    "sent_ts": 1796822873,
    "side": "short",
    "sl": 66.67518749999999,
-   "status": "open",
+   "status": "won",
    "stop_pct": 3.7504697350577474,
    "stop_r": 0.75,
    "stop_why": "SL shift",
@@ -273,7 +278,7 @@
   "fib|NEARUSD|1d|1|1786406400|6.019|2|L4@1794673984": {
    "best_r": 0.8075436497475318,
    "capped": false,
-   "checked_until": 1796845860,
+   "checked_until": 1796846160,
    "entry": 3.0602199999999997,
    "fill_ts": 1794687240,
    "id": "fib|NEARUSD|1d|1|1786406400|6.019|2|L4@1794673984",
