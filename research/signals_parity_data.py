@@ -35,6 +35,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import bitunix_data  # noqa: E402
 import config  # noqa: E402
 
 RES_SECONDS = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}
@@ -87,6 +88,9 @@ def main() -> None:
     ap.add_argument("--state", required=True, help="the scanner-runtime-state files")
     ap.add_argument("--out", default="research/out/signals_parity")
     ap.add_argument("--since", default="", help="YYYY-MM-DD: 15m / 4h from this day, plus the 2025 rebuild files")
+    ap.add_argument("--source", default="delta", choices=("delta", "bitunix"),
+                    help="bitunix: every coin's candles from Bitunix, saved under the Delta name the journal asks for "
+                         "(lakky 2026-12-10: Delta prints random candles; research/candle_source_compare.py)")
     args = ap.parse_args()
     starts = dict(STARTS)
     files = list(STATE_FILES)
@@ -109,6 +113,8 @@ def main() -> None:
         {k: p.get(k) for k in ("symbol", "contract_type", "state", "contract_value", "tick_size", "initial_margin", "short_description")}
         for p in perp.values()]}, separators=(",", ":")), encoding="utf-8")
     want = []
+    if args.source == "bitunix":
+        want = list(config.WATCHLIST)
     for sym in config.WATCHLIST:
         base = sym[:-3] if sym.endswith("USD") else sym
         for cand in (sym, base + "USD", base + "XUSD", base + "BUSD", (base[:-1] + "USD") if base[-1:] in "XB" else ""):
@@ -123,7 +129,10 @@ def main() -> None:
             if args.since and sym == "BTCUSD" and res in ("15m", "4h", "1h"):
                 start = min(start, starts["15m"] - 70 * 86400)
             try:
-                rows = candles(sym, res, start, end)
+                if args.source == "bitunix":
+                    rows = [r[:5] for r in bitunix_data.klines(sym[:-3] + "USDT", res, start, end) if r[0] + RES_SECONDS[res] <= end]
+                else:
+                    rows = candles(sym, res, start, end)
             except Exception as error:  # noqa: BLE001
                 print(f"{sym} {res}: failed {error}")
                 continue
@@ -131,7 +140,7 @@ def main() -> None:
             with gzip.open(out / "candles" / f"{sym}_{res}.json.gz", "wt", encoding="utf-8") as fh:
                 json.dump(rows, fh, separators=(",", ":"))
             print(f"{sym} {res}: {len(rows)} candles")
-    (out / "meta.json").write_text(json.dumps({"end": end, "symbols": want, "counts": counts}, indent=1), encoding="utf-8")
+    (out / "meta.json").write_text(json.dumps({"end": end, "symbols": want, "counts": counts, "source": args.source}, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

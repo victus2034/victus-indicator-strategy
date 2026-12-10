@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: "Which parts to run (any of zones-30m zones-4h fib tl-trace tl-nse tl-length tl-crypto tl-anchor tl-quality chart-vs-bot bitunix-window zone-pref-30m zone-pref-4h fzp fpri fsr xstock xstock-zones-30m xstock-zones-4h xstock-fib live-audit uni-trace bitunix-page trend-all tl-confirm tl-break-audit tl-sl fib-sl tl-ex tl-sl-long tl-mkt-trend fib-start bitunix-depth bnb-fib fib-touched fib-entry tl-entry doge-fib fib-kill coindcx magic-fib zone-htf volume qnt-late band-wick risk-warn scores-audit realert trail-fibtl fib-levels fib-levels-apply fib-rearm fib-l3l4 fib-levels-all ec-audit ec-replay early-band discord-audit discord-trace fib-level-sl fib-sl-trace tl-broken tl-broken-long fibtl-rebuild fibtl-rebuild-apply fibtl-rebuild-2025 fibtl-rebuild-2025-apply demo-sl demo-sl-dcx coindcx-demo coindcx-strategy journal-verify coin-list top30 top50 fill50 journal-setup journal-tl journal-tl-1pct tl-touch tl-lower-tf bot-misses first-reach miss-check signals-parity signals-parity-2025 journal-v210 vol-consistency candle-quality more-trades bot-health tl-with-trend btc-trend live-stops candle-compare)"
+        description: "Which parts to run (any of zones-30m zones-4h fib tl-trace tl-nse tl-length tl-crypto tl-anchor tl-quality chart-vs-bot bitunix-window zone-pref-30m zone-pref-4h fzp fpri fsr xstock xstock-zones-30m xstock-zones-4h xstock-fib live-audit uni-trace bitunix-page trend-all tl-confirm tl-break-audit tl-sl fib-sl tl-ex tl-sl-long tl-mkt-trend fib-start bitunix-depth bnb-fib fib-touched fib-entry tl-entry doge-fib fib-kill coindcx magic-fib zone-htf volume qnt-late band-wick risk-warn scores-audit realert trail-fibtl fib-levels fib-levels-apply fib-rearm fib-l3l4 fib-levels-all ec-audit ec-replay early-band discord-audit discord-trace fib-level-sl fib-sl-trace tl-broken tl-broken-long fibtl-rebuild fibtl-rebuild-apply fibtl-rebuild-2025 fibtl-rebuild-2025-apply demo-sl demo-sl-dcx coindcx-demo coindcx-strategy journal-verify coin-list top30 top50 fill50 journal-setup journal-tl journal-tl-1pct tl-touch tl-lower-tf bot-misses first-reach miss-check signals-parity signals-parity-2025 signals-parity-bitunix journal-v210 vol-consistency candle-quality more-trades bot-health tl-with-trend btc-trend live-stops candle-compare)"
         default: "zones-30m zones-4h fib"
 
 permissions:
@@ -337,9 +337,9 @@ jobs:
           for i in 1 2 3 4 5; do git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*5)); done
 
   signals-parity-2025:
-    if: contains(format(' {0} ', inputs.parts), ' signals-parity-2025 ')
+    if: contains(format(' {0} ', inputs.parts), ' signals-parity-2025 ') || contains(format(' {0} ', inputs.parts), ' signals-parity-bitunix ')
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -354,15 +354,18 @@ jobs:
         run: |
           git fetch --depth 1 origin scanner-runtime-state
           mkdir -p /tmp/rt && git archive FETCH_HEAD | tar -x -C /tmp/rt
-          rm -rf research/out/signals_parity_2025
-          python research/signals_parity_data.py --state /tmp/rt --out research/out/signals_parity_2025 --since 2025-01-01 2>&1 | tee /tmp/signals_parity.log
-          test -s research/out/signals_parity_2025/meta.json
+          SRC=delta; OUTD=research/out/signals_parity_2025
+          if [[ " ${{ inputs.parts }} " == *" signals-parity-bitunix "* ]]; then SRC=bitunix; OUTD=research/out/signals_parity_bitunix; fi
+          echo "OUTD=$OUTD" >> "$GITHUB_ENV"
+          rm -rf $OUTD
+          python research/signals_parity_data.py --state /tmp/rt --out $OUTD --since 2025-01-01 --source $SRC 2>&1 | tee /tmp/signals_parity.log
+          test -s $OUTD/meta.json
       - name: Commit to this branch
         if: always() && steps.data.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add -A -f research/out/signals_parity_2025
+          git add -A -f $OUTD
           git commit -m "Signals audit data from 2025 [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*5)); done
 
