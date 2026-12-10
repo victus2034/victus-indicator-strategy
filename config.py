@@ -91,6 +91,10 @@ CRYPTO_WATCHLIST = [
     "ASTERUSD",
     "BCHUSD",
     "VVVUSD",
+    # 2026-12-09 (lakky, "okay do it"): the audit's safe picks - steady volume, 400+ days, no pump/dump.
+    "DOTUSD",
+    "FILUSD",
+    "JUPUSD",
     "XMRUSD",
     "TRXUSD",
     "XLMUSD",
@@ -134,6 +138,7 @@ DELTA_LISTED_SYMBOLS = {
     "AVAXUSD", "INJUSD", "AAVEUSD", "TAOUSD",
     # 2026-11-29 consistency additions that are live Delta perps (part vol-consistency).
     "ASTERUSD", "BCHUSD", "VVVUSD",
+    "DOTUSD", "FILUSD", "JUPUSD",
     "TRUMPUSD",
     "XMRUSD",
     "TRXUSD",
