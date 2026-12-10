@@ -1,5 +1,5 @@
 {
- "fetched_utc": "2026-12-10T03:04:31Z",
+ "fetched_utc": "2026-12-10T03:06:53Z",
  "instruments": {
   "0G": {
    "allow_hidden": false,
@@ -3187,6 +3187,77 @@
     "fill_or_kill"
    ],
    "underlying_currency_short_name": "FARTCOIN",
+   "unit_contract_value": 1.0
+  },
+  "FET": {
+   "allow_hidden": false,
+   "allow_post_only": false,
+   "dynamic_position_leverage_details": {
+    "10": 125000,
+    "15": 100000,
+    "2": 450000,
+    "20": 75000,
+    "3": 200000,
+    "30": 50000,
+    "4": 175000,
+    "5": 150000
+   },
+   "dynamic_safety_margin_details": {
+    "100000": 2.25,
+    "125000": 2.5,
+    "150000": 3.5,
+    "175000": 5.5,
+    "200000": 10,
+    "450000": 12.5,
+    "50000": 1.5,
+    "75000": 2
+   },
+   "exit_only": false,
+   "expiry_time": 2548162800000,
+   "funding_frequency": 8,
+   "is_inverse": false,
+   "is_quanto": false,
+   "kind": "perpetual",
+   "liquidation_fee": 1.5,
+   "maker_fee": 0.0236,
+   "margin_currency_short_name": "USDT",
+   "max_leverage_long": 10.0,
+   "max_leverage_short": 10.0,
+   "max_market_order_quantity": 700000.0,
+   "max_notional": 0.0,
+   "max_price": 0.875,
+   "max_quantity": 9500000.0,
+   "min_notional": 6.0,
+   "min_price": 0.000105,
+   "min_quantity": 1.0,
+   "min_trade_size": 1.0,
+   "multiplier_down": 8.0,
+   "multiplier_up": 8.0,
+   "order_types": [
+    "market_order",
+    "limit_order",
+    "stop_limit",
+    "take_profit_limit",
+    "stop_market",
+    "take_profit_market"
+   ],
+   "pair": "B-FET_USDT",
+   "position_currency_short_name": "FET",
+   "price_increment": 0.0001,
+   "quantity_increment": 1.0,
+   "quanto_to_settle_multiplier": 1.0,
+   "quote_currency_short_name": "USDT",
+   "safety_percentage": 2.0,
+   "settle_currency_short_name": "USDT",
+   "settlement": "never",
+   "status": "active",
+   "taker_fee": 0.059,
+   "time_in_force_options": [
+    "good_till_cancel",
+    "immediate_or_cancel",
+    "fill_or_kill"
+   ],
+   "underlying_currency_short_name": "FET",
    "unit_contract_value": 1.0
   },
   "FIL": {
