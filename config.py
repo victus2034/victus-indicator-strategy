@@ -118,13 +118,22 @@ CRYPTO_WATCHLIST = [
     "ARBUSD",
     "ETCUSD",
     "TIAUSD",
+    # 2026-12-10 (lakky, card "Add gold + silver (XAU, XAG)"): CoinDCX lists gold B-XAU_USDT and silver
+    # B-XAG_USDT (research/coindcx_instruments.py, part dcx-list); the CoinDCX self-test on XAUUSD passed every
+    # step (buy, stop, stop move, exit). Here so the bot trades them and their candles come from Bitunix
+    # (XAUUSDT / XAGUSDT). Not crypto: COMMODITY_SYMBOLS keeps the crypto-only rules off them.
+    "XAUUSD",
+    "XAGUSD",
 ]
+# Gold and silver inside CRYPTO_WATCHLIST: no crypto 24h-move / BTC-ETH-SOL warning, no crypto daily
+# trend filter, and the reports class them "other" (daily_backtest_summary.OTHER_DISPLAY_SYMBOLS).
+COMMODITY_SYMBOLS = {"XAUUSD", "XAGUSD"}
 
 # Crypto Bitunix lists but Delta does not. The 2026-10-13 six (W, OGN, DOS,
 # MAGIC, BAT, CT) all left in the 2026-10-16 volume cut, so it is empty.
 # 2026-12-09 (lakky): FET ICP CRV AERO ATOM (the 2026-11-29 no-Delta five) dropped.
 # 2026-12-10 (lakky, CoinDCX only): FET ICP CRV ATOM back (fill50 audit).
-NOT_DELTA_LISTED_CRYPTO: set[str] = {"FETUSD", "ICPUSD", "CRVUSD", "ATOMUSD"}
+NOT_DELTA_LISTED_CRYPTO: set[str] = {"FETUSD", "ICPUSD", "CRVUSD", "ATOMUSD", "XAUUSD", "XAGUSD"}   # Delta has XAUT, not XAU / XAG
 
 # Non-crypto contracts, kept apart from the crypto list.
 # XAUT replaced PAXG here: both are gold, and XAUT traded $3.0B over seven days

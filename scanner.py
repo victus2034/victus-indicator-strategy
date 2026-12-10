@@ -1091,7 +1091,7 @@ def lookback_line(results):
 
 
 def trend_filter_applies(symbol):
-    return CRYPTO_TREND_FILTER and symbol in CRYPTO_WATCHLIST
+    return CRYPTO_TREND_FILTER and symbol in CRYPTO_WATCHLIST and symbol not in config.COMMODITY_SYMBOLS
 
 
 def daily_trend(symbol):

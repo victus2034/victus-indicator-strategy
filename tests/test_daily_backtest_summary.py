@@ -1640,7 +1640,8 @@ class MarketClassTests(unittest.TestCase):
         for symbol in config.XSTOCK_WATCHLIST:
             self.assertEqual(summary.market_class(symbol), summary.MARKET_XSTOCK, symbol)
         for symbol in config.CRYPTO_WATCHLIST:
-            self.assertEqual(summary.market_class(symbol), summary.MARKET_CRYPTO, symbol)
+            want = summary.MARKET_OTHER if symbol in config.COMMODITY_SYMBOLS else summary.MARKET_CRYPTO
+            self.assertEqual(summary.market_class(symbol), want, symbol)
         self.assertEqual(summary.market_class("RELIANCE.NS"), summary.MARKET_NSE)
 
 

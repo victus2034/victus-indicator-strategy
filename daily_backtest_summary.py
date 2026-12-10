@@ -1587,7 +1587,7 @@ def is_xstock_symbol(symbol: str) -> bool:
 
 # PAXG stays for old records; XAUT replaced it on the watchlist and was
 # graded as crypto until 2026-10-09 because this set was never updated.
-OTHER_DISPLAY_SYMBOLS = {"PAXG", "XAUT", "SLVON"}
+OTHER_DISPLAY_SYMBOLS = {"PAXG", "XAUT", "SLVON", "XAU", "XAG"}   # XAU / XAG: CoinDCX gold / silver (2026-12-10)
 
 
 def market_class(symbol: str) -> str:

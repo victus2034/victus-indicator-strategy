@@ -1022,7 +1022,8 @@ def scan_crypto(timeframes, now, since=None):
             if scanner.trend_filter_applies(symbol) and charts.get("1d"):
                 trend = scanner._trend_from_daily([(c[0], c[4]) for c in charts["1d"]], now)
             # The warning line (risk_warning), crypto only; a failed fetch only drops that half of it.
-            risk = {"move": move, "market": market_trend} if symbol in CRYPTO_WATCHLIST else None
+            risk = ({"move": move, "market": market_trend}
+                    if symbol in CRYPTO_WATCHLIST and symbol not in config.COMMODITY_SYMBOLS else None)
             out = {tf: analyse(CRYPTO, symbol, tf, charts[tf], now, price,
                                current_candle_range(CRYPTO, charts, tf, now, live), trend, swept)
                    for tf in timeframes}
