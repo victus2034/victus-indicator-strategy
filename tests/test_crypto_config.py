@@ -17,7 +17,7 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            self.assertEqual(len(config.CRYPTO_WATCHLIST), 30)
+            self.assertEqual(len(config.CRYPTO_WATCHLIST), 45)
             self.assertLessEqual(len(config.CRYPTO_WATCHLIST), 100)
             self.assertEqual(
                 config.WATCHLIST,
@@ -74,12 +74,21 @@ class CryptoConfigTests(unittest.TestCase):
             for symbol in added:
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
-            # 2026-12-09 (lakky): the no-Delta five are dropped again.
-            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, set())
-            for symbol in ("ARBUSD", "ONDOUSD", "ZROUSD", "PENGUUSD", "APTUSD",
-                           "1000SHIBUSD", "ETHFIUSD", "OPUSD", "ETCUSD", "FARTCOINUSD", "1000BONKUSD", "FETUSD", "ICPUSD", "CRVUSD", "AEROUSD", "ATOMUSD", "AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD", "USELESSUSD", "WLFIUSD",
-                           "XPLUSD", "LTCUSD", "HBARUSD", "TIAUSD", "DASHUSD", "PUMPUSD", "LITUSD"):
+            # 2026-12-10 (lakky, CoinDCX only): FET ICP CRV ATOM back, not on Delta.
+            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, {"FETUSD", "ICPUSD", "CRVUSD", "ATOMUSD"})
+            for symbol in ("PENGUUSD", "FARTCOINUSD", "AEROUSD", "AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD",
+                           "USELESSUSD", "WLFIUSD", "XPLUSD", "HBARUSD", "DASHUSD", "PUMPUSD", "LITUSD"):
                 self.assertNotIn(symbol, config.WATCHLIST)
+
+    def test_fill50_additions_2026_12_10(self):
+        # lakky, 2026-12-10: CoinDCX only, up to 50 (research/fill50_audit.py, part fill50).
+        with patch.dict(os.environ, {}, clear=True):
+            import config
+
+            for symbol in ("1000SHIBUSD", "ZROUSD", "ICPUSD", "APTUSD", "FETUSD", "ETHFIUSD", "ATOMUSD", "CRVUSD",
+                           "OPUSD", "1000BONKUSD", "LTCUSD", "ONDOUSD", "ARBUSD", "ETCUSD", "TIAUSD"):
+                self.assertIn(symbol, config.CRYPTO_WATCHLIST)
+                self.assertIn(symbol, config.BITUNIX_SYMBOLS)
 
     def test_non_delta_xstock_symbols_are_gone(self):
         # 2026-09-16: none of these five is listed on Delta, where Shiva trades.

@@ -109,6 +109,9 @@ class NoAnswer(unittest.TestCase):
         self.delta = delta_live.Delta("k", "s", session=self.http)
         self.dcx = FakeExchange()
         self.router = live.Router(self.dcx, self.delta)
+        flag = patch.object(config, "LIVE_DELTA", True)      # off by default since 2026-12-10
+        flag.start()
+        self.addCleanup(flag.stop)
 
     def place(self, error):
         def fail(*a, **k):

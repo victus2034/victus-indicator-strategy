@@ -521,6 +521,9 @@ class DeltaVenue(unittest.TestCase):
         self.dl = delta_live
         self.http = FakeDeltaHttp()
         self.delta = delta_live.Delta("k", "s", session=self.http)
+        flag = patch.object(config, "LIVE_DELTA", True)      # off by default since 2026-12-10
+        flag.start()
+        self.addCleanup(flag.stop)
 
     def test_instrument_is_in_coins_with_leverage_from_margin(self):
         ins = self.delta.instrument("DELTA:XRPUSD")

@@ -243,8 +243,12 @@ def venue_pair(symbol):
 DELTA_DOWN = False      # this tick: Delta refused the account read and holds no trade of ours
 
 
+def delta_keys():
+    return bool(os.getenv("DELTA_API_KEY") and os.getenv("DELTA_API_SECRET"))
+
+
 def delta_on():
-    return not DELTA_DOWN and config.LIVE_DELTA and bool(os.getenv("DELTA_API_KEY") and os.getenv("DELTA_API_SECRET"))
+    return not DELTA_DOWN and config.LIVE_DELTA and delta_keys()
 
 
 class DryRun:
@@ -1509,10 +1513,14 @@ def drop_dead_delta(state, ex, now):
     DELTA_DOWN = False
     if not isinstance(ex, Router):
         return ex
+    delta_live_trade = any(o.get("status") in ACTIVE and on_delta(o) for o in state["orders"].values())
+    if not config.LIVE_DELTA and not delta_live_trade:
+        state.pop("delta_down", None)       # CoinDCX only on purpose (2026-12-10): Delta not even asked
+        return ex.dcx
     try:
         ex.delta.positions()
     except Exception as error:      # noqa: BLE001 - any Delta failure
-        if any(o.get("status") in ACTIVE and on_delta(o) for o in state["orders"].values()):
+        if delta_live_trade:
             return ex
         DELTA_DOWN = True
         reason = str(error)[:160]
@@ -1535,7 +1543,7 @@ def run_tick(now=None, dry_run=False, remote=False):
         dry_run = True      # no key: dry-run orders saved as pending blocked their coins for 20 days
         print("coindcx live: COINDCX_API_KEY / COINDCX_API_SECRET not set - dry run, nothing saved or posted")
     ex = CoinDCX(key, secret) if not dry_run else DryRun()
-    if not dry_run and delta_on():
+    if not dry_run and delta_keys():      # also with LIVE_DELTA off: a trade left open on Delta is still managed
         ex = Router(ex, delta_live.Delta(os.environ["DELTA_API_KEY"], os.environ["DELTA_API_SECRET"]))
     try:
         state = load_state()
