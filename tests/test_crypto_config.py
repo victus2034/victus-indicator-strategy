@@ -17,7 +17,7 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            self.assertEqual(len(config.CRYPTO_WATCHLIST), 45)
+            self.assertEqual(len(config.CRYPTO_WATCHLIST), 47)
             self.assertLessEqual(len(config.CRYPTO_WATCHLIST), 100)
             self.assertEqual(
                 config.WATCHLIST,
@@ -75,7 +75,7 @@ class CryptoConfigTests(unittest.TestCase):
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
             # 2026-12-10 (lakky, CoinDCX only): FET ICP CRV ATOM back, not on Delta.
-            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, {"FETUSD", "ICPUSD", "CRVUSD", "ATOMUSD"})
+            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, {"FETUSD", "ICPUSD", "CRVUSD", "ATOMUSD", "XAUUSD", "XAGUSD"})
             for symbol in ("PENGUUSD", "FARTCOINUSD", "AEROUSD", "AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD",
                            "USELESSUSD", "WLFIUSD", "XPLUSD", "HBARUSD", "DASHUSD", "PUMPUSD", "LITUSD"):
                 self.assertNotIn(symbol, config.WATCHLIST)
@@ -89,6 +89,24 @@ class CryptoConfigTests(unittest.TestCase):
                            "OPUSD", "1000BONKUSD", "LTCUSD", "ONDOUSD", "ARBUSD", "ETCUSD", "TIAUSD"):
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
+
+    def test_gold_silver_on_coindcx_2026_12_10(self):
+        # lakky, 2026-12-10 card "Add gold + silver (XAU, XAG)": in the bot's list, not crypto anywhere else.
+        with patch.dict(os.environ, {}, clear=True):
+            import config
+            import coindcx_demo
+            import daily_backtest_summary
+            import scanner
+
+            for symbol in ("XAUUSD", "XAGUSD"):
+                self.assertIn(symbol, config.CRYPTO_WATCHLIST)
+                self.assertIn(symbol, config.BITUNIX_SYMBOLS)
+                self.assertIn(symbol, config.COMMODITY_SYMBOLS)
+                self.assertEqual(daily_backtest_summary.market_class(symbol), daily_backtest_summary.MARKET_OTHER)
+                self.assertFalse(scanner.trend_filter_applies(symbol))
+            self.assertEqual(coindcx_demo.coindcx_pair("XAUUSD"), "B-XAU_USDT")
+            self.assertEqual(coindcx_demo.coindcx_pair("XAGUSD"), "B-XAG_USDT")
+            self.assertTrue(scanner.trend_filter_applies("BTCUSD"))
 
     def test_non_delta_xstock_symbols_are_gone(self):
         # 2026-09-16: none of these five is listed on Delta, where Shiva trades.
