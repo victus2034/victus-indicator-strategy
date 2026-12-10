@@ -98,12 +98,33 @@ CRYPTO_WATCHLIST = [
     "XMRUSD",
     "TRXUSD",
     "XLMUSD",
+    # 2026-12-10 (lakky: "for now only coindcx ... top 50"): CoinDCX only, Delta not needed. Deeper audit of the
+    # top 150 CoinDCX coins by volume or market cap (research/fill50_audit.py, part fill50): steady volume (median
+    # day >= 10M), 180+ days, no 40%+ day, no 10x volume day, market cap, Bitunix perp, candles no messier than the
+    # scanned ones. Clean 10: SHIB ZRO ICP APT FET ETHFI ATOM CRV OP BONK.
+    "1000SHIBUSD",
+    "ZROUSD",
+    "ICPUSD",
+    "APTUSD",
+    "FETUSD",
+    "ETHFIUSD",
+    "ATOMUSD",
+    "CRVUSD",
+    "OPUSD",
+    "1000BONKUSD",
+    # Near misses: one 11-14x volume day, but no big price day, steady volume, 400+ days old.
+    "LTCUSD",
+    "ONDOUSD",
+    "ARBUSD",
+    "ETCUSD",
+    "TIAUSD",
 ]
 
 # Crypto Bitunix lists but Delta does not. The 2026-10-13 six (W, OGN, DOS,
 # MAGIC, BAT, CT) all left in the 2026-10-16 volume cut, so it is empty.
 # 2026-12-09 (lakky): FET ICP CRV AERO ATOM (the 2026-11-29 no-Delta five) dropped.
-NOT_DELTA_LISTED_CRYPTO: set[str] = set()
+# 2026-12-10 (lakky, CoinDCX only): FET ICP CRV ATOM back (fill50 audit).
+NOT_DELTA_LISTED_CRYPTO: set[str] = {"FETUSD", "ICPUSD", "CRVUSD", "ATOMUSD"}
 
 # Non-crypto contracts, kept apart from the crypto list.
 # XAUT replaced PAXG here: both are gold, and XAUT traded $3.0B over seven days
@@ -143,6 +164,9 @@ DELTA_LISTED_SYMBOLS = {
     "XMRUSD",
     "TRXUSD",
     "XLMUSD",
+    # 2026-12-10 fill50 additions that are Delta perps (top50 audit's Delta list; 1000SHIB / 1000BONK as before).
+    "1000SHIBUSD", "ZROUSD", "APTUSD", "ETHFIUSD", "OPUSD", "1000BONKUSD",
+    "LTCUSD", "ONDOUSD", "ARBUSD", "ETCUSD", "TIAUSD",
 }
 
 DELTA_API_BASE_URL = "https://api.india.delta.exchange"
@@ -785,7 +809,9 @@ COINDCX_LIVE_FIB_RISK = env_float("VICTUS_COINDCX_LIVE_FIB_RISK", 0.0)
 COINDCX_LIVE_TREND_RISK = env_float("VICTUS_COINDCX_LIVE_TREND_RISK", 0.0)
 # Delta-listed coins trade on Delta India (lakky, 2026-11-15: lower fees) once DELTA_API_KEY /
 # DELTA_API_SECRET reach the bot; VICTUS_LIVE_DELTA=0 keeps everything on CoinDCX.
-LIVE_DELTA = env_flag("VICTUS_LIVE_DELTA", True)
+# Off by default since 2026-12-10 (lakky: "for now only coindcx", Delta API issue): new trades go to CoinDCX,
+# a trade still open on Delta is managed there until it closes. VICTUS_LIVE_DELTA=1 turns Delta back on.
+LIVE_DELTA = env_flag("VICTUS_LIVE_DELTA", False)
 # A position or order seen missing is only booked as gone when it is still missing this long after
 # (Delta's positions can lag ~10 s behind a fill; one tick later is enough).
 LIVE_GONE_GRACE_SECONDS = 60

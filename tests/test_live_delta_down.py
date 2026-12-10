@@ -56,5 +56,38 @@ class DeltaDown(unittest.TestCase):
         self.assertIn("answers again", s["events"][-1]["text"])
 
 
+class CoinDcxOnly(unittest.TestCase):
+    """2026-12-10 (lakky: "for now only coindcx"): Delta off by default; a trade left on Delta is still managed."""
+
+    def setUp(self):
+        env = patch.dict("os.environ", {"DELTA_API_KEY": "k", "DELTA_API_SECRET": "s"})
+        env.start()
+        self.addCleanup(env.stop)
+        self.addCleanup(setattr, live, "DELTA_DOWN", False)
+
+    def test_default_is_off(self):
+        self.assertFalse(config.LIVE_DELTA)
+        self.assertFalse(live.delta_on())
+        for sym in config.DELTA_LISTED_SYMBOLS:
+            self.assertFalse(live.venue_pair(sym).startswith("DELTA:"))
+
+    def test_delta_not_asked_without_a_delta_trade(self):
+        class Untouched:
+            def positions(self):
+                raise AssertionError("Delta asked")
+        s, dcx = state(), FakeExchange()
+        s["delta_down"] = "old"
+        self.assertIs(live.drop_dead_delta(s, live.Router(dcx, Untouched()), NOW), dcx)
+        self.assertEqual(s["events"], [])
+        self.assertNotIn("delta_down", s)
+
+    def test_open_delta_trade_still_managed(self):
+        s = state()
+        s["orders"]["x"] = {"id": "123:456", "pair": "DELTA:XRPUSD", "status": "open"}
+        router = live.Router(FakeExchange(), FakeExchange())
+        self.assertIs(live.drop_dead_delta(s, router, NOW), router)
+        self.assertFalse(live.venue_pair("XRPUSD").startswith("DELTA:"))   # new trades still CoinDCX
+
+
 if __name__ == "__main__":
     unittest.main()
