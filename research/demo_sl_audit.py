@@ -12,6 +12,11 @@ Part `demo-sl` of bitunix_research.yml.
 from __future__ import annotations
 
 import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import config  # noqa: E402
 import math
 import os
 import time
@@ -50,6 +55,7 @@ def get(path: str, params: dict) -> dict:
 def coindcx() -> None:
     """CoinDCX futures specs (min order, steps, max leverage) for the bases alerts used."""
     want = {s.removesuffix("USD") for s in json.load(open(SYMBOLS))}
+    want |= {s.removesuffix("USD") for s in config.CRYPTO_WATCHLIST}      # every scanned coin (2026-12-10)
     url = "https://api.coindcx.com/exchange/v1/derivatives/futures/data/active_instruments"
     req = urllib.request.Request(url, headers={"User-Agent": "victus-research"})
     with urllib.request.urlopen(req, timeout=30) as r:
