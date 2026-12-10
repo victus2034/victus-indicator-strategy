@@ -41,7 +41,7 @@ what was checked, what's next.
 
 All in `config.py`, which **is tracked in git**:
 
-- `WATCHLIST` — the 27 symbols scanned, crypto only (2026-12-09: TSLA SNDK QQQ XAUT SLVON removed; earlier same day, lakky: FET ICP CRV AERO ATOM dropped, `NOT_DELTA_LISTED_CRYPTO` empty again; then trimmed to the top 30 by volume AND market cap on both brokers plus TRX XMR XLM WLD INJ TRUMP, 15 more removed: FIL ARB BCH ONDO ZRO DOT ASTER PENGU APT SHIB ETHFI OP ETC FARTCOIN BONK; then ASTER BCH VVV added back by the top 50 audit, part `top50`): 27 crypto (64 on
+- `WATCHLIST` — the 30 symbols scanned, crypto only (2026-12-09: TSLA SNDK QQQ XAUT SLVON removed; earlier same day, lakky: FET ICP CRV AERO ATOM dropped, `NOT_DELTA_LISTED_CRYPTO` empty again; then trimmed to the top 30 by volume AND market cap on both brokers plus TRX XMR XLM WLD INJ TRUMP, 15 more removed: FIL ARB BCH ONDO ZRO DOT ASTER PENGU APT SHIB ETHFI OP ETC FARTCOIN BONK; then ASTER BCH VVV added back by the top 50 audit, part `top50`); then DOT FIL JUP added (audit safe picks): 30 crypto (64 on
   2026-09-01, cut on Delta volume and again when CoinSwitch was dropped; 27 crypto added
   2026-10-13 (lakky): every CoinDCX USDT future with 24h volume >= 100M USDT that Bitunix
   lists, commodities left out - `research/coindcx_volume_probe.py`, part `coindcx`; same day
@@ -64,7 +64,7 @@ All in `config.py`, which **is tracked in git**:
   no pump/dump chart and no candles messier than the worst live coin (`research/candle_quality_audit.py`, part
   `candle-quality`); 22 added (TRUMP BCH XMR ONDO TRX ZRO XLM DOT ASTER PENGU APT SHIB ETHFI OP ETC FARTCOIN BONK, and
   FET ICP CRV AERO ATOM in `NOT_DELTA_LISTED_CRYPTO`), none removed. The live bot trades them too.)
-- `DELTA_LISTED_SYMBOLS` — the 27 watchlist symbols Delta India lists. `WATCHLIST` equals it
+- `DELTA_LISTED_SYMBOLS` — the 30 watchlist symbols Delta India lists. `WATCHLIST` equals it
   plus `NOT_DELTA_LISTED_CRYPTO` (5 coins since 2026-11-29, empty 2026-10-16 to then; such coins grade their daily backtest
   on the ccxt fallback venues). `entry_confirm.py` used to tag
   each ping with the venue ("Delta"); dropped 2026-10-08 (lakky) - its crypto prices come
