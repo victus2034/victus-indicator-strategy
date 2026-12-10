@@ -28,6 +28,7 @@ import json
 import shutil
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
@@ -46,6 +47,9 @@ STATE_FILES = [
     "crypto_alert_records.jsonl", "nse_alert_records.jsonl",
     "daily_backtest_finalized_records.jsonl", "daily_backtest_pending_records.jsonl",
 ]
+# --since (2026-12-10, lakky: "backtest it ... all the possibility and projections"): the 1 Jan 2025 history
+# too, 15m / 4h from that date (BTC from 70 days earlier, for the BTC day / 4h trend / move warm-up).
+STATE_FILES_2025 = ["fibtl_rebuild_2025_records.jsonl", "fibtl_rebuild_2025_results.json", "fibtl_rebuild_2025_meta.json"]
 
 
 def get(path, params=None, attempts=5):
@@ -82,12 +86,19 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", required=True, help="the scanner-runtime-state files")
     ap.add_argument("--out", default="research/out/signals_parity")
+    ap.add_argument("--since", default="", help="YYYY-MM-DD: 15m / 4h from this day, plus the 2025 rebuild files")
     args = ap.parse_args()
+    starts = dict(STARTS)
+    files = list(STATE_FILES)
+    if args.since:
+        t = int(datetime.strptime(args.since, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+        starts["15m"], starts["4h"] = min(starts["15m"], t), min(starts["4h"], t)
+        files += STATE_FILES_2025
     out = Path(args.out)
     (out / "candles").mkdir(parents=True, exist_ok=True)
     (out / "state").mkdir(parents=True, exist_ok=True)
     end = int(time.time()) // 60 * 60
-    for name in STATE_FILES:
+    for name in files:
         src = Path(args.state) / name
         if src.exists():
             with open(src, "rb") as fi, gzip.open(out / "state" / (name + ".gz"), "wb") as fo:
@@ -108,7 +119,9 @@ def main() -> None:
     counts = {}
     for sym in want:
         for res in ("15m", "4h", "1d") + (("1h",) if sym == "BTCUSD" else ()):
-            start = STARTS.get(res, end - 70 * 86400)
+            start = starts.get(res, end - 70 * 86400)
+            if args.since and sym == "BTCUSD" and res in ("15m", "4h", "1h"):
+                start = min(start, starts["15m"] - 70 * 86400)
             try:
                 rows = candles(sym, res, start, end)
             except Exception as error:  # noqa: BLE001
