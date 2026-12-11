@@ -391,6 +391,9 @@ CUSTOM_MAX = 6
 CUSTOM_ID = re.compile(r"^c[0-9a-z]{4,20}$")
 TL_TYPES = ("support", "resistance", "spbr", "rsbr", "touch", "br")
 BTC_FILTERS = ("bull", "bear", "side", "wtr", "atr")
+MV_FILTERS = ("with", "against", "flat")            # the journal's BTC move row (BTC's last 24h, 1.5% either way)
+MV_PCT = 1.5
+CAP_WINDOWS = {"1h": 3600, "4h": 4 * 3600, "1d": DAY}  # the journal's Max trades windows
 SL_MODES = ("near", "body", "wick", "pct", "alert")
 
 
@@ -406,7 +409,7 @@ def custom_spec(b):
         raise ValueError("no name")
     if spec["kind"] not in ("fib", "trendline") or b.get("tf", "1d") != "1d":
         raise ValueError("not a 1D fib or trendline strategy")
-    lists = {"levels": FIB_LEVEL_NAMES, "tl": TL_TYPES, "btc": BTC_FILTERS}
+    lists = {"levels": FIB_LEVEL_NAMES, "tl": TL_TYPES, "btc": BTC_FILTERS, "mv": MV_FILTERS}
     for key, allowed in lists.items():
         v = b.get(key) or []
         if not isinstance(v, list) or any(x not in allowed for x in v):
@@ -437,6 +440,12 @@ def custom_spec(b):
         raise ValueError("SL shift does not fit the target")
     spec["hold"] = int(num("hold", 0, 60))
     spec["risk"] = num("risk", 0.0, 25.0)
+    spec["cap"] = int(num("cap", 0, 10))
+    if spec["cap"] != b.get("cap", 0):
+        raise ValueError("cap: a whole number")
+    spec["capWin"] = b.get("capWin", "1d")
+    if spec["capWin"] not in CAP_WINDOWS:
+        raise ValueError("capWin")
     return spec
 
 
@@ -506,6 +515,43 @@ def custom_btc_ok(spec, side, bias):
     against = "short" if side == "long" else "long"
     return any(bias == f if f in ("bull", "bear", "side") else with_trend(bias, side if f == "wtr" else against)
                for f in spec["btc"] if bias)
+
+
+def btc_move_24h(ts):
+    """The journal's BTC move (mvAt): the close of BTC's last 15m candle closed by ts against the same 24 hours
+    before (a gap of up to an hour bridged), in %, or None. Bitunix 15m."""
+    ts = int(ts)
+    rows = demo.fetch_candles("BTCUSD", ts - DAY - 2 * 3600, ts, "15m")
+
+    def close_at(t):
+        last = (t // 900) * 900 - 900                       # the last candle closed by t
+        done = [r for r in rows if last - 3 * 900 <= r[0] <= last and r[4]]
+        return done[-1][4] if done else None
+    p, q = close_at(ts), close_at(ts - DAY)
+    return None if not p or not q else (p - q) / q * 100
+
+
+def custom_mv_ok(spec, side, move):
+    """The journal's BTC move row: with / against BTC's 24h move of 1.5%+, or flat; any picked fits."""
+    if not spec["mv"]:
+        return True
+    if move is None:
+        return False
+    if abs(move) < MV_PCT:
+        rel = "flat"
+    else:
+        rel = "with" if (move > 0) == (side == "long") else "against"
+    return rel in spec["mv"]
+
+
+def custom_capped(state, spec, sent):
+    """The journal's Max trades: at most cap alerts of this strategy in any rolling window (by alert time)."""
+    if not spec["cap"]:
+        return False
+    span = CAP_WINDOWS[spec["capWin"]]
+    taken = [o for o in state["orders"].values() if o.get("custom_id") == spec["id"]
+             and sent - span < int(o.get("sent_ts") or 0) <= sent]
+    return len(taken) >= spec["cap"]
 
 
 def custom_rules(spec):
@@ -925,7 +971,7 @@ def minute_candles(symbol, start, end):
 # ---------------------------------------------------------------- the tick
 
 def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc_move=btc_move_today, btc_at=btc_move_at,
-          btc_4h=btc_4h_candles):
+          btc_4h=btc_4h_candles, btc_24h=btc_move_24h):
     plan, symbol = record["plan"], record["symbol"]
     side = plan["side"]
     broken = bool(record.get("broken"))
@@ -936,7 +982,7 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     # Strategies added in the journal come first (lakky, 2026-12-11): the first one whose filters fit takes it.
     specs = [spec for spec in config.COINDCX_LIVE_CUSTOM if custom_wants(record, spec)]
     if specs:
-        bias = {}
+        bias, moves, why = {}, {}, []
         for spec in specs:
             if spec["btc"] and spec["btcTf"] not in bias:
                 try:
@@ -945,10 +991,26 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
                 except Exception as error:  # noqa: BLE001 - BTC candles down: unknown, the filter does not pass
                     print(f"coindcx live: BTC {spec['btcTf']} trend unavailable: {str(error)[:120]}")
                     bias[spec["btcTf"]] = None
-            if custom_btc_ok(spec, side, bias.get(spec["btcTf"])):
-                return place_custom(state, ex, record, order, spec, bias.get(spec["btcTf"]), now, daily, price_now, btc_move)
+            if not custom_btc_ok(spec, side, bias.get(spec["btcTf"])):
+                why.append(f"{spec['name']}: BTC day")
+                continue
+            if spec["mv"] and "mv" not in moves:
+                try:
+                    moves["mv"] = btc_24h(order["sent_ts"])
+                except Exception as error:  # noqa: BLE001 - BTC candles down: unknown, the filter does not pass
+                    print(f"coindcx live: BTC 24h move unavailable: {str(error)[:120]}")
+                    moves["mv"] = None
+            if not custom_mv_ok(spec, side, moves.get("mv")):
+                why.append(f"{spec['name']}: BTC move")
+                continue
+            if custom_capped(state, spec, order["sent_ts"]):
+                why.append(f"{spec['name']}: max {spec['cap']} trades a {spec['capWin']}")
+                continue
+            if spec["mv"]:
+                order["btc_24h"] = None if moves.get("mv") is None else round(moves["mv"], 3)
+            return place_custom(state, ex, record, order, spec, bias.get(spec["btcTf"]), now, daily, price_now, btc_move)
         if not builtin_wants(record):
-            order["reason"] = "BTC filter of " + " / ".join(spec["name"] for spec in specs) + " not met"
+            order["reason"] = "not taken (" + "; ".join(why) + ")"
             state["orders"][record["id"]] = order
             note(state, f"⏭️ {demo.coin(symbol)} {record.get('kind')} skipped: {order['reason']}", now)
             return order
@@ -1642,7 +1704,7 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
 
 def tick(state, ex, records, now, **hooks):
     manage_hooks = {k: v for k, v in hooks.items() if k == "candles"}
-    place_hooks = {k: v for k, v in hooks.items() if k in ("daily", "price_now", "btc_move", "btc_at", "btc_4h")}
+    place_hooks = {k: v for k, v in hooks.items() if k in ("daily", "price_now", "btc_move", "btc_at", "btc_4h", "btc_24h")}
     confirm_hooks = {k: v for k, v in hooks.items() if k in ("hourly", "daily", "price_now", "btc_move")}
     try:
         positions = ex.positions()

@@ -731,5 +731,9 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   then its own setups; an alert only an added strategy wanted and whose BTC day failed is skipped. No trail = market exit
   at the target ("Target"). `"bot": null` = the journal's backtest only. One bad entry and the whole list is refused.
   Removing a built-in in the journal = its `breaks` / `fib` / `trend` off. `tests/test_live_custom.py`.
+  **BTC move + Max trades (same day, lakky: "its not possible to remove btc move and max trades its comes under
+  startegy").** Spec `mv` (with / against / flat: `btc_move_24h`, BTC's last closed Bitunix 15m close vs 24h before,
+  1.5% either way, the journal's mvAt) and `cap` / `capWin` (at most N of this strategy's alerts in a rolling 1h / 4h /
+  1d by alert time, counted before the account limits, `custom_capped`). One trade per coin is the bot's own rule.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
