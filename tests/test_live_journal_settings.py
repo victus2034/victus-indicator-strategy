@@ -45,7 +45,7 @@ class Table(unittest.TestCase):
         # the journal's BOT_CFG_DEF keys (index.html), minus its coin list, plus the money ones
         journal = ("fib fibLevels fibFlat fibSlGap fibEarly fibTgt fibStep fibGap fibShAt fibShTo fibHold touches brSl slGap "
                    "tgt step gap shAt shTo fillDays trend trendTf trendEarly trendTgt trendStep trendGap trendShAt trendShTo "
-                   "killR maxOpen risk maxLev minOrderX breaks killFrom tlRisk fibRisk trendRisk maxSidePerDay maxPerHour maxPer4h maxPerDay").split()
+                   "killR maxOpen risk maxLev minOrderX breaks killFrom tlRisk fibRisk trendRisk maxSidePerDay maxPerHour maxPer4h maxPerDay custom").split()
         self.assertEqual(sorted(live.SETTINGS), sorted(journal))
 
     def test_tl_exits_are_the_demo_ones_by_default(self):

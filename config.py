@@ -797,6 +797,8 @@ COINDCX_LIVE_TREND_TRAIL_STEP_R = 0.5
 COINDCX_LIVE_TREND_TRAIL_GAP_R = 0.5
 COINDCX_LIVE_TREND_SHIFT_AT_R = 1.0
 COINDCX_LIVE_TREND_SHIFT_TO_R = 0.5
+# Strategies added in the journal from a Saved slot (bot_settings.json "custom", lakky 2026-12-11); none by default.
+COINDCX_LIVE_CUSTOM = ()
 # TL breaks on/off (lakky, 2026-12-06: change the bot's settings from the journal). Off = only the with-trend
 # setup and fibs trade. VICTUS_COINDCX_LIVE_BREAKS=0 = off.
 COINDCX_LIVE_BREAKS = env_flag("VICTUS_COINDCX_LIVE_BREAKS", True)

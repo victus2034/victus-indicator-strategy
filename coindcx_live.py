@@ -70,6 +70,7 @@ import hmac
 import json
 import math
 import os
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -293,7 +294,7 @@ class DryRun:
 # BOT_LIMITS - change both together. Sizing, stops and entries apply to new trades only; exits are stored on
 # each order when it is placed, so an open trade keeps the rules it went in with.
 SETTINGS_FILE = STATE_FILE.with_name(os.getenv("VICTUS_COINDCX_LIVE_SETTINGS_FILE", "bot_settings.json"))
-NUM, INT, BOOL, TS, LEVELS = "num", "int", "bool", "ts", "levels"
+NUM, INT, BOOL, TS, LEVELS, CUSTOM = "num", "int", "bool", "ts", "levels", "custom"
 SETTINGS = {
     # money
     "risk": ("COINDCX_LIVE_RISK", NUM, 0.1, 25.0),                  # USDT lost at the stop, a trade
@@ -343,6 +344,8 @@ SETTINGS = {
     "trendGap": ("COINDCX_LIVE_TREND_TRAIL_GAP_R", NUM, 0.05, 5.0),
     "trendShAt": ("COINDCX_LIVE_TREND_SHIFT_AT_R", NUM, 0.0, 10.0),
     "trendShTo": ("COINDCX_LIVE_TREND_SHIFT_TO_R", NUM, -0.9, 10.0),
+    # strategies added in the journal from a Saved slot (lakky, 2026-12-11)
+    "custom": ("COINDCX_LIVE_CUSTOM", CUSTOM),
 }
 # Each setup's exits are checked together: the SL shift goes below the level that triggers it (0 = no shift),
 # and that level sits under the first target (the walk never shifts past it).
@@ -361,6 +364,8 @@ def setting_value(key, value, now):
         return (value, None) if value in kind else (None, f"{key} {value!r}: not one of {', '.join(kind)}")
     if kind == BOOL:
         return (value, None) if isinstance(value, bool) else (None, f"{key} {value!r}: not on / off")
+    if kind == CUSTOM:
+        return custom_value(value)
     if kind == LEVELS:
         ok = (isinstance(value, list) and value and len(set(value)) == len(value)
               and all(v in FIB_LEVEL_NAMES for v in value))
@@ -378,6 +383,149 @@ def setting_value(key, value, now):
     if not low <= value <= high:
         return None, f"{key} {value:g}: outside {low:g} to {high:g}"
     return (int(value) if kind == INT else float(value)), None
+
+
+# ---------------------------------------------------------------- strategies added in the journal
+
+CUSTOM_MAX = 6
+CUSTOM_ID = re.compile(r"^c[0-9a-z]{4,20}$")
+TL_TYPES = ("support", "resistance", "spbr", "rsbr", "touch", "br")
+BTC_FILTERS = ("bull", "bear", "side", "wtr", "atr")
+SL_MODES = ("near", "body", "wick", "pct", "alert")
+
+
+def custom_spec(b):
+    """One added strategy as the bot trades it (the journal's botSpecOf), or raises ValueError with why."""
+    if not isinstance(b, dict):
+        raise ValueError("not a strategy")
+    num = lambda k, lo, hi: _num(b.get(k), k, lo, hi)  # noqa: E731
+    spec = {"id": b.get("id"), "name": b.get("name"), "kind": b.get("kind")}
+    if not isinstance(spec["id"], str) or not CUSTOM_ID.match(spec["id"]):
+        raise ValueError("no id")
+    if not isinstance(spec["name"], str) or not 0 < len(spec["name"]) <= 40:
+        raise ValueError("no name")
+    if spec["kind"] not in ("fib", "trendline") or b.get("tf", "1d") != "1d":
+        raise ValueError("not a 1D fib or trendline strategy")
+    lists = {"levels": FIB_LEVEL_NAMES, "tl": TL_TYPES, "btc": BTC_FILTERS}
+    for key, allowed in lists.items():
+        v = b.get(key) or []
+        if not isinstance(v, list) or any(x not in allowed for x in v):
+            raise ValueError(f"{key} {v!r}")
+        spec[key] = tuple(x for x in allowed if x in v)
+    if spec["kind"] == "fib" and not spec["levels"]:
+        raise ValueError("no fib level")
+    coins = b.get("coins") or []
+    if not isinstance(coins, list) or len(coins) > 200 or any(not isinstance(c, str) or not 0 < len(c) <= 20 for c in coins):
+        raise ValueError("coins")
+    spec["coins"] = tuple(coins)
+    spec["btcTf"] = b.get("btcTf", "4h")
+    if spec["btcTf"] not in ("4h", "1d"):
+        raise ValueError("btcTf")
+    spec["sl"] = b.get("sl")
+    if spec["sl"] not in SL_MODES:
+        raise ValueError(f"sl {spec['sl']!r}")
+    spec["slGap"] = num("slGap", 0.1, 10.0) if spec["sl"] in ("near", "body", "wick") else 0.0
+    spec["slPct"] = num("slPct", 0.1, 50.0) if spec["sl"] == "pct" else 0.0
+    spec["early"] = num("early", 0.0, 2.0)
+    spec["target"] = num("target", 0.5, 10.0)
+    spec["step"] = num("step", 0.0, 5.0)
+    spec["gap"] = num("gap", 0.05, 5.0) if spec["step"] > 0 else 0.0
+    if 0 < spec["step"] < 0.05:
+        raise ValueError("step")
+    spec["shAt"], spec["shTo"] = num("shAt", 0.0, 10.0), num("shTo", -0.9, 10.0)
+    if spec["shAt"] > 0 and not spec["shTo"] < spec["shAt"] < spec["target"]:
+        raise ValueError("SL shift does not fit the target")
+    spec["hold"] = int(num("hold", 0, 60))
+    spec["risk"] = num("risk", 0.0, 25.0)
+    return spec
+
+
+def _num(v, key, lo, hi):
+    if v is None:
+        v = 0
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or not lo <= v <= hi:
+        raise ValueError(f"{key} {v!r}")
+    return float(v)
+
+
+def custom_value(value):
+    """The journal's "custom" list -> the specs the bot trades (entries with no bot version, "bot": null, are the
+    journal's backtest only and are left out). One bad entry and none is used: the journal checks the same rules."""
+    if not isinstance(value, list) or len(value) > CUSTOM_MAX:
+        return None, f"custom: not a list of at most {CUSTOM_MAX} strategies"
+    specs, ids = [], set()
+    for entry in value:
+        if not isinstance(entry, dict):
+            return None, "custom: an entry is not a strategy"
+        if entry.get("bot") is None:
+            continue
+        try:
+            spec = custom_spec(entry["bot"])
+        except ValueError as error:
+            return None, f"custom {str(entry.get('name'))[:40]!r}: {error}"
+        if spec["id"] in ids:
+            return None, f"custom: {spec['id']} twice"
+        ids.add(spec["id"])
+        specs.append(spec)
+    return tuple(specs), None
+
+
+def tl_line(record):
+    """0 for a support line, 1 for a resistance one: from the key (tl|SYM|tf|kind|x1|x2), else the side."""
+    try:
+        line = int(str(record.get("key") or record.get("id") or "").split("|")[3])
+    except (IndexError, ValueError):
+        line = -1
+    return line if line in (0, 1) else (1 if (record.get("plan") or {}).get("side") == "short" else 0)
+
+
+def tl_type_ok(record, types):
+    """The journal's Type row (sigTlPass): any picked type fits."""
+    if not types:
+        return True
+    line, side, br = tl_line(record), (record.get("plan") or {}).get("side"), bool(record.get("broken"))
+    want = {"support": (0, "long"), "resistance": (1, "short"), "spbr": (0, "short"), "rsbr": (1, "long")}
+    return any((br if t == "br" else not br) if t in ("br", "touch") else (line, side) == want[t] for t in types)
+
+
+def custom_wants(record, spec):
+    """An added strategy's filters that need no prices: kind, level / line type, coin."""
+    if record.get("kind") != spec["kind"]:
+        return False
+    if spec["kind"] == "fib" and record.get("level") not in spec["levels"]:
+        return False
+    if spec["kind"] == "trendline" and not tl_type_ok(record, spec["tl"]):
+        return False
+    return not spec["coins"] or demo.coin(str(record.get("symbol", ""))) in spec["coins"]
+
+
+def custom_btc_ok(spec, side, bias):
+    """The journal's BTC day row: any picked state fits (With / Against trend by the trade's side)."""
+    if not spec["btc"]:
+        return True
+    against = "short" if side == "long" else "long"
+    return any(bias == f if f in ("bull", "bear", "side") else with_trend(bias, side if f == "wtr" else against)
+               for f in spec["btc"] if bias)
+
+
+def custom_rules(spec):
+    return {"target": spec["target"], "step": spec["step"], "gap": spec["gap"], "shift_at": spec["shAt"],
+            "shift_to": spec["shTo"], "hold_days": spec["hold"], "risk": spec["risk"]}
+
+
+def custom_stop(order, daily, side):
+    """The added strategy's SL from the alert's entry, or None."""
+    spec, entry, s = order["spec"], order["plan_entry"], 1 if side == "long" else -1
+    mode = spec["sl"]
+    if mode == "alert":
+        return order.get("alert_sl")
+    if mode == "pct":
+        return entry * (1 - s * spec["slPct"] / 100)
+    if mode == "body":
+        return body_stop(daily, order["sent_ts"], entry, side, spec["slGap"])
+    if mode == "wick":
+        return wick_stop(daily, order["sent_ts"], entry, side, spec["slGap"])
+    return wick_body_stop(daily, order["sent_ts"], entry, side, spec["slGap"])
 
 
 def read_settings(path=None, now=None):
@@ -450,12 +598,16 @@ def apply_settings(state, now, path=None):
 
 
 def fmt_value(v):
+    if isinstance(v, tuple) and v and isinstance(v[0], dict):
+        return [{k: list(x) if isinstance(x, tuple) else x for k, x in spec.items()} for spec in v]
     return list(v) if isinstance(v, tuple) else v
 
 
 def fmt_setting(v, name=""):
     if name == "COINDCX_LIVE_KILL_FROM":
         return f"{datetime.fromtimestamp(v, scanner.IST):%d %b %H:%M IST}" if v else "the start"
+    if isinstance(v, tuple) and (not v or isinstance(v[0], dict)) and name == "COINDCX_LIVE_CUSTOM":
+        return " + ".join(spec["name"] for spec in v) or "none"
     return "+".join(v) if isinstance(v, tuple) else ("on" if v is True else "off" if v is False else f"{v:g}"
                                                       if isinstance(v, (int, float)) else str(v))
 
@@ -489,6 +641,18 @@ def wick_body_stop(daily, t0, entry, side, gap_pct=None):
     return max(found) if s > 0 else min(found)
 
 
+def wick_stop(daily, t0, entry, side, gap_pct):
+    """The journal's "Wick" SL: the first daily wick (low for a buy, high for a sell) at least gap_pct past
+    the entry, over the 300 candles closed before t0, or None."""
+    s = 1 if side == "long" else -1
+    edge = entry * (1 - s * gap_pct / 100)
+    for c in reversed([c for c in daily if c[0] + DAY <= t0 and min(c[1:5]) > 0][-300:]):
+        w = c[3] if s > 0 else c[2]
+        if (w <= edge) if s > 0 else (w >= edge):
+            return w
+    return None
+
+
 def body_stop(daily, t0, entry, side, gap_pct=None):
     """The journal's "Body" SL (v210, fib trades): walking back over the 300 daily candles closed
     before t0, the first body (open / close) at least gap_pct past the entry, or None."""
@@ -503,6 +667,11 @@ def body_stop(daily, t0, entry, side, gap_pct=None):
 
 
 def wanted_kind(record):
+    """A built-in setup's alert (builtin_wants) or one an added strategy wants (custom_wants)."""
+    return builtin_wants(record) or any(custom_wants(record, spec) for spec in config.COINDCX_LIVE_CUSTOM)
+
+
+def builtin_wants(record):
     """A 1D TL break, a touch (when touches or the with-trend setup are on), or a 1D fib at one of
     COINDCX_LIVE_FIB_LEVELS (when on)."""
     if record.get("kind") == "trendline":
@@ -659,10 +828,12 @@ def btc_move_at(ts):
 
 
 def head_of(o):
-    """The trade's name in every line: "SUI TL BR SELL", "ETH FIB L2 BUY", "SOL TL TREND BUY"."""
+    """The trade's name in every line: "SUI TL BR SELL", "ETH FIB L2 BUY", "SOL TL TREND BUY", "ETH FIB L3 [Fib slot 2] BUY"."""
     what = f"FIB {o.get('level') or ''}".strip() if o.get("kind") == "fib" else ("TL BR" if o.get("broken") else "TL")
     if o.get("setup") == "trend":
         what += " TREND"
+    if o.get("setup") == "custom":
+        what += f" [{o.get('setup_name') or 'added'}]"
     return f"{demo.coin(o['symbol'])} {what} {'BUY' if o['side'] == 'long' else 'SELL'}"
 
 
@@ -740,7 +911,7 @@ def apply_best(order, ts):
         return
     sink = {"unposted": []}
     first, best = rules["target"], order["best_r"]
-    while best >= order["tgt_r"] - 1e-9:
+    while rules["step"] > 0 and best >= order["tgt_r"] - 1e-9:
         demo.raise_stop(sink, order, max(first, order["tgt_r"] - rules["gap"]), "Trail TP", ts)
         order["tgt_r"] = round(order["tgt_r"] + rules["step"], 6)
     if rules["shift_at"] and rules["shift_at"] < first and best >= rules["shift_at"] - 1e-9:
@@ -762,6 +933,25 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     order = {"id": record["id"], "symbol": symbol, "pair": pair, "side": side, "broken": broken,
              "sent_ts": int(float(record["sent_ts"])), "placed_ts": int(now), "status": "skipped"}
     fib = record.get("kind") == "fib"
+    # Strategies added in the journal come first (lakky, 2026-12-11): the first one whose filters fit takes it.
+    specs = [spec for spec in config.COINDCX_LIVE_CUSTOM if custom_wants(record, spec)]
+    if specs:
+        bias = {}
+        for spec in specs:
+            if spec["btc"] and spec["btcTf"] not in bias:
+                try:
+                    bias[spec["btcTf"]] = (btc_trend(btc_4h(now), order["sent_ts"], 4 * 3600) if spec["btcTf"] == "4h"
+                                           else btc_bias(daily("BTCUSD", now), order["sent_ts"]))
+                except Exception as error:  # noqa: BLE001 - BTC candles down: unknown, the filter does not pass
+                    print(f"coindcx live: BTC {spec['btcTf']} trend unavailable: {str(error)[:120]}")
+                    bias[spec["btcTf"]] = None
+            if custom_btc_ok(spec, side, bias.get(spec["btcTf"])):
+                return place_custom(state, ex, record, order, spec, bias.get(spec["btcTf"]), now, daily, price_now, btc_move)
+        if not builtin_wants(record):
+            order["reason"] = "BTC filter of " + " / ".join(spec["name"] for spec in specs) + " not met"
+            state["orders"][record["id"]] = order
+            note(state, f"⏭️ {demo.coin(symbol)} {record.get('kind')} skipped: {order['reason']}", now)
+            return order
     if fib:
         order.update(kind="fib", level=record.get("level"), plan_entry=float(plan["entry"]), rules=fib_rules())
     head = head_of(order)
@@ -823,13 +1013,43 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     return submit(state, ex, order, head, float(plan["entry"]), broken, now, daily, price_now)
 
 
+def place_custom(state, ex, record, order, spec, bias, now, daily, price_now, btc_move):
+    """An alert an added strategy takes: its own SL, early limit (touches, fibs; breaks go in at market) and exits."""
+    plan, fib = record["plan"], spec["kind"] == "fib"
+    order.update(setup="custom", custom_id=spec["id"], setup_name=spec["name"], spec=dict(spec, coins=()),
+                 plan_entry=float(plan["entry"]), rules=custom_rules(spec))
+    if fib:
+        order.update(kind="fib", level=record.get("level"))
+    if spec["btc"]:
+        order.update(btc_day=bias, btc_tf=spec["btcTf"])
+    if spec["sl"] == "alert":
+        order["alert_sl"] = alert_sl(plan)
+    head = head_of(order)
+    state["orders"][record["id"]] = order
+    order["reason"] = blocked(state, order, now, btc_move)
+    if order["reason"]:
+        note(state, f"⏭️ {head} skipped: {order['reason']}", now)
+        return order
+    del order["reason"]
+    if order["broken"]:
+        return submit(state, ex, order, head, order["plan_entry"], True, now, daily, price_now)
+    s = 1 if order["side"] == "long" else -1
+    return submit(state, ex, order, head, order["plan_entry"] * (1 + s * spec["early"] / 100), False, now, daily, price_now)
+
+
 def setup_of(order):
-    """Which of the bot's strategies an order belongs to: "trend" (TL with the BTC trend), "fib" or "tl"."""
+    """Which of the bot's strategies an order belongs to: "trend" (TL with the BTC trend), "fib", "tl", or
+    "custom" (added in the journal)."""
+    if order.get("setup") == "custom":
+        return "custom"
     return "trend" if order.get("setup") == "trend" else "fib" if order.get("kind") == "fib" else "tl"
 
 
 def setup_risk(order):
     """USDT a trade of this strategy loses at its stop: its own risk from the journal, else COINDCX_LIVE_RISK."""
+    if setup_of(order) == "custom":
+        own = float((order.get("rules") or {}).get("risk") or 0)
+        return own if own > 0 else config.COINDCX_LIVE_RISK
     own = {"trend": config.COINDCX_LIVE_TREND_RISK, "fib": config.COINDCX_LIVE_FIB_RISK,
            "tl": config.COINDCX_LIVE_TL_RISK}[setup_of(order)]
     return own if own > 0 else config.COINDCX_LIVE_RISK
@@ -867,7 +1087,8 @@ def rules_text():
     rate = [f"{n} per {label}" for n, label in ((config.COINDCX_LIVE_MAX_PER_HOUR, "hour"), (config.COINDCX_LIVE_MAX_PER_4H, "4 hours"),
                                                 (config.COINDCX_LIVE_MAX_PER_DAY, "day")) if n > 0]
     cap += ("; at most " + ", ".join(rate) + " new trades") if rate else ""
-    return f"{kinds}, {sl} on breaks, kill switch " + (" or ".join(kill) if kill else "off") + fib + trend + cap
+    added = ("; added: " + ", ".join(spec["name"] for spec in config.COINDCX_LIVE_CUSTOM)) if config.COINDCX_LIVE_CUSTOM else ""
+    return f"{kinds}, {sl} on breaks, kill switch " + (" or ".join(kill) if kill else "off") + fib + trend + added + cap
 
 
 def drawdown(state):
@@ -952,12 +1173,23 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
     sending = False
     try:
         entry = price_now(symbol) if market else entry
-        sl, why = break_stop(order, entry, side) if order.get("broken") else (None, None)
+        custom = order.get("setup") == "custom"
+        sl, why = break_stop(order, entry, side) if order.get("broken") and not custom else (None, None)
         if why:
             order.update(status="skipped", reason=why)
             note(state, f"⏭️ {head} skipped: {why}", now)
             return order
-        if order.get("kind") == "fib":
+        if custom:
+            sl = custom_stop(order, daily(symbol, now), side)
+            if sl is None or (1 if side == "long" else -1) * (order["plan_entry"] - sl) <= 0:
+                order.update(status="skipped", reason=f"no {order['spec']['sl']} SL past the entry")
+                note(state, f"⏭️ {head} skipped: {order['reason']}", now)
+                return order
+            if (1 if side == "long" else -1) * (price_now(symbol) - sl) <= 0:
+                order.update(status="skipped", reason="price already past the stop")
+                note(state, f"⏭️ {head} skipped: {order['reason']}", now)
+                return order
+        elif order.get("kind") == "fib":
             sl = body_stop(daily(symbol, now), order["sent_ts"], order["plan_entry"], side)
             if sl is None:
                 order.update(status="skipped", reason=f"no body {config.COINDCX_LIVE_FIB_SL_GAP_PCT:g}% past entry")
@@ -993,7 +1225,7 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
         lev = max(1, min(lev, int(LIQUIDATION_ROOM / (abs(entry - sl) / entry * 100))))
         tick_size = float(ins.get("price_increment") or 0)
         # a fib's early limit rounds toward the early side (up for a buy), so the step never takes it back
-        early = order.get("kind") == "fib" or (order.get("setup") == "trend" and not broken)
+        early = order.get("kind") == "fib" or (order.get("setup") in ("trend", "custom") and not broken)
         price = step_round(entry, tick_size, up=early and side == "long") if tick_size else entry
         sending = True
         got = ex.create_order(pair, "buy" if side == "long" else "sell",
@@ -1348,7 +1580,14 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                 o["best_r"] = max(o["best_r"], demo.move_r(o, c[2] if o["side"] == "long" else c[3]))
                 last = c[4]
             apply_best(o, now)
-            hold = (o.get("rules") or {}).get("hold_days")
+            rules = o.get("rules") or {}
+            if rules.get("step") == 0 and rules.get("target") and o["best_r"] >= rules["target"] - 1e-9 and last is not None:
+                # an added strategy with no trail exits at its target (the bot sends no take-profit order)
+                ex.exit(o.get("position_id") or pos.get("id"))
+                o.update(exit_sent=int(now), exit_price=last, stop_why="Target")
+                note(state, f"🎯 **{head}** +{rules['target']:g}R reached: closed at market ≈ {p(last)}", now)
+                continue
+            hold = rules.get("hold_days")
             if hold and o.get("fill_ts") and now >= o["fill_ts"] + hold * DAY and last is not None:
                 # Hold 20 candles (journal v210): closed at market after 20 days, whatever the stop
                 ex.exit(o.get("position_id") or pos.get("id"))
