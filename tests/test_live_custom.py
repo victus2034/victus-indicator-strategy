@@ -228,6 +228,19 @@ class Exits(unittest.TestCase):
         self.assertAlmostEqual(o["stop_r"], 2.0)                            # max(2R, 2.5R - 0.5R)
         self.assertEqual(o["stop_why"], "Trail TP")
 
+    def test_trail_gap_zero(self):
+        # the journal's "SL at the TP reached" (trail +0.5, no gap); 11 Dec the bot refused it ("gap 0")
+        got, why = live.setting_value("custom", [dict(entry(), bot=spec(gap=0))], NOW)
+        self.assertIsNone(why)
+        self.assertEqual(got[0]["gap"], 0.0)
+        s, ex, o = self.open_trade(gap=0)
+        risk, t = o["entry"] - o["sl"], NOW + 300
+        high = o["entry"] + 2.6 * risk
+        live.tick(s, ex, [], t + 120, candles=bars_from([[t, 100.1, high, 100.1, high]]))
+        self.assertEqual(ex.exits, [])
+        self.assertAlmostEqual(o["stop_r"], 2.5)                            # stop at the 2.5R target reached
+        self.assertEqual(o["stop_why"], "Trail TP")
+
 
 if __name__ == "__main__":
     unittest.main()

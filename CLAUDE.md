@@ -734,6 +734,6 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   **BTC move + Max trades (same day, lakky: "its not possible to remove btc move and max trades its comes under
   startegy").** Spec `mv` (with / against / flat: `btc_move_24h`, BTC's last closed Bitunix 15m close vs 24h before,
   1.5% either way, the journal's mvAt) and `cap` / `capWin` (at most N of this strategy's alerts in a rolling 1h / 4h /
-  1d by alert time, counted before the account limits, `custom_capped`). One trade per coin is the bot's own rule.
+  1d by alert time, counted before the account limits, `custom_capped`). One trade per coin is the bot's own rule. A trail with no gap (`gap` 0, the journal's "SL at the TP reached") is valid: the stop moves to the target reached (refused until 11 Dec evening, so Trendline slot 2 was not traded).
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
