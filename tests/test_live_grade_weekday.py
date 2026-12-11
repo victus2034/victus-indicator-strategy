@@ -58,6 +58,24 @@ class Grade(unittest.TestCase):
         self.assertEqual(o.get("setup"), "trend")                        # left to the bot's own with-trend setup
 
 
+class SkipReason(unittest.TestCase):
+    """lakky, 2026-12-11: "give me a proper reason" (LTC 22:36 IST: "not taken (Trendline slot 2: BTC day)")."""
+
+    def test_touch_off_the_trend_coins(self):
+        r = record(symbol="LTCUSD", side="short", entry=100.0, sl=102.0)
+        s, ex = state(), FakeExchange()
+        with using(tl(btc=["wtr"])):
+            live.tick(s, ex, [r], NOW, **dict(HOOKS, btc_4h=UP["btc_4h"]))
+        why = s["orders"][r["id"]]["reason"]
+        self.assertIn("BTC 4h bullish, it needs bearish (with trend for a sell)", why)
+        self.assertIn("off-trend touches are off", why)
+        self.assertIn("LTC is not one of TL with BTC trend's", why)
+
+    def test_words(self):
+        self.assertEqual(live.btc_need("atr", "long"), "bearish (against trend for a buy)")
+        self.assertEqual(live.btc_need("side", "long"), "sideways")
+
+
 class Weekday(unittest.TestCase):
     def test_ist_date(self):
         # 23:00 UTC is 04:30 the next day in India: the journal's date is the India one
