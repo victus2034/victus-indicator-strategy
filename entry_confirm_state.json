@@ -181,17 +181,17 @@
   "APOLLOTYRE.NS|1d|short|432.69|436": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "APOLLOTYRE.NS|1d|short|434.903|439.25": {
     "reached_entry": true,
     "stage": 2,
-    "stopped_out": false
+    "stopped_out": true
   },
   "APOLLOTYRE.NS|1w|short|430.486|439.8": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "ASTERDM.NS|1w|long|723.81|710.6": {
     "reached_entry": false,
@@ -233,6 +233,7 @@
   },
   "AUBANK.NS|1w|short|979.65|989.4": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "BALKRISIND.NS|1M|short|2444.2|2554.8": {
@@ -1499,8 +1500,8 @@
     "stopped_out": true
   },
   "KAJARIACER.NS|1M|long|1142.43|696.534": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "KAJARIACER.NS|1d|long|1144.95|1121.88": {
@@ -1547,6 +1548,7 @@
   },
   "KEI.NS|1d|short|3733.2|3801": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "KEI.NS|1w|long|3987.75|3889.9": {
@@ -1610,7 +1612,7 @@
   },
   "LICHSGFIN.NS|1w|short|568.995|574.7": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "LICHSGFIN.NS|1w|short|583.969|594.55": {
@@ -1747,10 +1749,6 @@
     "reached_entry": false,
     "stopped_out": false
   },
-  "MPHASIS.NS|1w|short|2741.09|2770": {
-    "reached_entry": false,
-    "stopped_out": false
-  },
   "MRF.NS|1M|short|136974|140985": {
     "reached_entry": false,
     "stopped_out": false
@@ -1773,7 +1771,7 @@
   },
   "MSUMI.NS|1M|short|39.8026|40.54": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "MSUMI.NS|1M|short|42.1005|42.85": {
@@ -1849,8 +1847,8 @@
     "stopped_out": false
   },
   "NETWEB.NS|1M|long|4262.11|2677": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "NETWEB.NS|1d|short|4427.49|4478.4": {
@@ -1944,7 +1942,7 @@
   "ONESOURCE.NS|1w|long|1444.36|1415.5": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "PAGEIND.NS|1M|long|29206.3|28084.1": {
     "reached_entry": false,
@@ -2082,7 +2080,7 @@
   "PPLPHARMA.NS|1d|short|253.313|256.9": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "PREMIERENE.NS|1M|short|907.52|937.95": {
     "reached_entry": false,
@@ -2154,11 +2152,6 @@
     "reached_entry": true,
     "stage": 3,
     "stopped_out": true
-  },
-  "RRKABEL.NS|1w|long|1860.15|1626.06": {
-    "reached_entry": true,
-    "stage": 3,
-    "stopped_out": false
   },
   "SBICARD.NS|1w|short|589.051|598.7": {
     "reached_entry": false,
@@ -2249,8 +2242,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1796960829.963871,
-  "_last_check|nse": 1796960829.963871,
+  "_last_check|crypto": 1796961088.883609,
+  "_last_check|nse": 1796961088.883609,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1796618816.392162,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -2549,7 +2542,7 @@
   "_level_ready|AUBANK.NS|1w|long|972.253|929.291": 1792468002.381626,
   "_level_ready|AUBANK.NS|1w|short|1009.55|1018": 1796097087.019034,
   "_level_ready|AUBANK.NS|1w|short|946.76|987.872": 1793858809.664081,
-  "_level_ready|AUBANK.NS|1w|short|979.65|989.4": 1796789527.158927,
+  "_level_ready|AUBANK.NS|1w|short|979.65|989.4": 1796961088.883609,
   "_level_ready|AVAXUSD|1d|long|6.93316|6.778": 1794931014.988299,
   "_level_ready|AVAXUSD|1d|long|8.52495|7.65444": 1793244712.068625,
   "_level_ready|AVAXUSD|1d|long|8.56479|8.203": 1793241675.01791,
@@ -3741,7 +3734,7 @@
   "_level_ready|KEI.NS|1M|long|4335.25|3509.94": 1792558293.591918,
   "_level_ready|KEI.NS|1d|long|3670.41|3612.3": 1796104329.68284,
   "_level_ready|KEI.NS|1d|long|3755.9|3712.2": 1792728109.90404,
-  "_level_ready|KEI.NS|1d|short|3733.2|3801": 1796701607.694319,
+  "_level_ready|KEI.NS|1d|short|3733.2|3801": 1796961088.883609,
   "_level_ready|KEI.NS|1d|short|3801.29|3847": 1796269607.084117,
   "_level_ready|KEI.NS|1d|short|4182.73|4454": 1794544007.425545,
   "_level_ready|KEI.NS|1w|long|3987.75|3889.9": 1794804716.825271,
@@ -4802,7 +4795,7 @@
   "_ready|ATUL.NS|1d": 1796874428.28391,
   "_ready|AUBANK.NS|1M": 1794196012.334544,
   "_ready|AUBANK.NS|1d": 1796097087.019034,
-  "_ready|AUBANK.NS|1w": 1796789527.158927,
+  "_ready|AUBANK.NS|1w": 1796961088.883609,
   "_ready|AVAXUSD|1d": 1794931014.988299,
   "_ready|AVAXUSD|1w": 1791736311.389518,
   "_ready|AVAXUSD|30m": 1791212768.155908,
@@ -5112,7 +5105,7 @@
   "_ready|KAYNES.NS|1d": 1794541608.650168,
   "_ready|KAYNES.NS|1w": 1794800793.028569,
   "_ready|KEI.NS|1M": 1792558293.591918,
-  "_ready|KEI.NS|1d": 1796701607.694319,
+  "_ready|KEI.NS|1d": 1796961088.883609,
   "_ready|KEI.NS|1w": 1794804716.825271,
   "_ready|KGEN/USDT|30m": 1789463159.791482,
   "_ready|KIMS.NS|1d": 1796272921.931079,
