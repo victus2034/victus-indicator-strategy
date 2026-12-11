@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 import coindcx_live as live
 import config
-from tests.test_coindcx_live import NOW, FakeExchange, record, state
+from tests.test_coindcx_live import DAY, NOW, FakeExchange, record, state
 from tests.test_live_fib_v210 import DAILY, HOOKS, bars_from, fib
 from tests.test_live_trend_tl import UP
 
@@ -130,7 +130,7 @@ class Place(unittest.TestCase):
             live.tick(s, ex, [short], NOW, **dict(HOOKS, btc_4h=UP["btc_4h"], price_now=lambda sym: 99.0))
         o = s["orders"][short["id"]]
         self.assertEqual(o["status"], "skipped")                            # L3 is no built-in level: nothing else takes it
-        self.assertIn("BTC filter of Fib slot 2 not met", o["reason"])
+        self.assertIn("not taken (Fib slot 2: BTC day)", o["reason"])
         self.assertEqual(ex.orders, [])
         s, ex = state(), FakeExchange()
         with using(with_trend):
@@ -150,6 +150,50 @@ class Place(unittest.TestCase):
         with using(spec()):
             live.tick(s, ex, [fib("L3")], NOW, **dict(HOOKS, price_now=lambda sym: 97.5))
         self.assertEqual(s["orders"][fib("L3")["id"]]["reason"], "price already past the stop")
+
+
+class MoveAndCap(unittest.TestCase):
+    """lakky, 2026-12-11: "its not possible to remove btc move and max trades its comes under startegy": the bot
+    plays the slot's BTC move row and Max trades too."""
+
+    def test_spec_reads_them(self):
+        sp = live.custom_spec(spec(mv=["with", "flat"], cap=2, capWin="4h"))
+        self.assertEqual((sp["mv"], sp["cap"], sp["capWin"]), (("with", "flat"), 2, "4h"))
+        for bad in (spec(mv=["up"]), spec(cap=11), spec(cap=1.5), spec(capWin="2h")):
+            self.assertIsNotNone(live.setting_value("custom", [dict(entry(), bot=bad)], NOW)[1], bad)
+        self.assertEqual(live.custom_spec(spec())["cap"], 0)              # older entries: no cap, no move filter
+
+    def test_btc_move_rule(self):
+        sp = live.custom_spec(spec(mv=["with"]))
+        self.assertTrue(live.custom_mv_ok(sp, "long", 2.0))
+        self.assertFalse(live.custom_mv_ok(sp, "short", 2.0))
+        self.assertFalse(live.custom_mv_ok(sp, "long", 1.0))               # under 1.5%: flat
+        self.assertFalse(live.custom_mv_ok(sp, "long", None))              # no BTC prices: does not pass
+        self.assertTrue(live.custom_mv_ok(live.custom_spec(spec(mv=["flat"])), "short", -1.4))
+        self.assertTrue(live.custom_mv_ok(live.custom_spec(spec(mv=["against"])), "short", 1.6))
+
+    def test_btc_move_24h_from_15m_closes(self):
+        t = NOW - NOW % 900 + 300                                          # 5 minutes into a 15m candle
+        rows = [[t - 300 - 900, 0, 0, 0, 103.0], [t - 300, 0, 0, 0, 999.0],          # the forming one is not read
+                [t - 300 - DAY - 900, 0, 0, 0, 100.0]]
+        with patch.object(live.demo, "fetch_candles", lambda sym, a, b, res: sorted(r for r in rows if a <= r[0] < b)):
+            self.assertAlmostEqual(live.btc_move_24h(t), 3.0)
+
+    def test_place_with_move_and_cap(self):
+        s, ex = state(), FakeExchange()
+        recs = [fib("L3", sent=NOW - 600 - i * 60) for i in range(3)]
+        for i, r in enumerate(recs):
+            r.update(symbol=["BTCUSD", "ETHUSD", "SOLUSD"][i], id=f"fib|X{i}|1d|long|L3@{r['sent_ts']}")
+        with using(spec(mv=["with"], cap=2, capWin="1d")):
+            live.tick(s, ex, list(reversed(recs)), NOW, **dict(HOOKS, btc_24h=lambda ts: 2.0))
+        got = [s["orders"][r["id"]] for r in reversed(recs)]
+        self.assertEqual([o.get("setup") for o in got], ["custom", "custom", None])
+        self.assertIn("max 2 trades a 1d", got[2]["reason"])
+        self.assertEqual(got[0]["btc_24h"], 2.0)
+        s, ex = state(), FakeExchange()
+        with using(spec(mv=["with"])):
+            live.tick(s, ex, [fib("L3")], NOW, **dict(HOOKS, btc_24h=lambda ts: -2.0))
+        self.assertIn("Fib slot 2: BTC move", s["orders"][fib("L3")["id"]]["reason"])
 
 
 class Exits(unittest.TestCase):
