@@ -769,6 +769,37 @@ def wanted_kind(record):
     return builtin_wants(record) or any(custom_wants(record, spec) for spec in config.COINDCX_LIVE_CUSTOM)
 
 
+BIAS_WORDS = {"bull": "bullish", "bear": "bearish", "side": "sideways"}
+
+
+def btc_need(f, side):
+    """One BTC day pick in words, for the trade's side: "bearish (with trend for a sell)"."""
+    trend = {"long": "bull", "short": "bear"}.get(side)
+    if f == "wtr":
+        return f"{BIAS_WORDS.get(trend, trend)} (with trend for a {'sell' if side == 'short' else 'buy'})"
+    if f == "atr":
+        other = "bull" if trend == "bear" else "bear"
+        return f"{BIAS_WORDS[other]} (against trend for a {'sell' if side == 'short' else 'buy'})"
+    return BIAS_WORDS.get(f, f)
+
+
+def builtin_why(record):
+    """Why none of the bot's own setups takes an alert builtin_wants refuses, in words."""
+    coin = demo.coin(str(record.get("symbol", "")))
+    if record.get("kind") == "fib":
+        if not config.COINDCX_LIVE_FIB:
+            return "own setups: 1D fib is off"
+        return f"own setups: 1D fib trades {'/'.join(config.COINDCX_LIVE_FIB_LEVELS)} only"
+    if record.get("kind") == "trendline" and not record.get("broken"):
+        parts = ["off-trend touches are off"]
+        if not config.COINDCX_LIVE_TREND_TL:
+            parts.append("TL with BTC trend is off")
+        else:
+            parts.append(f"{coin} is not one of TL with BTC trend's {len(config.COINDCX_LIVE_TREND_COINS)} coins")
+        return "own setups: " + ", ".join(parts)
+    return "own setups: not a 1D TL or fib alert"
+
+
 def builtin_wants(record):
     """A 1D TL break, a touch (when touches or the with-trend setup are on), or a 1D fib at one of
     COINDCX_LIVE_FIB_LEVELS (when on)."""
@@ -1044,7 +1075,10 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
                     print(f"coindcx live: BTC {spec['btcTf']} trend unavailable: {str(error)[:120]}")
                     bias[spec["btcTf"]] = None
             if not custom_btc_ok(spec, side, bias.get(spec["btcTf"])):
-                why.append(f"{spec['name']}: BTC day")
+                b = bias.get(spec["btcTf"])
+                order.update(btc_day=b, btc_tf=spec["btcTf"])
+                why.append(f"{spec['name']}: BTC {spec['btcTf']} {BIAS_WORDS.get(b, 'unknown')}, it needs "
+                           + " or ".join(btc_need(f, side) for f in spec["btc"]))
                 continue
             if not custom_grade_ok(spec, record, bias.get(spec["btcTf"])):
                 why.append(f"{spec['name']}: grade")
@@ -1065,7 +1099,7 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
                 order["btc_24h"] = None if moves.get("mv") is None else round(moves["mv"], 3)
             return place_custom(state, ex, record, order, spec, bias.get(spec["btcTf"]), now, daily, price_now, btc_move)
         if not builtin_wants(record):
-            order["reason"] = "not taken (" + "; ".join(why) + ")"
+            order["reason"] = "not taken (" + "; ".join(why + [builtin_why(record)]) + ")"
             state["orders"][record["id"]] = order
             note(state, f"⏭️ {demo.coin(symbol)} {record.get('kind')} skipped: {order['reason']}", now)
             return order

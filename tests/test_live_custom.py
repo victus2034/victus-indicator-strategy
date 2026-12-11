@@ -130,7 +130,9 @@ class Place(unittest.TestCase):
             live.tick(s, ex, [short], NOW, **dict(HOOKS, btc_4h=UP["btc_4h"], price_now=lambda sym: 99.0))
         o = s["orders"][short["id"]]
         self.assertEqual(o["status"], "skipped")                            # L3 is no built-in level: nothing else takes it
-        self.assertIn("not taken (Fib slot 2: BTC day)", o["reason"])
+        self.assertIn("not taken (Fib slot 2: BTC 4h bullish, it needs bearish (with trend for a sell); "
+                      "own setups: 1D fib trades L2/L4 only)", o["reason"])
+        self.assertEqual((o["btc_day"], o["btc_tf"]), ("bull", "4h"))
         self.assertEqual(ex.orders, [])
         s, ex = state(), FakeExchange()
         with using(with_trend):

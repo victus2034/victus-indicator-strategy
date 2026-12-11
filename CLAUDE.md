@@ -740,5 +740,9 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   sigDowOf); `custom_grade_ok` the journal's sigGradePts: break +1 / touch -1, the alert's own stop <1% -1 / >=2% +1, BTC's
   trend on the spec's `btcTf` with the trade +1 / against -1 (A >= 2, B 0-1, C < 0); a BTC fetch failure passes only if every
   grade it could be is picked. The order keeps `grade`. `tests/test_live_grade_weekday.py`.
+  **Skip reasons in words (lakky, 2026-12-11: "give me a proper reason", LTC 22:36 IST "not taken (Trendline slot 2:
+  BTC day)").** An added strategy's BTC day miss names BTC's state and what it needed (`btc_need`: "BTC 4h sideways, it
+  needs bearish (with trend for a sell)") and keeps `btc_day` / `btc_tf` on the order; when none of the bot's own setups
+  wants the alert either, `builtin_why` says why (touches off, coin not in the with-trend list, fib level / off).
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
