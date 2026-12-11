@@ -735,5 +735,10 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   startegy").** Spec `mv` (with / against / flat: `btc_move_24h`, BTC's last closed Bitunix 15m close vs 24h before,
   1.5% either way, the journal's mvAt) and `cap` / `capWin` (at most N of this strategy's alerts in a rolling 1h / 4h /
   1d by alert time, counted before the account limits, `custom_capped`). One trade per coin is the bot's own rule. A trail with no gap (`gap` 0, the journal's "SL at the TP reached") is valid: the stop moves to the target reached (refused until 11 Dec evening, so Trendline slot 2 was not traded).
+  **Grade + Weekday (lakky, 2026-12-11: "work on everything").** Spec `grade` (A/B/C, trendlines only; all three = none) and
+  `dow` (mon..sun; all seven = none). `custom_wants` checks the weekday of the alert's IST date (`alert_dow`, the journal's
+  sigDowOf); `custom_grade_ok` the journal's sigGradePts: break +1 / touch -1, the alert's own stop <1% -1 / >=2% +1, BTC's
+  trend on the spec's `btcTf` with the trade +1 / against -1 (A >= 2, B 0-1, C < 0); a BTC fetch failure passes only if every
+  grade it could be is picked. The order keeps `grade`. `tests/test_live_grade_weekday.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

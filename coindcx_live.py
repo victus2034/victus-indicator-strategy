@@ -395,6 +395,8 @@ MV_FILTERS = ("with", "against", "flat")            # the journal's BTC move row
 MV_PCT = 1.5
 CAP_WINDOWS = {"1h": 3600, "4h": 4 * 3600, "1d": DAY}  # the journal's Max trades windows
 SL_MODES = ("near", "body", "wick", "pct", "alert")
+GRADES = ("A", "B", "C")                            # the journal's trendline Grade (sigGradeOf), trendlines only
+DOWS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")  # the journal's Weekday row: the alert's IST date
 
 
 def custom_spec(b):
@@ -409,7 +411,7 @@ def custom_spec(b):
         raise ValueError("no name")
     if spec["kind"] not in ("fib", "trendline") or b.get("tf", "1d") != "1d":
         raise ValueError("not a 1D fib or trendline strategy")
-    lists = {"levels": FIB_LEVEL_NAMES, "tl": TL_TYPES, "btc": BTC_FILTERS, "mv": MV_FILTERS}
+    lists = {"levels": FIB_LEVEL_NAMES, "tl": TL_TYPES, "btc": BTC_FILTERS, "mv": MV_FILTERS, "grade": GRADES, "dow": DOWS}
     for key, allowed in lists.items():
         v = b.get(key) or []
         if not isinstance(v, list) or any(x not in allowed for x in v):
@@ -417,6 +419,12 @@ def custom_spec(b):
         spec[key] = tuple(x for x in allowed if x in v)
     if spec["kind"] == "fib" and not spec["levels"]:
         raise ValueError("no fib level")
+    if spec["kind"] == "fib" and spec["grade"]:
+        raise ValueError("grade: trendlines only")
+    if len(spec["grade"]) == len(GRADES):
+        spec["grade"] = ()
+    if len(spec["dow"]) == len(DOWS):
+        spec["dow"] = ()
     coins = b.get("coins") or []
     if not isinstance(coins, list) or len(coins) > 200 or any(not isinstance(c, str) or not 0 < len(c) <= 20 for c in coins):
         raise ValueError("coins")
@@ -506,7 +514,50 @@ def custom_wants(record, spec):
         return False
     if spec["kind"] == "trendline" and not tl_type_ok(record, spec["tl"]):
         return False
+    if spec.get("dow") and alert_dow(record.get("sent_ts")) not in spec["dow"]:
+        return False
     return not spec["coins"] or demo.coin(str(record.get("symbol", ""))) in spec["coins"]
+
+
+def alert_dow(sent_ts):
+    """The alert's weekday by its India date, as the journal's Weekday row (sigDowOf: the alert's IST date)."""
+    try:
+        return DOWS[datetime.fromtimestamp(int(float(sent_ts)), scanner.IST).weekday()]
+    except (TypeError, ValueError, OverflowError, OSError):
+        return ""
+
+
+def grade_points(record, bias):
+    """The journal's trendline Grade points (sigGradePts) without BTC's part: a break +1 / a touch -1, the alert's
+    own stop under 1% -1 / 2% or wider +1. BTC's part is grade_of's."""
+    plan = record.get("plan") or {}
+    p = 1 if record.get("broken") else -1
+    try:
+        entry, sl = float(plan["entry"]), float(plan["sl"])
+        pct = abs(entry - sl) / abs(entry) * 100
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        pct = None
+    if pct is not None and math.isfinite(pct):
+        p += -1 if pct < 1 else 1 if pct >= 2 else 0
+    return p
+
+
+def grade_of(points):
+    return "A" if points >= 2 else "B" if points >= 0 else "C"
+
+
+def custom_grade_ok(spec, record, bias):
+    """The journal's Grade row: A = 2+ points, B = 0-1, C = below 0; BTC's trend +1 with the trade / -1 against
+    (bull / bear only). BTC's trend unknown (candles down): passes only if every grade it could be is picked."""
+    if not spec.get("grade"):
+        return True
+    side = (record.get("plan") or {}).get("side")
+    p = grade_points(record, bias)
+    if bias is None:
+        return all(grade_of(p + d) in spec["grade"] for d in (-1, 0, 1))
+    if bias in ("bull", "bear"):
+        p += 1 if with_trend(bias, side) else -1
+    return grade_of(p) in spec["grade"]
 
 
 def custom_btc_ok(spec, side, bias):
@@ -985,7 +1036,7 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     if specs:
         bias, moves, why = {}, {}, []
         for spec in specs:
-            if spec["btc"] and spec["btcTf"] not in bias:
+            if (spec["btc"] or spec.get("grade")) and spec["btcTf"] not in bias:
                 try:
                     bias[spec["btcTf"]] = (btc_trend(btc_4h(now), order["sent_ts"], 4 * 3600) if spec["btcTf"] == "4h"
                                            else btc_bias(daily("BTCUSD", now), order["sent_ts"]))
@@ -994,6 +1045,9 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
                     bias[spec["btcTf"]] = None
             if not custom_btc_ok(spec, side, bias.get(spec["btcTf"])):
                 why.append(f"{spec['name']}: BTC day")
+                continue
+            if not custom_grade_ok(spec, record, bias.get(spec["btcTf"])):
+                why.append(f"{spec['name']}: grade")
                 continue
             if spec["mv"] and "mv" not in moves:
                 try:
@@ -1083,8 +1137,11 @@ def place_custom(state, ex, record, order, spec, bias, now, daily, price_now, bt
                  plan_entry=float(plan["entry"]), rules=custom_rules(spec))
     if fib:
         order.update(kind="fib", level=record.get("level"))
-    if spec["btc"]:
+    if spec["btc"] or spec.get("grade"):
         order.update(btc_day=bias, btc_tf=spec["btcTf"])
+    if spec.get("grade"):
+        order["grade"] = grade_of(grade_points(record, bias) + (0 if bias not in ("bull", "bear") else
+                                                               1 if with_trend(bias, order["side"]) else -1))
     if spec["sl"] == "alert":
         order["alert_sl"] = alert_sl(plan)
     head = head_of(order)
