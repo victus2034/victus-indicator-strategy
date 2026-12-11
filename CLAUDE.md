@@ -722,5 +722,14 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   the instrument's `min_notional` (6 USDT), checked by CoinDCX in INR on the INR-margined wallet at the price when the order
   lands. `quantity` now sizes up to `min_notional` x `MIN_NOTIONAL_SPARE` (1.2, as the self-test already did), still within
   `COINDCX_LIVE_MIN_ORDER_MAX_X` x the risk. XMR x2 the same minute: "Insufficient funds" (11 trades open, wallet full).
+- **Strategies added in the journal (2026-12-11, lakky: "in auto trade add an option to add the new strategy from a saved
+  slot and remove a current strategy", decision card "Journal + live bot").** Bot setting `custom` (`COINDCX_LIVE_CUSTOM`,
+  none by default): the journal's Auto trade tab turns a Fib / Trendline Saved slot into `{id, name, kind, cfg, bot, why}`;
+  the bot trades each `bot` spec (`custom_spec`: 1D only, fib levels / TL types support resistance spbr rsbr touch br,
+  coins, BTC day bull bear side wtr atr on 4h or 1d, SL near / body / wick / pct / alert, early %, R target, trail step +
+  gap or none, SL shift, hold days, own risk). `place` tries added strategies first (first whose filters and BTC day fit),
+  then its own setups; an alert only an added strategy wanted and whose BTC day failed is skipped. No trail = market exit
+  at the target ("Target"). `"bot": null` = the journal's backtest only. One bad entry and the whole list is refused.
+  Removing a built-in in the journal = its `breaks` / `fib` / `trend` off. `tests/test_live_custom.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
