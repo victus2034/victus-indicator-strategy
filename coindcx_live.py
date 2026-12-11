@@ -432,7 +432,8 @@ def custom_spec(b):
     spec["early"] = num("early", 0.0, 2.0)
     spec["target"] = num("target", 0.5, 10.0)
     spec["step"] = num("step", 0.0, 5.0)
-    spec["gap"] = num("gap", 0.05, 5.0) if spec["step"] > 0 else 0.0
+    # gap 0 = the stop moves to the target reached (the journal's "SL at the TP reached")
+    spec["gap"] = num("gap", 0.0, 5.0) if spec["step"] > 0 else 0.0
     if 0 < spec["step"] < 0.05:
         raise ValueError("step")
     spec["shAt"], spec["shTo"] = num("shAt", 0.0, 10.0), num("shTo", -0.9, 10.0)
