@@ -234,6 +234,9 @@ def main() -> None:
     parser.add_argument("--since", default="2026-06-01")
     # File prefix: the 2025 history (lakky, 2026-12-07) is written beside the live rebuild, under its own name.
     parser.add_argument("--name", default="fibtl_rebuild")
+    # Alerts sent before this day only (IST), so an older history (lakky, 2026-12-13: "4 years") is a file of its
+    # own that ends where the 2025 one starts; its trades are still graded through today.
+    parser.add_argument("--until", default="")
     parser.add_argument("--state", default="")
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
@@ -245,12 +248,16 @@ def main() -> None:
     now = int(time.time())
 
     got, opens = replay_all(since, now, args.limit)
+    if args.until:
+        until = int(pd.Timestamp(args.until, tz=IST).timestamp())
+        got = [t for t in got if t["alert_ts"] < until]
     recs, results = records(got, opens)
     with (OUT / f"{args.name}_records.jsonl").open("w", encoding="utf-8") as fh:
         for r in sorted(recs, key=lambda r: r["sent_ts"]):
             fh.write(json.dumps(r, sort_keys=True, default=str) + "\n")
     (OUT / f"{args.name}_results.json").write_text(json.dumps(results, sort_keys=True, default=str), encoding="utf-8")
     meta = {"since": pd.Timestamp(since, unit="s", tz="UTC").isoformat(),
+            **({"until": pd.Timestamp(args.until, tz=IST).tz_convert("UTC").isoformat()} if args.until else {}),
             "cutoff": pd.Timestamp(now, unit="s", tz="UTC").isoformat(),
             "built_at": pd.Timestamp(now, unit="s", tz="UTC").isoformat(),
             "rows": len(recs), "fib": sum(1 for r in recs if r["kind"] == "fib"),
@@ -260,7 +267,8 @@ def main() -> None:
 
     news = sum(1 for r in results.values() if r.get("news_window"))
     text = [f"# Fib + trendline backtest rebuilt under today's rules ({args.since} to "
-            f"{pd.Timestamp(now, unit='s', tz=IST):%Y-%m-%d %H:%M} IST)", "",
+            + (f"{args.until} (alerts), graded to " if args.until else "")
+            + f"{pd.Timestamp(now, unit='s', tz=IST):%Y-%m-%d %H:%M} IST)", "",
             "Fibs at every live level (4H L2-L4, 1D+ L1-L4, 2R + BE, hold 20), trendlines lakky's stop + 1R; "
             "0.75% band, 3% on 1W/1M. Crypto on Bitunix (as live), NSE on Yahoo. Net after fees; "
             f"% = R x the trade's stop distance. {news} fills within 15 min of US CPI/PPI/FOMC left out. "
