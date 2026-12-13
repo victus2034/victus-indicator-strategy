@@ -367,8 +367,8 @@ def setting_value(key, value, now):
     if kind == CUSTOM:
         return custom_value(value)
     if kind == LEVELS:
-        ok = (isinstance(value, list) and value and len(set(value)) == len(value)
-              and all(v in FIB_LEVEL_NAMES for v in value))
+        ok = (isinstance(value, list) and value and all(isinstance(v, str) and v in FIB_LEVEL_NAMES for v in value)
+              and len(set(value)) == len(value))      # names first: a list / dict in the list raised (audit 2026-12-13)
         return (tuple(v for v in FIB_LEVEL_NAMES if v in value), None) if ok else (None, f"{key} {value!r}: not fib levels")
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
         return None, f"{key} {value!r}: not a number"
@@ -448,12 +448,14 @@ def custom_spec(b):
     if spec["shAt"] > 0 and not spec["shTo"] < spec["shAt"] < spec["target"]:
         raise ValueError("SL shift does not fit the target")
     spec["hold"] = int(num("hold", 0, 60))
+    if spec["hold"] != (b.get("hold") or 0):
+        raise ValueError("hold: whole days")             # 2.5 used to be taken as 2 without a word
     spec["risk"] = num("risk", 0.0, 25.0)
     spec["cap"] = int(num("cap", 0, 10))
     if spec["cap"] != b.get("cap", 0):
         raise ValueError("cap: a whole number")
     spec["capWin"] = b.get("capWin", "1d")
-    if spec["capWin"] not in CAP_WINDOWS:
+    if not isinstance(spec["capWin"], str) or spec["capWin"] not in CAP_WINDOWS:
         raise ValueError("capWin")
     return spec
 
@@ -480,7 +482,8 @@ def custom_value(value):
         try:
             spec = custom_spec(entry["bot"])
         except ValueError as error:
-            return None, f"custom {str(entry.get('name'))[:40]!r}: {error}"
+            name = entry.get("name") or (entry["bot"].get("name") if isinstance(entry["bot"], dict) else None) or "?"
+            return None, f"custom {str(name)[:40]!r}: {error}"
         if spec["id"] in ids:
             return None, f"custom: {spec['id']} twice"
         ids.add(spec["id"])
@@ -646,7 +649,10 @@ def read_settings(path=None, now=None):
     at = doc.get("at") if isinstance(doc.get("at"), str) else None
     took, bad = {}, []
     for key, value in doc.get("settings", {}).items():
-        got, why = setting_value(str(key), value, now)
+        try:
+            got, why = setting_value(str(key), value, now)
+        except Exception as error:  # noqa: BLE001 - one odd value must not stop the bot (it raised past run_tick)
+            got, why = None, f"{key}: unreadable ({type(error).__name__})"
         if why:
             bad.append(why)
         else:
@@ -1065,8 +1071,10 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     # Strategies added in the journal come first (lakky, 2026-12-11): the first one whose filters fit takes it.
     specs = [spec for spec in config.COINDCX_LIVE_CUSTOM if custom_wants(record, spec)]
     if specs:
-        bias, moves, why = {}, {}, []
+        bias, moves, why, unknown = {}, {}, [], False
         for spec in specs:
+            if unknown and can_wait(order, now):
+                break                   # an earlier strategy could not be judged: it keeps its first pick
             if (spec["btc"] or spec.get("grade")) and spec["btcTf"] not in bias:
                 try:
                     bias[spec["btcTf"]] = (btc_trend(btc_4h(now), order["sent_ts"], 4 * 3600) if spec["btcTf"] == "4h"
@@ -1076,11 +1084,13 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
                     bias[spec["btcTf"]] = None
             if not custom_btc_ok(spec, side, bias.get(spec["btcTf"])):
                 b = bias.get(spec["btcTf"])
+                unknown = unknown or b is None
                 order.update(btc_day=b, btc_tf=spec["btcTf"])
                 why.append(f"{spec['name']}: BTC {spec['btcTf']} {BIAS_WORDS.get(b, 'unknown')}, it needs "
                            + " or ".join(btc_need(f, side) for f in spec["btc"]))
                 continue
             if not custom_grade_ok(spec, record, bias.get(spec["btcTf"])):
+                unknown = unknown or bias.get(spec["btcTf"]) is None
                 why.append(f"{spec['name']}: grade")
                 continue
             if spec["mv"] and "mv" not in moves:
@@ -1090,6 +1100,7 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
                     print(f"coindcx live: BTC 24h move unavailable: {str(error)[:120]}")
                     moves["mv"] = None
             if not custom_mv_ok(spec, side, moves.get("mv")):
+                unknown = unknown or moves.get("mv") is None
                 why.append(f"{spec['name']}: BTC move")
                 continue
             if custom_capped(state, spec, order["sent_ts"]):
@@ -1098,6 +1109,12 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
             if spec["mv"]:
                 order["btc_24h"] = None if moves.get("mv") is None else round(moves["mv"], 3)
             return place_custom(state, ex, record, order, spec, bias.get(spec["btcTf"]), now, daily, price_now, btc_move)
+        if unknown and can_wait(order, now):
+            # Weekly audit 2026-12-13: BTC's candles were down (or too few), so an added strategy could not tell
+            # whether it wanted the alert. It used to be skipped for good; it is asked again next tick instead.
+            print(f"coindcx live: {demo.coin(symbol)} {record.get('kind')} waits: BTC data unknown for "
+                  + "; ".join(why) + ", asked again next tick")
+            return None
         if not builtin_wants(record):
             order["reason"] = "not taken (" + "; ".join(why + [builtin_why(record)]) + ")"
             state["orders"][record["id"]] = order
@@ -1113,7 +1130,7 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
         except Exception as error:  # noqa: BLE001 - BTC candles down: read as unknown, below
             print(f"coindcx live: BTC trend unavailable for {head}: {str(error)[:120]}")
             bias = None
-        if bias is None and not broken and not config.COINDCX_LIVE_TOUCHES:
+        if bias is None and not broken and not config.COINDCX_LIVE_TOUCHES and can_wait(order, now):
             # A touch is traded only with the trend, so an unknown trend (Bitunix down, too few candles) is
             # asked again next tick while the alert is fresh. It used to be skipped for good, and a fetch
             # error even turned a break into "alert unreadable" (weekly audit, 2026-12-06).
@@ -1162,6 +1179,15 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
         note(state, f"⏳ {head} near the line {scanner.price_text(line_at(line, now))}: waiting for a 1h candle to hold it", now)
         return order
     return submit(state, ex, order, head, float(plan["entry"]), broken, now, daily, price_now)
+
+
+WAIT_MARGIN_SECONDS = 900    # an alert waiting on BTC's candles is booked as skipped this long before it ages out
+
+
+def can_wait(order, now):
+    """An alert whose BTC data is unknown is asked again next tick, until it nears COINDCX_LIVE_MAX_ALERT_AGE:
+    then it is booked (skipped, with the reason) so it is not dropped without a word."""
+    return now - order["sent_ts"] < config.COINDCX_LIVE_MAX_ALERT_AGE - WAIT_MARGIN_SECONDS
 
 
 def place_custom(state, ex, record, order, spec, bias, now, daily, price_now, btc_move):
@@ -1529,6 +1555,31 @@ def rebase_on_fill(order, fill):
                  risk=round(order["qty"] * abs(fill - order["sl"]), 4))
 
 
+def round_trip(ex, order, now):
+    """(fill time, average fill price, closing price or None) when the exchange's fills show a working limit
+    order filled since it was placed - and, as its position is gone, closed again between two ticks. None
+    when no fill covers at least half its size (cancelled, or fills unavailable)."""
+    if not hasattr(ex, "fills") or not order.get("qty"):
+        return None
+    start = int(order.get("placed_ts") or now) - 120
+    try:
+        fills = ex.fills(start, int(now))
+    except Exception as error:  # noqa: BLE001 - booked as "order gone", as before
+        print(f"coindcx live: {head_of(order)} gone, fills unavailable: {str(error)[:120]}")
+        return None
+    side = "buy" if order["side"] == "long" else "sell"
+    want, got, value, first = float(order["qty"]), 0.0, 0.0, None
+    for f in sorted((f for f in fills if f["pair"] == order["pair"] and f["side"] == side and start <= f["ts"] <= now),
+                    key=lambda f: f["ts"]):
+        first = f["ts"] if first is None else first
+        got, value = got + f["qty"], value + f["qty"] * f["price"]
+        if got >= want * 0.999:
+            break
+    if got < want * 0.5:
+        return None
+    return int(first), round(value / got, 10), closing_price(dict(order, fill_ts=first), fills, int(now))
+
+
 def seen_gone(order, now):
     """True once an order / position has been missing for LIVE_GONE_GRACE_SECONDS: a fill that the
     exchange's position list has not caught up with yet is not booked as closed."""
@@ -1687,8 +1738,21 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                 elif o.get("exchange_id") not in open_ids and not str(o.get("exchange_id", "")).startswith("dry-"):
                     if not seen_gone(o, now):
                         continue
-                    o.update(status="closed", exit_ts=int(now), r=None, exit_why="order gone (filled and closed, or cancelled)")
-                    note(state, f"❔ **{head}** order no longer open and no position: check CoinDCX", now, "warn")
+                    trip = round_trip(ex, o, now)
+                    if trip is None:
+                        o.update(status="closed", exit_ts=int(now), r=None, exit_why="order gone (filled and closed, or cancelled)")
+                        note(state, f"❔ **{head}** order no longer open and no position: check CoinDCX", now, "warn")
+                        continue
+                    # Weekly audit 2026-12-13: a limit that filled AND closed between two ticks was booked r=None,
+                    # so its loss never reached the realized total or the kill switch. The exchange's fills
+                    # show it: booked like any gone position, below.
+                    fill_ts, fill_price, close = trip
+                    o.update(status="open", fill_ts=fill_ts, fill_price=fill_price, checked_until=fill_ts // 60 * 60,
+                             round_trip=True)
+                    rebase_on_fill(o, fill_price)
+                    note(state, entry_line(o, head), now, "entry")
+                    if close is not None:
+                        o.update(exit_price=close, booked="fill", stop_why=why_closed(o, close))
                 elif now >= o["sent_ts"] + config.COINDCX_DEMO_FILL_DAYS * DAY:
                     ex.cancel(o["exchange_id"])
                     o.update(status="cancelled", exit_ts=int(now))
@@ -1698,7 +1762,8 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                     # placed (weekly audit 2026-11-22: a limit that filled hours later counted the run-up
                     # before its fill, and moved its stop to +0.75R / +1.5R the moment it filled)
                     o["checked_until"] = max(int(o.get("checked_until") or 0), int(now) // 60 * 60)
-                continue
+                if not o.get("round_trip"):
+                    continue
             if not held:
                 if not seen_gone(o, now):
                     continue

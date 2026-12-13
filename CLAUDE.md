@@ -744,5 +744,16 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   BTC day)").** An added strategy's BTC day miss names BTC's state and what it needed (`btc_need`: "BTC 4h sideways, it
   needs bearish (with trend for a sell)") and keeps `btc_day` / `btc_tf` on the order; when none of the bot's own setups
   wants the alert either, `builtin_why` says why (touches off, coin not in the with-trend list, fib level / off).
+- **Live bot audit (weekly audit, 2026-12-13).** `coindcx_live.py`: a limit that filled and closed between two ticks
+  (the order gone, no position) was booked `r=None`, so its loss reached neither `realized` nor the kill switch
+  (leftover since 15 Nov). Now `round_trip` reads the exchange's fills: a fill of half its size or more = it opened
+  (ENTRY line, `fill_ts` the fill's time) and it is booked like any gone position (closing fills, else the 1m
+  candles / stop); no such fill or fills down = "order gone" as before. An added strategy whose BTC data was down
+  (4h trend, 24h move, grade) skipped its alert for good; now the alert is asked again next tick (`can_wait`, until
+  `WAIT_MARGIN_SECONDS` before `COINDCX_LIVE_MAX_ALERT_AGE`, then booked skipped), and a strategy below an undecided
+  one does not take it first. A journal setting with a list / dict where a name belongs raised in `read_settings`
+  and stopped the tick; it is refused now, as is a half-day `hold`. Tests: three files set `nse_scanner` globals
+  without putting them back (`TIMEFRAME` "5m", `MAX_DISTANCE_PCT`), so `test_nse_delivery` passed only after
+  `test_alert_format` and two tests failed in reverse order - now `patch.object`. `tests/test_weekly_audit_2026_12_13.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

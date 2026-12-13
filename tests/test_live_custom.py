@@ -136,8 +136,13 @@ class Place(unittest.TestCase):
         self.assertEqual(ex.orders, [])
         s, ex = state(), FakeExchange()
         with using(with_trend):
-            live.tick(s, ex, [fib("L3")], NOW, **dict(HOOKS, btc_4h=lambda now: []))   # trend unknown: no pass
-        self.assertEqual(s["orders"][fib("L3")["id"]]["status"], "skipped")
+            live.tick(s, ex, [fib("L3")], NOW, **dict(HOOKS, btc_4h=lambda now: []))   # trend unknown: asked again
+        self.assertNotIn(fib("L3")["id"], s["orders"])                      # (weekly audit 2026-12-13)
+        late = dict(fib("L3"), sent_ts=NOW - config.COINDCX_LIVE_MAX_ALERT_AGE + 600)
+        s["started_ts"] = late["sent_ts"]
+        with using(with_trend):
+            live.tick(s, ex, [late], NOW, **dict(HOOKS, btc_4h=lambda now: []))   # about to age out: no pass, booked
+        self.assertEqual(s["orders"][late["id"]]["status"], "skipped")
 
     def test_falls_to_the_bots_own_when_the_filter_fails(self):
         s, ex = state(), FakeExchange()

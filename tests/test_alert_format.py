@@ -125,9 +125,9 @@ class AlertFormatTests(unittest.TestCase):
     def test_nse_30m_zone_rating_starts_at_four(self):
         result = {"symbol": "TEST.NS", "price": 100.0}
         zone = {"bottom": 99.0, "top": 99.5, "max_touch_streak": 1}
-        nse_scanner.TIMEFRAME = "30m"
-        nse_scanner.SHOW_ZONE_RATINGS = True
-        nse_scanner.MAX_DISTANCE_PCT = 0.75
+        self.enterContext(patch.object(nse_scanner, "TIMEFRAME", "30m"))   # no leak into later tests
+        self.enterContext(patch.object(nse_scanner, "SHOW_ZONE_RATINGS", True))   # no leak into later tests
+        self.enterContext(patch.object(nse_scanner, "MAX_DISTANCE_PCT", 0.75))   # no leak into later tests
 
         message = nse_scanner.format_alert(result, "demand", zone, 0.70)
 
@@ -136,8 +136,8 @@ class AlertFormatTests(unittest.TestCase):
     def test_nse_4h_zone_alert_has_no_rating(self):
         result = {"symbol": "TEST.NS", "price": 100.0}
         zone = {"bottom": 99.0, "top": 99.5, "max_touch_streak": 0}
-        nse_scanner.TIMEFRAME = "4h"
-        nse_scanner.SHOW_ZONE_RATINGS = True
+        self.enterContext(patch.object(nse_scanner, "TIMEFRAME", "4h"))   # no leak into later tests
+        self.enterContext(patch.object(nse_scanner, "SHOW_ZONE_RATINGS", True))   # no leak into later tests
 
         message = nse_scanner.format_alert(result, "demand", zone, 0.70)
 
