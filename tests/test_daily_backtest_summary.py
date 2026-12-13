@@ -1303,6 +1303,8 @@ class EvaluationDataConfigTests(unittest.TestCase):
         import nse_scanner
 
         original = nse_scanner.OHLCV_LIMIT
+        for name in ("TIMEFRAME", "SOURCE_INTERVAL", "SOURCE_PERIOD"):   # it leaked "5m" into later NSE tests
+            self.enterContext(patch.object(nse_scanner, name, getattr(nse_scanner, name)))
         try:
             summary.configure_nse_data("30m")
             self.assertEqual(nse_scanner.OHLCV_LIMIT, summary.EVALUATION_OHLCV_LIMIT)

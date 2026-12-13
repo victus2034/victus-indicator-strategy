@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import pandas as pd
 
@@ -28,6 +29,8 @@ class NseSectorContextTests(unittest.TestCase):
         self.assertEqual(sector_map["UNKNOWN.NS"], "Unclassified")
 
     def test_sector_context_uses_median_session_move(self):
+        self.enterContext(patch.object(nse_scanner, "NSE_SECTOR_MAP", {}))
+        self.enterContext(patch.object(nse_scanner, "MARKET_DATA", {}))
         nse_scanner.NSE_SECTOR_MAP = {
             "AAA.NS": "Technology & Telecom",
             "BBB.NS": "Technology & Telecom",

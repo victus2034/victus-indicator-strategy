@@ -72,6 +72,7 @@ class NseDeliveryTests(unittest.TestCase):
         with (
             patch.object(nse_scanner, "ALERT_RANGE_FILTER_SIGNALS", True),
             patch.object(nse_scanner, "SIGNAL_ALERT_COOLDOWN_SECONDS", 1200),
+            patch.object(nse_scanner, "MAX_DISTANCE_PCT", 0.75),   # 0.5% away: in band (it read a leaked value)
             patch.object(nse_scanner, "send_alert", return_value=False) as send,
         ):
             nse_scanner.process_signal_candidate(state, result, "buy", 2000)
