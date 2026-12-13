@@ -723,6 +723,10 @@ COINDCX_LIVE_MAX_SIDE_PER_DAY = int(env_float("VICTUS_COINDCX_LIVE_MAX_SIDE_PER_
 COINDCX_LIVE_MAX_PER_HOUR = int(env_float("VICTUS_COINDCX_LIVE_MAX_PER_HOUR", 0))
 COINDCX_LIVE_MAX_PER_4H = int(env_float("VICTUS_COINDCX_LIVE_MAX_PER_4H", 0))
 COINDCX_LIVE_MAX_PER_DAY = int(env_float("VICTUS_COINDCX_LIVE_MAX_PER_DAY", 0))
+# No NEW order within N minutes before or after a US CPI / PPI / FOMC release (lakky, 2026-12-13, journal v.300 "News trades":
+# "add it to the bot"). news_calendar.py has the times. Checked when the order is placed or a 1h-confirmed touch goes in at
+# market; a limit already resting when news hits can still fill. 0 = off (the default: the bot trades through news).
+COINDCX_LIVE_NEWS_MIN = int(env_float("VICTUS_COINDCX_LIVE_NEWS_MIN", 0))
 # Kill switch (lakky, 2026-11-22, decision card "Breaks only + own SL + kill fix"): no new trade once the
 # realized P&L is COINDCX_LIVE_MAX_DRAWDOWN_R x COINDCX_LIVE_RISK below its best point (0 at the start).
 # Breaks only, Jan 2025 - Nov 2026 under the account rules: max drawdown 13.2R, worst run 7 losses, never
