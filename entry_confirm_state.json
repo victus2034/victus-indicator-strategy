@@ -593,6 +593,7 @@
   },
   "COCHINSHIP.NS|1M|long|1105.66|1027.59": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "COCHINSHIP.NS|1d|short|1128.74|1143.2": {
@@ -685,8 +686,8 @@
     "stopped_out": false
   },
   "CUB.NS|1d|long|204.36|202.26": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "CUB.NS|1d|long|208.827|207": {
@@ -868,6 +869,7 @@
   },
   "ERIS.NS|1w|short|1276.45|1300": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "ERIS.NS|1w|short|1322.55|1343.8": {
@@ -1034,11 +1036,6 @@
   "GLAXO.NS|1d|short|3033.07|3075": {
     "reached_entry": false,
     "stopped_out": false
-  },
-  "GLAXO.NS|1w|short|2771.23|2814.2": {
-    "reached_entry": true,
-    "stage": 3,
-    "stopped_out": true
   },
   "GLAXO.NS|1w|short|2856.66|2937.9": {
     "reached_entry": true,
@@ -1325,10 +1322,6 @@
     "reached_entry": false,
     "stopped_out": false
   },
-  "IRB.NS|1w|short|18.4918|18.95": {
-    "reached_entry": false,
-    "stopped_out": false
-  },
   "IRB.NS|1w|short|19.4015|19.64": {
     "reached_entry": false,
     "stopped_out": false
@@ -1405,11 +1398,6 @@
   },
   "JKCEMENT.NS|1d|long|4988.46|4862.1": {
     "reached_entry": false,
-    "stopped_out": false
-  },
-  "JKCEMENT.NS|1d|long|5089.55|4963.19": {
-    "reached_entry": true,
-    "stage": 2,
     "stopped_out": false
   },
   "JKCEMENT.NS|1w|long|4988.46|4938": {
@@ -1772,6 +1760,10 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "MSUMI.NS|1d|short|42.9547|43.44": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "MSUMI.NS|1w|short|42.1005|42.79": {
     "reached_entry": true,
     "stage": 3,
@@ -1935,10 +1927,6 @@
     "stage": 3,
     "stopped_out": true
   },
-  "ONESOURCE.NS|1d|long|1338.9|1326.1": {
-    "reached_entry": false,
-    "stopped_out": false
-  },
   "ONESOURCE.NS|1w|long|1444.36|1415.5": {
     "reached_entry": true,
     "stage": 3,
@@ -2083,7 +2071,7 @@
     "stage": 1,
     "stopped_out": false
   },
-  "POLYMED.NS|1w|short|1649.97|1675.5": {
+  "POLYMED.NS|1w|short|1634.45|1652": {
     "reached_entry": false,
     "stopped_out": false
   },
@@ -2282,8 +2270,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1797223598.144705,
-  "_last_check|nse": 1797223598.144705,
+  "_last_check|crypto": 1797223930.63503,
+  "_last_check|nse": 1797223930.63503,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1796618816.392162,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -2982,7 +2970,7 @@
   "_level_ready|CHOLAHLDNG.NS|1d|short|1500.77|1525.6": 1793938311.903426,
   "_level_ready|CHOLAHLDNG.NS|1w|short|1431.59|1449": 1795753890.432092,
   "_level_ready|CHOLAHLDNG.NS|1w|short|1494.64|1516.7": 1794472004.709899,
-  "_level_ready|COCHINSHIP.NS|1M|long|1105.66|1027.59": 1795751227.856611,
+  "_level_ready|COCHINSHIP.NS|1M|long|1105.66|1027.59": 1797223930.63503,
   "_level_ready|COCHINSHIP.NS|1d|long|1097.77|1077.45": 1795578414.769854,
   "_level_ready|COCHINSHIP.NS|1d|long|1190.44|1180.2": 1792565477.881975,
   "_level_ready|COCHINSHIP.NS|1d|short|1135.88|1148.9": 1797220008.402165,
@@ -3197,6 +3185,7 @@
   "_level_ready|ERIS.NS|1M|long|1162.71|975.894": 1791788502.510202,
   "_level_ready|ERIS.NS|1M|long|1298.58|1228.05": 1796874428.28391,
   "_level_ready|ERIS.NS|1d|short|1238.14|1258": 1793955718.67303,
+  "_level_ready|ERIS.NS|1w|short|1276.45|1300": 1797223930.63503,
   "_level_ready|ERIS.NS|1w|short|1322.55|1343.8": 1796701607.694319,
   "_level_ready|ERIS.NS|1w|short|1366.05|1384": 1794896224.237521,
   "_level_ready|ERIS.NS|1w|short|1373.26|1399": 1794973600.547603,
@@ -4959,7 +4948,7 @@
   "_ready|CHOLAHLDNG.NS|1w": 1795753890.432092,
   "_ready|CL/USDT|30m": 1789488077.641078,
   "_ready|CL/USDT|4h": 1788921063.531614,
-  "_ready|COCHINSHIP.NS|1M": 1795751227.856611,
+  "_ready|COCHINSHIP.NS|1M": 1797223930.63503,
   "_ready|COCHINSHIP.NS|1d": 1797220008.402165,
   "_ready|COCHINSHIP.NS|1w": 1794973600.547603,
   "_ready|COFORGE.NS|1d": 1796015813.481596,
@@ -5022,7 +5011,7 @@
   "_ready|ERA/USDT|30m": 1789467666.170572,
   "_ready|ERIS.NS|1M": 1796874428.28391,
   "_ready|ERIS.NS|1d": 1793955718.67303,
-  "_ready|ERIS.NS|1w": 1796701607.694319,
+  "_ready|ERIS.NS|1w": 1797223930.63503,
   "_ready|ESCORTS.NS|1d": 1796960829.963871,
   "_ready|ESCORTS.NS|1w": 1796100727.861808,
   "_ready|ESP/USDT|30m": 1789458664.421898,
