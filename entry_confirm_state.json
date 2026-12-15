@@ -24,6 +24,7 @@
   },
   "AADHARHFC.NS|1d|long|409.354|405": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "AARTIIND.NS|1M|short|484.658|507.5": {
@@ -49,6 +50,10 @@
     "reached_entry": true,
     "stage": 3,
     "stopped_out": true
+  },
+  "ABDL.NS|1d|long|798.513|765.012": {
+    "reached_entry": false,
+    "stopped_out": false
   },
   "ABSLAMC.NS|1M|long|811.845|785": {
     "reached_entry": false,
@@ -223,7 +228,7 @@
   },
   "ATGL.NS|1d|long|531.026|527": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "ATGL.NS|1d|short|548.614|554": {
@@ -400,6 +405,7 @@
   },
   "BRIGADE.NS|1d|long|586.247|569.743": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "BRIGADE.NS|1w|long|530.85|524.5": {
@@ -516,6 +522,7 @@
   },
   "CENTRALBK.NS|1d|long|34.0255|33.4219": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "CENTRALBK.NS|1d|long|34.0705|33.4531": {
@@ -525,7 +532,7 @@
   },
   "CENTRALBK.NS|1d|long|34.4645|33.9048": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "CENTRALBK.NS|1d|short|34.74|35.44": {
@@ -1544,11 +1551,6 @@
     "stage": 3,
     "stopped_out": true
   },
-  "KAJARIACER.NS|1d|long|1180.19|1158.8": {
-    "reached_entry": true,
-    "stage": 3,
-    "stopped_out": true
-  },
   "KAJARIACER.NS|1w|short|1261.73|1274.5": {
     "reached_entry": false,
     "stopped_out": false
@@ -1588,9 +1590,17 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "KIRLOSENG.NS|1M|long|1523.42|1393.2": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "KIRLOSENG.NS|1M|long|1740.98|1224.28": {
     "reached_entry": true,
     "stage": 2,
+    "stopped_out": false
+  },
+  "KIRLOSENG.NS|1w|long|1523.42|1451.3": {
+    "reached_entry": false,
     "stopped_out": false
   },
   "KPIL.NS|1M|long|1243.88|1002.96": {
@@ -2341,8 +2351,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1797309710.476002,
-  "_last_check|nse": 1797309710.476002,
+  "_last_check|crypto": 1797309994.497681,
+  "_last_check|nse": 1797309994.497681,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1796618816.392162,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -2376,6 +2386,7 @@
   "_level_ready|3MINDIA.NS|1M|long|30437.5|30120": 1792122403.256656,
   "_level_ready|3MINDIA.NS|1w|long|30269|29512.3": 1791517599.357562,
   "_level_ready|AADHARHFC.NS|1M|long|419.813|413.847": 1797220008.402165,
+  "_level_ready|AADHARHFC.NS|1d|long|409.354|405": 1797309994.497681,
   "_level_ready|AADHARHFC.NS|1d|long|416.22|412.35": 1795491997.102085,
   "_level_ready|AADHARHFC.NS|1d|long|428.115|415": 1792742513.157415,
   "_level_ready|AADHARHFC.NS|1d|long|428.217|415": 1793073998.504755,
@@ -2873,6 +2884,7 @@
   "_level_ready|BRIGADE.NS|1M|long|527.752|387.234": 1793764008.797417,
   "_level_ready|BRIGADE.NS|1d|long|530.85|526.15": 1793245588.963685,
   "_level_ready|BRIGADE.NS|1d|long|562.73|552.1": 1791776795.761218,
+  "_level_ready|BRIGADE.NS|1d|long|586.247|569.743": 1797309994.497681,
   "_level_ready|BRIGADE.NS|1d|short|556.19|572.827": 1794888716.292873,
   "_level_ready|BRIGADE.NS|1d|short|559.089|567.9": 1795146417.323549,
   "_level_ready|BRIGADE.NS|1d|short|567.872|603.769": 1793086600.75204,
@@ -4890,7 +4902,7 @@
   "_ready|3MINDIA.NS|1M": 1792122403.256656,
   "_ready|3MINDIA.NS|1w": 1791517599.357562,
   "_ready|AADHARHFC.NS|1M": 1797220008.402165,
-  "_ready|AADHARHFC.NS|1d": 1795491997.102085,
+  "_ready|AADHARHFC.NS|1d": 1797309994.497681,
   "_ready|AARTIIND.NS|1M": 1794887792.829268,
   "_ready|AARTIIND.NS|1d": 1797306412.456764,
   "_ready|AARTIIND.NS|1w": 1796874428.28391,
@@ -5015,7 +5027,7 @@
   "_ready|BNBUSD|4h": 1790577087.860535,
   "_ready|BOME/USDT|30m": 1789466760.110004,
   "_ready|BRIGADE.NS|1M": 1793764008.797417,
-  "_ready|BRIGADE.NS|1d": 1795491997.102085,
+  "_ready|BRIGADE.NS|1d": 1797309994.497681,
   "_ready|BRIGADE.NS|1w": 1793764008.797417,
   "_ready|BTCUSD|1M": 1796291775.50232,
   "_ready|BTCUSD|1d": 1796290579.643545,
