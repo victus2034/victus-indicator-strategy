@@ -26,6 +26,20 @@ class Calendar(unittest.TestCase):
         want = {t for t in zr.NEWS_TS if t >= nc.NEWS_TS[0]}
         self.assertEqual(want - set(nc.NEWS_TS), set())
 
+    def test_2027_releases(self):
+        # audit 2026-12-16: FOMC ended 2026-12-09 and PPI 2027-01-14, so the rule went quiet in 2027.
+        # FOMC 27 Jan 2027 14:00 EST = 19:00 UTC; PPI 12 Feb 2027 08:30 EST = 13:30 UTC
+        self.assertIn(1801076400, nc.NEWS_TS)
+        self.assertIn(1802439000, nc.NEWS_TS)
+
+    def test_every_list_reaches_ahead(self):
+        # Fails 45 days before any list runs out: add next year's dates from the BLS CPI / PPI schedules and the
+        # Fed's FOMC calendar. Past the last date near_news is False, so the bot would trade through news unnoticed.
+        import time
+        for name in ("CPI", "PPI", "FOMC"):
+            last = nc._ts(getattr(nc, name)[-1], 0, 0)
+            self.assertGreater(last, time.time() + 45 * 86400, f"news_calendar.{name} ends {getattr(nc, name)[-1]}")
+
     def test_near(self):
         t = 1741782600
         self.assertTrue(nc.near_news(t - 14 * 60, 15))

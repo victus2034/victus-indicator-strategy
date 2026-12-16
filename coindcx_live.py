@@ -1072,6 +1072,7 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     fib = record.get("kind") == "fib"
     # Strategies added in the journal come first (lakky, 2026-12-11): the first one whose filters fit takes it.
     specs = [spec for spec in config.COINDCX_LIVE_CUSTOM if custom_wants(record, spec)]
+    custom_why = []             # why each added strategy that wanted the alert passed it (for the skip reason)
     if specs:
         bias, moves, why, unknown = {}, {}, [], False
         for spec in specs:
@@ -1117,6 +1118,7 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
             print(f"coindcx live: {demo.coin(symbol)} {record.get('kind')} waits: BTC data unknown for "
                   + "; ".join(why) + ", asked again next tick")
             return None
+        custom_why = why
         if not builtin_wants(record):
             order["reason"] = "not taken (" + "; ".join(why + [builtin_why(record)]) + ")"
             state["orders"][record["id"]] = order
@@ -1148,12 +1150,15 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
     if not fib and not trend:
         order["rules"] = tl_rules()
     state["orders"][record["id"]] = order
+    own = None
     if broken and not trend and not config.COINDCX_LIVE_BREAKS:
-        order["reason"] = "TL breaks are off (journal settings)"
-        note(state, f"⏭️ {head} skipped: {order['reason']}", now)
-        return order
-    if not broken and not fib and not trend and not config.COINDCX_LIVE_TOUCHES:
-        order["reason"] = f"touch not with the BTC trend (BTC {order.get('btc_tf', '1d')} {order.get('btc_day') or 'unknown'})"
+        own = "TL breaks are off (journal settings)"
+    elif not broken and not fib and not trend and not config.COINDCX_LIVE_TOUCHES:
+        own = f"touch not with the BTC trend (BTC {order.get('btc_tf', '1d')} {order.get('btc_day') or 'unknown'})"
+    if own:
+        # Audit 2026-12-16: an added strategy that wanted the alert and passed it lost its reason here, so
+        # HYPE's 16 Dec break read "TL breaks are off" though "Trendline slot 2" had passed it on BTC's trend.
+        order["reason"] = ("not taken (" + "; ".join(custom_why + ["own setups: " + own]) + ")") if custom_why else own
         note(state, f"⏭️ {head} skipped: {order['reason']}", now)
         return order
     order["reason"] = blocked(state, order, now, btc_move)
