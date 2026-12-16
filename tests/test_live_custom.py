@@ -144,6 +144,24 @@ class Place(unittest.TestCase):
             live.tick(s, ex, [late], NOW, **dict(HOOKS, btc_4h=lambda now: []))   # about to age out: no pass, booked
         self.assertEqual(s["orders"][late["id"]]["status"], "skipped")
 
+    def test_reason_names_the_added_strategy_when_own_setups_are_off(self):
+        # audit 2026-12-16: HYPE's 16 Dec 1D break read "TL breaks are off" though "Trendline slot 2" had passed it on
+        # BTC's 4h trend (a buy with BTC bearish): the added strategy's reason was dropped on the built-in path.
+        tl = spec(kind="trendline", name="Trendline slot 2", levels=[], btc=["wtr"], sl="near", slGap=0.75, slPct=0)
+        brk = record(side="short", entry=100.0, sl=102.0, broken=True)
+        s, ex = state(), FakeExchange()
+        with using(tl), patch.object(config, "COINDCX_LIVE_BREAKS", False), patch.object(config, "COINDCX_LIVE_TREND_TL", False):
+            live.tick(s, ex, [brk], NOW, **dict(HOOKS, btc_4h=UP["btc_4h"]))         # BTC up, a sell: against
+        o = s["orders"][brk["id"]]
+        self.assertEqual(o["status"], "skipped")
+        self.assertEqual(o["reason"], "not taken (Trendline slot 2: BTC 4h bullish, it needs bearish (with trend for a "
+                                      "sell); own setups: TL breaks are off (journal settings))")
+        self.assertEqual(ex.orders, [])
+        s, ex = state(), FakeExchange()                                     # no added strategy: the old reason
+        with patch.object(config, "COINDCX_LIVE_BREAKS", False), patch.object(config, "COINDCX_LIVE_TREND_TL", False):
+            live.tick(s, ex, [brk], NOW, **HOOKS)
+        self.assertEqual(s["orders"][brk["id"]]["reason"], "TL breaks are off (journal settings)")
+
     def test_falls_to_the_bots_own_when_the_filter_fails(self):
         s, ex = state(), FakeExchange()
         with using(spec(levels=["L2"], btc=["bear"])):
