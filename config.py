@@ -732,8 +732,8 @@ COINDCX_LIVE_NEWS_MIN = int(env_float("VICTUS_COINDCX_LIVE_NEWS_MIN", 0))
 # bot trades were all losses, a new trade is only a trendline break or a fib at COINDCX_LIVE_SAFE_FIB_LEVELS (touches and
 # other fib levels are skipped); the next win turns it off. Open trades and resting limits are left alone. Slot 2 replay
 # Apr 2023 - Dec 2026 (task notes, safemode.py), N = 3: bot pricing +154R / max DD 23.6R vs +162R / 26.4R off; scanner
-# pricing +77R / 33.4R vs +68R / 36.0R. The journal's Settings -> Auto trade sets N ("safe"); 0 = off (the default here).
-COINDCX_LIVE_SAFE_LOSSES = int(env_float("VICTUS_COINDCX_LIVE_SAFE_LOSSES", 0))
+# pricing +77R / 33.4R vs +68R / 36.0R. The journal's Settings -> Auto trade sets N ("safe"); 0 = off. 3 by default (lakky asked for it on).
+COINDCX_LIVE_SAFE_LOSSES = int(env_float("VICTUS_COINDCX_LIVE_SAFE_LOSSES", 3))
 COINDCX_LIVE_SAFE_FIB_LEVELS = ("L3", "L4")
 # Kill switch (lakky, 2026-11-22, decision card "Breaks only + own SL + kill fix"): no new trade once the
 # realized P&L is COINDCX_LIVE_MAX_DRAWDOWN_R x COINDCX_LIVE_RISK below its best point (0 at the start).

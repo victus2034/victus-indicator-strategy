@@ -30,6 +30,7 @@ def new(kind="trendline", broken=False, level=None):
 
 class SafeMode(unittest.TestCase):
     def setUp(self):
+        self.own = config.COINDCX_LIVE_SAFE_LOSSES        # config.py's value, before the pins below
         for name, value in (("COINDCX_LIVE_SAFE_LOSSES", 3), ("COINDCX_LIVE_MAX_SIDE_PER_DAY", 0),
                             ("COINDCX_LIVE_NEWS_MIN", 0), ("COINDCX_LIVE_BTC_FILTER", ""),
                             ("COINDCX_LIVE_MAX_DRAWDOWN_R", 0.0), ("COINDCX_LIVE_DISCORD", "trades")):
@@ -76,6 +77,9 @@ class SafeMode(unittest.TestCase):
         self.assertIsNone(self.check(state(-1, -1), new()))
         self.assertIsNone(self.check(state(-1, -1, -1, 0.3), new()))
         self.assertIsNone(self.check(state(-1, -1, -1, 0.3, -1, -1), new()))
+
+    def test_default_is_three(self):
+        self.assertEqual(self.own, 3)
 
     def test_zero_is_off(self):
         with patch.object(config, "COINDCX_LIVE_SAFE_LOSSES", 0):

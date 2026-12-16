@@ -18,6 +18,8 @@ def setUpModule():
     tests/test_live_trend_tl.py."""
     _PINNED.append(patch.object(config, "COINDCX_LIVE_TREND_TL", False))
     _PINNED[-1].start()
+    _PINNED.append(patch.object(config, "COINDCX_LIVE_SAFE_LOSSES", 0))   # safe mode (16 Dec): tests/test_live_safe_mode.py
+    _PINNED[-1].start()
 
 
 def tearDownModule():
@@ -38,7 +40,7 @@ class Defaults(unittest.TestCase):
         self.assertEqual(config.COINDCX_LIVE_MAX_LOSS, 0.0)            # the loss-from-start rule is off
         self.assertTrue(live.rules_text().startswith("1D TL breaks only, wick/body SL on breaks, kill switch 15R from the best point"))
         with patch.object(config, "COINDCX_LIVE_FIB", False), patch.object(config, "COINDCX_LIVE_TREND_TL", False), \
-                patch.object(config, "COINDCX_LIVE_MAX_SIDE_PER_DAY", 0):  # fib (24 Nov), with-trend TL (4 Dec), daily cap (5 Dec) add parts
+                patch.object(config, "COINDCX_LIVE_MAX_SIDE_PER_DAY", 0):  # fib (24 Nov), with-trend TL (4 Dec), daily cap (5 Dec), safe mode (16 Dec) add parts
             self.assertEqual(live.rules_text(), "1D TL breaks only, wick/body SL on breaks, kill switch 15R from the best point")
 
     def test_default_break_stop_is_wick_body(self):
