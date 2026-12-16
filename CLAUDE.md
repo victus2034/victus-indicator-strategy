@@ -755,5 +755,16 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   and stopped the tick; it is refused now, as is a half-day `hold`. Tests: three files set `nse_scanner` globals
   without putting them back (`TIMEFRAME` "5m", `MAX_DISTANCE_PCT`), so `test_nse_delivery` passed only after
   `test_alert_format` and two tests failed in reverse order - now `patch.object`. `tests/test_weekly_audit_2026_12_13.py`.
+- **Safe mode after a losing run (2026-12-16, lakky: "if a losing streak happen it goes to safe mode like in trend line its
+  break and in fib its l3,l4 ... when the loosing streak break and turn into positive we can back to normal strategy").**
+  `COINDCX_LIVE_SAFE_LOSSES` (journal key `safe`, 0 = off, the default here; the journal's default is 3): once the last N
+  closed bot trades (any setup, by exit time; a 0R close neither adds nor ends the run) were all losses, `blocked` skips any
+  new trendline touch and any fib not at `COINDCX_LIVE_SAFE_FIB_LEVELS` (L3, L4) - built-ins, added strategies and 1h-confirmed
+  touches alike - with "safe mode: N losses in a row, only TL breaks and fib L3 / L4 until a win". The next win ends it.
+  Open trades and resting limits are left alone. `state["safe"]` (on / losses / need / since / ended) is for the journal's
+  bot desk; one 🛡️ / 🟢 line (kind "safe", posted with "trades") when it starts or ends. Slot 2 replay Apr 2023 - Dec 2026
+  (thread notes, research-losing-streak/safemode.py), N = 3: bot pricing +154R / max DD 23.6R vs +162R / 26.4R off; scanner
+  pricing +77R / 33.4R vs +68R / 36.0R. On 16 Dec the live state had 3 losses in a row (LTC, HYPE, TRUMP).
+  `tests/test_live_safe_mode.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

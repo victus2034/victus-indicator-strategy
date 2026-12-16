@@ -309,6 +309,7 @@ SETTINGS = {
     "maxPerDay": ("COINDCX_LIVE_MAX_PER_DAY", INT, 0, 100),         # ... in the last 24 hours
     "newsMin": ("COINDCX_LIVE_NEWS_MIN", INT, 0, 120),              # no new order within N min of CPI / PPI / FOMC, 0 = off
     "killFrom": ("COINDCX_LIVE_KILL_FROM", TS, 0, 0),
+    "safe": ("COINDCX_LIVE_SAFE_LOSSES", INT, 0, 20),               # safe mode after N losses in a row, 0 = off
     # risk a trade per strategy (0 = "risk" above)
     "tlRisk": ("COINDCX_LIVE_TL_RISK", NUM, 0.0, 25.0),
     "fibRisk": ("COINDCX_LIVE_FIB_RISK", NUM, 0.0, 25.0),
@@ -925,7 +926,7 @@ def note(state, text, now, kind="info"):
     state["events"].append({"ts": int(now), "text": text, "kind": kind})
 
 
-DISCORD_KINDS = {"trades": {"entry", "exit"}, "warnings": {"entry", "exit", "warn"}}
+DISCORD_KINDS = {"trades": {"entry", "exit", "safe"}, "warnings": {"entry", "exit", "safe", "warn"}}
 
 
 def posted(event):
@@ -1271,6 +1272,8 @@ def rules_text():
     cap += ("; at most " + ", ".join(rate) + " new trades") if rate else ""
     cap += (f"; no new trade within {config.COINDCX_LIVE_NEWS_MIN} min of CPI / PPI / FOMC"
             if config.COINDCX_LIVE_NEWS_MIN > 0 else "")
+    cap += (f"; safe mode after {config.COINDCX_LIVE_SAFE_LOSSES} losses in a row: TL breaks + fib "
+            f"{'/'.join(config.COINDCX_LIVE_SAFE_FIB_LEVELS)} only until a win" if config.COINDCX_LIVE_SAFE_LOSSES > 0 else "")
     added = ("; added: " + ", ".join(spec["name"] for spec in config.COINDCX_LIVE_CUSTOM)) if config.COINDCX_LIVE_CUSTOM else ""
     return f"{kinds}, {sl} on breaks, kill switch " + (" or ".join(kill) if kill else "off") + fib + trend + added + cap
 
@@ -1317,6 +1320,65 @@ def note_kill(state):
     return kill
 
 
+def losing_run(state):
+    """(losses in a row, exit time of the newest) over the bot's closed trades, newest first: a loss (r < 0) adds
+    one, a win (r > 0) ends the run, a trade closed at exactly 0R neither adds nor ends it."""
+    closed = [o for o in state["orders"].values()
+              if o.get("status") == "closed" and isinstance(o.get("r"), (int, float)) and o.get("exit_ts")]
+    run, last = 0, None
+    for o in sorted(closed, key=lambda o: o["exit_ts"], reverse=True):
+        if o["r"] > 0:
+            break
+        if o["r"] < 0:
+            run += 1
+            last = last or int(o["exit_ts"])
+    return run, last
+
+
+def safe_on(state):
+    """Safe mode (lakky, 2026-12-16: "if a losing streak happen it goes to safe mode like in trend line its break and in
+    fib its l3,l4 ... when the loosing streak break and turn into positive we can back to normal strategy"): on once
+    the last COINDCX_LIVE_SAFE_LOSSES closed trades were all losses, off at the next win. 0 = off."""
+    need = config.COINDCX_LIVE_SAFE_LOSSES
+    run = losing_run(state)[0]
+    return need > 0 and run >= need, run
+
+
+def safe_skip(order):
+    """What safe mode leaves out of a new order: trendline touches, and fibs not at COINDCX_LIVE_SAFE_FIB_LEVELS."""
+    if order.get("kind") == "fib":
+        return order.get("level") not in config.COINDCX_LIVE_SAFE_FIB_LEVELS
+    return not order.get("broken")
+
+
+def safe_why(run):
+    return (f"safe mode: {run} losses in a row, only TL breaks and fib {' / '.join(config.COINDCX_LIVE_SAFE_FIB_LEVELS)} "
+            "until a win")
+
+
+def note_safe(state, now):
+    """Keep state["safe"] (the journal's bot desk reads it) and post one line when safe mode starts or ends."""
+    on, run = safe_on(state)
+    safe = {"on": on, "losses": run, "need": int(config.COINDCX_LIVE_SAFE_LOSSES),
+            "levels": list(config.COINDCX_LIVE_SAFE_FIB_LEVELS)}
+    prev = state.get("safe") or {}
+    if on and not prev.get("on"):
+        safe["since"] = int(now)
+        note(state, f"🛡️ SAFE MODE on: {run} losses in a row. Only TL breaks and fib "
+                    f"{' / '.join(config.COINDCX_LIVE_SAFE_FIB_LEVELS)} until a win", now, "safe")
+    elif on:
+        safe["since"] = prev.get("since", int(now))
+    elif prev.get("on"):
+        safe["ended"] = int(now)
+        note(state, "🟢 SAFE MODE off: a win ended the losing run, every strategy trades again"
+             if config.COINDCX_LIVE_SAFE_LOSSES > 0 else "🟢 SAFE MODE off (turned off in the journal)", now, "safe")
+    elif prev.get("ended"):
+        safe["ended"] = prev["ended"]
+    if prev != safe:
+        state["safe"] = safe
+    return safe
+
+
 def blocked(state, order, now, btc_move=btc_move_today):
     """Why a new order may not go in now, or None."""
     active = [o for o in state["orders"].values() if o["status"] in ACTIVE and o is not order]
@@ -1326,6 +1388,9 @@ def blocked(state, order, now, btc_move=btc_move_today):
                 f"(limit {config.COINDCX_LIVE_MAX_DRAWDOWN_R:g}R = {config.COINDCX_LIVE_MAX_DRAWDOWN_R * config.COINDCX_LIVE_RISK:g})")
     if config.COINDCX_LIVE_MAX_LOSS > 0 and state["realized"] <= -config.COINDCX_LIVE_MAX_LOSS:
         return f"kill switch: loss so far {state['realized']:.2f}"
+    on, run = safe_on(state)
+    if on and safe_skip(order):
+        return safe_why(run)
     if config.COINDCX_LIVE_MAX_OPEN > 0 and len(active) >= config.COINDCX_LIVE_MAX_OPEN:
         return f"{len(active)} trades already active"
     if any(o["symbol"] == order["symbol"] for o in active):
@@ -1884,6 +1949,7 @@ def tick(state, ex, records, now, **hooks):
     if state.pop("account_error", None):
         note(state, "✅ account read working again", now, "warn")
     manage(state, ex, now, positions, open_ids, **manage_hooks)
+    note_safe(state, now)               # after manage: a trade it just closed can start or end safe mode
     confirm_waiting(state, ex, now, **confirm_hooks)
     fresh = {}
     for r in records:
