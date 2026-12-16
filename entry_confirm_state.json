@@ -503,7 +503,7 @@
   "CENTRALBK.NS|1d|long|33.5766|32.9592": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "CENTRALBK.NS|1d|long|34.0255|33.4219": {
     "reached_entry": true,
@@ -628,8 +628,8 @@
     "stopped_out": false
   },
   "COCHINSHIP.NS|1M|long|1105.66|1027.59": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "COCHINSHIP.NS|1d|short|1114.45|1123.2": {
@@ -1261,8 +1261,8 @@
     "stopped_out": false
   },
   "IDFCFIRSTB.NS|1d|long|80.2285|77.7461": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "IDFCFIRSTB.NS|1w|short|88.8428|89.61": {
@@ -1692,6 +1692,10 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "MAHABANK.NS|1w|long|91.6845|87.2998": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "MAHABANK.NS|1w|short|96.749|99.1677": {
     "reached_entry": true,
     "stage": 3,
@@ -1914,9 +1918,17 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "OIL.NS|1M|long|407.1|386.75": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "OIL.NS|1d|long|420.937|417.7": {
     "reached_entry": true,
     "stage": 3,
+    "stopped_out": false
+  },
+  "OIL.NS|1w|long|407.1|387.833": {
+    "reached_entry": false,
     "stopped_out": false
   },
   "OIL.NS|1w|long|411.386|407": {
@@ -2018,8 +2030,8 @@
     "stopped_out": true
   },
   "PETRONET.NS|1M|short|333.591|340.6": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "PETRONET.NS|1d|long|343.697|339.6": {
@@ -2056,7 +2068,8 @@
     "stopped_out": false
   },
   "PIRAMALFIN.NS|1d|long|1787.88|1680.1": {
-    "reached_entry": false,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "PNBHOUSING.NS|1M|long|1047.65|880.194": {
@@ -2303,8 +2316,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1797394336.546917,
-  "_last_check|nse": 1797394007.478702,
+  "_last_check|crypto": 1797394626.568171,
+  "_last_check|nse": 1797394626.568171,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1796618816.392162,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -4384,7 +4397,7 @@
   "_level_ready|PINELABS.NS|1d|long|166.972|157.121": 1792122674.418502,
   "_level_ready|PINELABS.NS|1d|long|174.138|165.002": 1794800793.028569,
   "_level_ready|PIRAMALFIN.NS|1d|long|1787.76|1680.1": 1796965589.91342,
-  "_level_ready|PIRAMALFIN.NS|1d|long|1787.88|1680.1": 1797307939.806889,
+  "_level_ready|PIRAMALFIN.NS|1d|long|1787.88|1680.1": 1797394626.568171,
   "_level_ready|PIRAMALFIN.NS|1d|long|1813.72|1781.2": 1793591209.526473,
   "_level_ready|PIRAMALFIN.NS|1d|long|1913.93|1781.2": 1792650102.511204,
   "_level_ready|PIRAMALFIN.NS|1d|long|1914.89|1904.07": 1792729917.454067,
@@ -5410,7 +5423,7 @@
   "_ready|PHOENIXLTD.NS|1d": 1796701607.694319,
   "_ready|PHOENIXLTD.NS|1w": 1796701607.694319,
   "_ready|PINELABS.NS|1d": 1794800793.028569,
-  "_ready|PIRAMALFIN.NS|1d": 1797307939.806889,
+  "_ready|PIRAMALFIN.NS|1d": 1797394626.568171,
   "_ready|PIRAMALFIN.NS|1w": 1796011017.314466,
   "_ready|PNBHOUSING.NS|1M": 1793764008.797417,
   "_ready|PNBHOUSING.NS|1d": 1797392792.553949,
