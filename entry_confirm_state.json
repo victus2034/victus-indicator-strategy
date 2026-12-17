@@ -135,7 +135,7 @@
   "AIIL.NS|1w|long|514.235|505.5": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "AJANTPHARM.NS|1d|short|3411.4|3439.8": {
     "reached_entry": false,
@@ -229,6 +229,7 @@
   },
   "ATGL.NS|1w|long|512.472|502.45": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "ATUL.NS|1M|long|5008.79|3518.73": {
@@ -1736,7 +1737,7 @@
   "MOTILALOFS.NS|1d|short|1286.44|1298.5": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "MPHASIS.NS|1M|long|2296.36|2205": {
     "reached_entry": false,
@@ -1916,6 +1917,11 @@
   },
   "OIL.NS|1M|long|407.1|386.75": {
     "reached_entry": false,
+    "stopped_out": false
+  },
+  "OIL.NS|1d|long|411.763|407": {
+    "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "OIL.NS|1d|long|420.937|417.7": {
@@ -2340,8 +2346,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1797488538.740331,
-  "_last_check|nse": 1797488538.740331,
+  "_last_check|crypto": 1797488787.109263,
+  "_last_check|nse": 1797488787.109263,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1796618816.392162,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -2634,6 +2640,7 @@
   "_level_ready|ATGL.NS|1d|short|553.203|558.5": 1796702188.499673,
   "_level_ready|ATGL.NS|1d|short|572.005|593.421": 1794282375.833969,
   "_level_ready|ATGL.NS|1d|short|589.137|608.996": 1794455482.704998,
+  "_level_ready|ATGL.NS|1w|long|512.472|502.45": 1797488787.109263,
   "_level_ready|ATHERENERG.NS|1d|long|1348.94|945.159": 1792986985.751506,
   "_level_ready|ATUL.NS|1M|long|5008.79|3518.73": 1797392792.553949,
   "_level_ready|ATUL.NS|1d|long|4967.78|4752": 1797392792.553949,
@@ -4358,6 +4365,7 @@
   "_level_ready|OBEROIRLTY.NS|1w|short|1844.29|1858.5": 1795157197.472147,
   "_level_ready|OBEROIRLTY.NS|1w|short|1979.1|2002": 1796269607.084117,
   "_level_ready|OGNUSD|1d|long|0.031879|0.0264587": 1791981396.099046,
+  "_level_ready|OIL.NS|1d|long|411.763|407": 1797488787.109263,
   "_level_ready|OIL.NS|1d|long|420.937|417.7": 1797392792.553949,
   "_level_ready|OIL.NS|1d|long|441.389|438.05": 1792986700.301796,
   "_level_ready|OIL.NS|1d|long|443.186|438.05": 1793850405.511611,
@@ -5032,6 +5040,7 @@
   "_ready|ASTRAL.NS|1d": 1794456393.900999,
   "_ready|ASTRAL.NS|1w": 1793347903.150723,
   "_ready|ATGL.NS|1d": 1797306412.456764,
+  "_ready|ATGL.NS|1w": 1797488787.109263,
   "_ready|ATHERENERG.NS|1d": 1792986985.751506,
   "_ready|ATOM/USDT|30m": 1789369559.225687,
   "_ready|ATOM/USDT|4h": 1788869156.905559,
@@ -5467,7 +5476,7 @@
   "_ready|OBEROIRLTY.NS|1d": 1795675880.232664,
   "_ready|OBEROIRLTY.NS|1w": 1796269607.084117,
   "_ready|OGNUSD|1d": 1791981396.099046,
-  "_ready|OIL.NS|1d": 1797392792.553949,
+  "_ready|OIL.NS|1d": 1797488787.109263,
   "_ready|OIL.NS|1w": 1797488538.740331,
   "_ready|OLAELEC.NS|1d": 1797241009.572564,
   "_ready|OLAELEC.NS|1w": 1794457311.601108,
