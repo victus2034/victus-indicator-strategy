@@ -71,6 +71,7 @@
   },
   "ACMESOLAR.NS|1M|long|381.36|283.712": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "AEGISLOG.NS|1M|long|1100.03|978.573": {
@@ -600,13 +601,13 @@
   },
   "COROMANDEL.NS|1d|long|2026.51|1995.76": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "COROMANDEL.NS|1d|long|2030.36|2013": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "COROMANDEL.NS|1d|short|2028.87|2048": {
     "reached_entry": true,
@@ -770,7 +771,7 @@
   "EMMVEE.NS|1d|long|234.48|231.95": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "ENDURANCE.NS|1M|long|2152.67|2114.03": {
     "reached_entry": false,
@@ -1024,8 +1025,8 @@
     "stopped_out": false
   },
   "GODREJIND.NS|1M|long|1058.66|962.575": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "GODREJIND.NS|1M|short|1138.85|1181": {
@@ -1086,8 +1087,8 @@
     "stopped_out": false
   },
   "HBLENGINE.NS|1M|long|727.65|629.062": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "HBLENGINE.NS|1M|short|842.05|885.7": {
@@ -1355,11 +1356,6 @@
     "stage": 3,
     "stopped_out": false
   },
-  "JKCEMENT.NS|1d|long|4988.46|4862.1": {
-    "reached_entry": true,
-    "stage": 3,
-    "stopped_out": false
-  },
   "JKCEMENT.NS|1w|long|4988.46|4938": {
     "reached_entry": true,
     "stage": 3,
@@ -1604,6 +1600,7 @@
   },
   "M&MFIN.NS|1M|long|261.546|254.55": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "M&MFIN.NS|1M|long|316.683|292.104": {
@@ -2282,8 +2279,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1797569822.409296,
-  "_last_check|nse": 1797569822.409296,
+  "_last_check|crypto": 1797570148.006521,
+  "_last_check|nse": 1797570148.006521,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -2389,7 +2386,7 @@
   "_level_ready|ACC.NS|1M|long|1196.99|1180": 1796788027.533318,
   "_level_ready|ACC.NS|1d|short|1232.16|1279.55": 1794282375.833969,
   "_level_ready|ACC.NS|1d|short|1270.07|1314.01": 1795670512.238558,
-  "_level_ready|ACMESOLAR.NS|1M|long|381.36|283.712": 1792727171.150355,
+  "_level_ready|ACMESOLAR.NS|1M|long|381.36|283.712": 1797570148.006521,
   "_level_ready|ACMESOLAR.NS|1d|long|392.427|386.3": 1792641998.644804,
   "_level_ready|ACMESOLAR.NS|1d|long|404.19|386.013": 1792387298.275934,
   "_level_ready|ACMESOLAR.NS|1d|long|405.12|390.05": 1791868272.466152,
@@ -4013,6 +4010,7 @@
   "_level_ready|LTTS.NS|1w|short|4142.56|4189.75": 1795146417.323549,
   "_level_ready|LTTS.NS|1w|short|4255.87|4355.5": 1795751498.352544,
   "_level_ready|M&MFIN.NS|1M|long|256.86|254.55": 1793334082.028738,
+  "_level_ready|M&MFIN.NS|1M|long|261.546|254.55": 1797570148.006521,
   "_level_ready|M&MFIN.NS|1M|long|316.683|292.104": 1792037507.522088,
   "_level_ready|M&MFIN.NS|1M|long|316.683|307.835": 1791517599.357562,
   "_level_ready|M&MFIN.NS|1d|long|276.105|273.4": 1793072802.908836,
@@ -4940,7 +4938,7 @@
   "_ready|ACC.NS|1M": 1796788027.533318,
   "_ready|ACC.NS|1d": 1795670512.238558,
   "_ready|ACE/USDT|30m": 1789278662.30266,
-  "_ready|ACMESOLAR.NS|1M": 1792727171.150355,
+  "_ready|ACMESOLAR.NS|1M": 1797570148.006521,
   "_ready|ACMESOLAR.NS|1d": 1793850405.511611,
   "_ready|ACMESOLAR.NS|1w": 1792727171.150355,
   "_ready|ACUTAAS.NS|1d": 1793937726.224563,
@@ -5346,7 +5344,7 @@
   "_ready|LTTS.NS|1M": 1796010726.779546,
   "_ready|LTTS.NS|1d": 1796788027.533318,
   "_ready|LTTS.NS|1w": 1795751498.352544,
-  "_ready|M&MFIN.NS|1M": 1793334082.028738,
+  "_ready|M&MFIN.NS|1M": 1797570148.006521,
   "_ready|M&MFIN.NS|1d": 1793072802.908836,
   "_ready|M&MFIN.NS|1w": 1792556798.737244,
   "_ready|MAHABANK.NS|1M": 1793076400.727512,
