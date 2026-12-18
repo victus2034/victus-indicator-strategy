@@ -144,6 +144,10 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "ALKEM.NS|1d|short|5315.54|5422": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "AMBER.NS|1M|short|7258.82|7440.5": {
     "reached_entry": false,
     "stopped_out": false
@@ -602,6 +606,7 @@
   },
   "COROMANDEL.NS|1d|long|2030.36|2013": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "COROMANDEL.NS|1d|short|2028.87|2048": {
@@ -1021,6 +1026,7 @@
   },
   "GODREJIND.NS|1M|long|1058.66|962.575": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "GODREJIND.NS|1M|short|1138.85|1181": {
@@ -1352,7 +1358,7 @@
   },
   "JKCEMENT.NS|1d|long|4988.46|4862.1": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "JKCEMENT.NS|1w|long|4988.46|4938": {
@@ -1514,9 +1520,9 @@
     "reached_entry": false,
     "stopped_out": false
   },
-  "KPIL.NS|1d|short|1326.49|1338": {
-    "reached_entry": false,
-    "stage": 1,
+  "KPIL.NS|1d|short|1323.15|1334.9": {
+    "reached_entry": true,
+    "stage": 3,
     "stopped_out": false
   },
   "KPRMILL.NS|1M|long|1079.75|1049.8": {
@@ -1799,11 +1805,6 @@
     "stage": 3,
     "stopped_out": true
   },
-  "NEARUSD|1w|long|3.1711|2.45912": {
-    "reached_entry": true,
-    "stage": 3,
-    "stopped_out": true
-  },
   "NETWEB.NS|1M|long|4262.11|2677": {
     "reached_entry": false,
     "stopped_out": false
@@ -2047,6 +2048,11 @@
     "stage": 3,
     "stopped_out": true
   },
+  "POLYMED.NS|1d|short|1829.23|1858": {
+    "reached_entry": true,
+    "stage": 3,
+    "stopped_out": false
+  },
   "POLYMED.NS|1w|short|1630.31|1644.9": {
     "reached_entry": true,
     "stage": 3,
@@ -2277,13 +2283,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "ZECUSD|1w|long|865.672|657.475": {
-    "reached_entry": true,
-    "stage": 3,
-    "stopped_out": true
-  },
-  "_last_check|crypto": 1797568940.62474,
-  "_last_check|nse": 1797568940.62474,
+  "_last_check|crypto": 1797569241.283194,
+  "_last_check|nse": 1797569241.283194,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3049,6 +3050,7 @@
   "_level_ready|COROMANDEL.NS|1d|long|1793.49|1760.49": 1793947306.755783,
   "_level_ready|COROMANDEL.NS|1d|long|2020.46|1991.12": 1797401527.629833,
   "_level_ready|COROMANDEL.NS|1d|long|2026.51|1995.76": 1797479811.207316,
+  "_level_ready|COROMANDEL.NS|1d|long|2030.36|2013": 1797569241.283194,
   "_level_ready|COROMANDEL.NS|1d|short|1776.49|1904.65": 1793075770.667926,
   "_level_ready|COROMANDEL.NS|1d|short|1817.06|1864.08": 1794196012.334544,
   "_level_ready|COROMANDEL.NS|1d|short|1853.94|1904.65": 1794199615.067583,
@@ -3446,7 +3448,7 @@
   "_level_ready|GODIGIT.NS|1d|short|264.237|267.17": 1791517599.357562,
   "_level_ready|GODREJCP.NS|1d|short|930.56|974.012": 1795578682.490191,
   "_level_ready|GODREJCP.NS|1d|short|964.64|1011.5": 1795595178.525765,
-  "_level_ready|GODREJIND.NS|1M|long|1058.66|962.575": 1797306412.456764,
+  "_level_ready|GODREJIND.NS|1M|long|1058.66|962.575": 1797569241.283194,
   "_level_ready|GODREJIND.NS|1w|long|1058.66|962.575": 1791776795.761218,
   "_level_ready|GODREJIND.NS|1w|long|981.792|962.575": 1793853400.175844,
   "_level_ready|GODREJPROP.NS|1d|short|1668.42|1749.31": 1793764008.797417,
@@ -5102,7 +5104,7 @@
   "_ready|COLPAL.NS|1w": 1796183207.129793,
   "_ready|CONCOR.NS|1d": 1794544301.527306,
   "_ready|CONCOR.NS|1w": 1794544301.527306,
-  "_ready|COROMANDEL.NS|1d": 1797479811.207316,
+  "_ready|COROMANDEL.NS|1d": 1797569241.283194,
   "_ready|COROMANDEL.NS|1w": 1796874428.28391,
   "_ready|COTI/USDT|30m": 1789452970.13835,
   "_ready|CPPLUS.NS|1d": 1795751227.856611,
@@ -5210,7 +5212,7 @@
   "_ready|GODFRYPHLP.NS|1d": 1797565633.865271,
   "_ready|GODIGIT.NS|1d": 1791517599.357562,
   "_ready|GODREJCP.NS|1d": 1795595178.525765,
-  "_ready|GODREJIND.NS|1M": 1797306412.456764,
+  "_ready|GODREJIND.NS|1M": 1797569241.283194,
   "_ready|GODREJIND.NS|1w": 1793853400.175844,
   "_ready|GODREJPROP.NS|1d": 1795146697.449561,
   "_ready|GODREJPROP.NS|1w": 1792734683.84565,
