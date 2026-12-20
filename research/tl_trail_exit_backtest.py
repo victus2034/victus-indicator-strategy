@@ -12,7 +12,7 @@ at the next 15m open, stop past the candle before the break). Each filled trade 
 (1D alert -> daily candles, 4H alert -> 4h candles), on closed candles only; a new stop counts from
 the next 15m candle. A 15m candle that reaches the stop exits at the stop (+0.05% slip).
 
-  1R fixed     the alert's printed TP: stop or 1R, nothing else (today's alert)
+  2R fixed     stop or a 2R target, nothing else (lakky 2026-12-20: "every backtest with 2r not with 1r")
   Bot exits    1.5R + Trail TP +0.25R steps 0.5R behind (never under 1.5R), SL shift +1R -> +0.75R
   EMA20 close  no target; out at the close of the first candle that closes below EMA20 (above for a sell)
   EMA20 armed  same, but only once a candle has closed on the trade's side of EMA20 after the fill
@@ -54,7 +54,7 @@ OUT = Path(__file__).resolve().parent / "out" / "tl_trail_exit"
 FEE, SLIP, SWING_BUF = 0.0826, 0.05, 0.1
 TF_SECONDS = {"1d": DAY, "4h": 4 * 3600, "1h": 3600}
 FILL_SECONDS = {"1d": 20 * DAY, "4h": 5 * 4 * 3600}
-RULES = ("1R fixed", "Bot exits", "EMA20 close", "EMA20 armed", "EMA9 low", "EMA9 armed",
+RULES = ("2R fixed", "Bot exits", "EMA20 close", "EMA20 armed", "EMA9 low", "EMA9 armed",
          "Swing 2", "Swing 3", "Swing 5")
 
 
@@ -134,8 +134,8 @@ def walk(rule, entry, stop0, s, fine, k0, ch, fill_secs):
         if hit(b, stop):
             return out(why, stop, k)
         if k > fi:
-            if rule == "1R fixed" and R(b[1] if s > 0 else b[2]) >= 1:
-                return out("TP 1R", entry * (1 + s * rp / 100), k, slip=False)
+            if rule.endswith("R fixed") and R(b[1] if s > 0 else b[2]) >= float(rule.split("R")[0]):
+                return out("TP", entry * (1 + s * float(rule.split("R")[0]) * rp / 100), k, slip=False)
         if rule == "Bot exits" and k > fi:
             best = max(best, R(b[1] if s > 0 else b[2]))
             while best >= tgt - 1e-9:

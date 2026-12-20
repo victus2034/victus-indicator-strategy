@@ -5,7 +5,7 @@
 Same alerts, entries, first stops, fees and 15m walk as tl_trail_exit_backtest.py (TL touches +
 breaks, 1D + 4H, crypto watchlist, Bitunix). Exits:
 
-  1R fixed         the alert's printed TP (today)
+  2R fixed         stop or a 2R target (lakky: every backtest with 2R, not 1R)
   Bot exits        1.5R + Trail TP +0.25R / 0.5R behind, SL shift +1R -> +0.75R (live bot's break exits)
   EMA9 from fill   9 EMA trail from the fill (the earlier test)
   EMA9 @X          the alert's SL only, no target, until price has traded +X R; from then each candle
@@ -39,7 +39,7 @@ from journal_fib_setup_backtest import DAY, IST, ist, news_overlap, stats  # noq
 
 OUT = Path(__file__).resolve().parent / "out" / "tl_ema9_switch"
 SWITCH_AT = (0.5, 1.0, 1.5, 2.0, 3.0)
-RULES = ["1R fixed", "Bot exits", "EMA9 from fill"]
+RULES = ["2R fixed", "Bot exits", "EMA9 from fill"]
 for _low in (False, True):
     for _be in (False, True):
         for _x in SWITCH_AT:
@@ -106,7 +106,7 @@ def symbol_trades(symbol, since, now):
         base = {"symbol": symbol, "tf": tf, "kind": kind, "side": side, "entry": entry, "sl": sl, "alert_ts": ts}
         fill_secs = tx.FILL_SECONDS[tf] if kind == "touch" else 900
         for rule in RULES:
-            if rule in ("1R fixed", "Bot exits"):
+            if rule in ("2R fixed", "Bot exits"):
                 w = tx.walk(rule, entry, sl, s, fine, k0, charts[tf], fill_secs)
             elif rule == "EMA9 from fill":
                 w = tx.walk("EMA9 low", entry, sl, s, fine, k0, charts[tf], fill_secs)
