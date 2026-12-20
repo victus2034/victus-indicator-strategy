@@ -52,7 +52,7 @@ from journal_tl_setup_backtest import BREAK_RULE  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out" / "tl_trail_exit"
 FEE, SLIP, SWING_BUF = 0.0826, 0.05, 0.1
-TF_SECONDS = {"1d": DAY, "4h": 4 * 3600}
+TF_SECONDS = {"1d": DAY, "4h": 4 * 3600, "1h": 3600}
 FILL_SECONDS = {"1d": 20 * DAY, "4h": 5 * 4 * 3600}
 RULES = ("1R fixed", "Bot exits", "EMA20 close", "EMA20 armed", "EMA9 low", "EMA9 armed",
          "Swing 2", "Swing 3", "Swing 5")
@@ -174,7 +174,8 @@ def walk(rule, entry, stop0, s, fine, k0, ch, fill_secs):
     return {**res, "outcome": "open", "open_r": R(fine[-1][3]) - fee}
 
 
-def symbol_trades(symbol, since, now):
+def symbol_setup(symbol, since, now):
+    """(alerts, fine 15m candles, {tf: Chart}, hourly candles) for one symbol."""
     contract = scanner.delta_contract(symbol)
     pair = bitunix_data.pair_for(symbol, contract)
     get = lambda res, start: fbt._cached(f"tx_{pair}_{res}_{int(start) // DAY}",
@@ -210,6 +211,11 @@ def symbol_trades(symbol, since, now):
             if (sl >= entry) if s > 0 else (sl <= entry):
                 continue
             alerts.append((tf, "break", t["plan"]["side"], entry, sl, t["alert_ts"], k0))
+    return alerts, fine, charts, hourly
+
+
+def symbol_trades(symbol, since, now):
+    alerts, fine, charts, _hourly = symbol_setup(symbol, since, now)
     got = []
     for tf, kind, side, entry, sl, ts, k0 in alerts:
         s = -1 if side == "short" else 1
