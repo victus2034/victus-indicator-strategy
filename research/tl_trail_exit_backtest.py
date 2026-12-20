@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import gzip
 import json
 import sys
 import time
@@ -286,7 +287,7 @@ def report(since_text, got, failed, now):
     text += table("1D breaks, buys", [t for t in sel("1d", "break") if t["side"] == "long"])
     text += table("1D breaks, sells", [t for t in sel("1d", "break") if t["side"] == "short"])
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"trades_{since_text}.json").write_text(json.dumps(got, separators=(",", ":")))
+    (OUT / f"trades_{since_text}.json.gz").write_bytes(gzip.compress(json.dumps(got, separators=(",", ":")).encode()))
     (OUT / f"SUMMARY_{since_text}.md").write_text("\n".join(text) + "\n", encoding="utf-8")
     print("\n".join(text))
 
