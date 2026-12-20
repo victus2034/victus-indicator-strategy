@@ -1351,7 +1351,7 @@ def blocked(state, order, now, btc_move=btc_move_today):
                 return f"{len(sent)} new trades in the last {label} already (limit {cap})"
     if config.COINDCX_LIVE_NEWS_MIN > 0 and news_calendar.near_news(now, config.COINDCX_LIVE_NEWS_MIN):
         gap = news_calendar.minutes_to_news(now)
-        return f"news: a CPI / PPI / FOMC release is {gap:.0f} min away (limit {config.COINDCX_LIVE_NEWS_MIN} min)"
+        return f"news: {gap:.0f} min from a CPI / PPI / FOMC release (limit {config.COINDCX_LIVE_NEWS_MIN} min)"
     if config.COINDCX_LIVE_BTC_FILTER == "so_far":
         move = btc_move(now)
         if move is None or abs(move) > 1.5:

@@ -26,6 +26,7 @@ from pathlib import Path
 
 import requests
 
+import bitunix_data
 import fib_trendline_trades as trades
 import config
 import scanner
@@ -81,6 +82,13 @@ def save_results(results):
 
 def eval_candles(market, symbol, resolution, start, now):
     if market == CRYPTO:
+        if symbol not in config.DELTA_LISTED_SYMBOLS:
+            # Weekly audit 2026-12-20: FET ICP CRV ATOM (and XAU / XAG) are on CoinDCX and Bitunix but not Delta, so
+            # Delta's candles came back empty and their fib / TL alerts stayed "open" and unscored for good (48 alerts
+            # 10-18 Dec, the journal's Signals counting none). Graded on Bitunix, where their alerts are drawn.
+            rows = bitunix_data.klines(bitunix_data.pair_for(symbol, symbol), resolution,
+                                       start - TF_SECONDS[resolution], now)
+            return [row[:5] for row in rows if row[0] + TF_SECONDS[resolution] <= now]
         contract = scanner.delta_contract(symbol)
         return delta_candles(contract, resolution, start - TF_SECONDS[resolution], now) if contract else []
     return nse_download([symbol], resolution).get(symbol, [])

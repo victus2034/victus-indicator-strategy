@@ -755,5 +755,11 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   and stopped the tick; it is refused now, as is a half-day `hold`. Tests: three files set `nse_scanner` globals
   without putting them back (`TIMEFRAME` "5m", `MAX_DISTANCE_PCT`), so `test_nse_delivery` passed only after
   `test_alert_format` and two tests failed in reverse order - now `patch.object`. `tests/test_weekly_audit_2026_12_13.py`.
+- **Coins Delta does not list are graded on Bitunix (weekly audit, 2026-12-20).** `fib_trendline_daily_report.eval_candles`
+  asked Delta for every crypto symbol; FET ICP CRV ATOM XAU XAG (not in `DELTA_LISTED_SYMBOLS`) got no candles, so their
+  fib / TL / 1D+ zone alerts stayed open and unscored for good (48 alerts 10-18 Dec; the journal's Signals counted none).
+  Now a symbol not in `DELTA_LISTED_SYMBOLS` reads Bitunix (`pair_for`, closed candles, five columns); Delta-listed coins keep
+  Delta. The old unscored ones resolve on the next morning run. The live bot's news skip now reads "N min from a ... release"
+  (it said "away" after the release too). `tests/test_weekly_audit_2026_12_20.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
