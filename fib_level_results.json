@@ -2303,8 +2303,8 @@
    "alert_ts": null,
    "entry": 1009.3240161132812,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|ABSLAMC.NS|1d|-1|1789065000|942.5|2@1791184475": {
@@ -7580,6 +7580,45 @@
    "sl": false
   }
  },
+ "fib|ASTERUSD|4h|-1|1795737600|0.3204|2@1797786062": {
+  "L1": {
+   "alert_ts": 1796489999,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796781600,
+   "entry": 0.385374,
+   "fill_ts": 1796490000,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1796907599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796979600,
+   "entry": 0.40639499999999995,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 0.446526,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|ASTERUSD|4h|-1|1795737600|0.4611|2@1796091922": {
   "L1": {
    "alert_ts": 1796075999,
@@ -8052,8 +8091,8 @@
    "alert_ts": null,
    "entry": 1042.4399755859374,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|AUBANK.NS|1d|1|1784745000|1144.0999755859375|2@1791270562": {
@@ -22582,15 +22621,15 @@
    "alert_ts": 1797523199,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797814800,
    "entry": 0.4359,
    "fill_ts": 1797523200,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "timeout",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L2": {
@@ -25702,8 +25741,8 @@
    "alert_ts": null,
    "entry": 1002.1280041503907,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|GODREJCP.NS|4h|-1|1789962300|832.9500122070312|2@1791258860": {
@@ -37388,8 +37427,8 @@
    "alert_ts": null,
    "entry": 301.4040029907227,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|LTF.NS|1w|-1|1783276200|229.1999969482422|2@1793866274": {
@@ -53979,11 +54018,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797771599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
    "entry": 4.64908,
+   "fill_ts": null,
    "filled": false,
+   "half": false,
    "outcome": "open",
-   "resolved": false
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
   }
  },
  "fib|UNIUSD|4h|1|1789041600|10.947|2@1791345579": {
