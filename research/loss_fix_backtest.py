@@ -161,7 +161,7 @@ def symbol_alerts(symbol, since, now):
         edge = p["entry"] * (1 + s * band)
         t0 = next((b[0] + 900 for b in fine if t["alert_ts"] <= b[0] < t["alert_ts"] + 4 * 3600
                    and ((b[2] <= edge) if s > 0 else (b[1] >= edge))), t["alert_ts"] + 4 * 3600)
-        alerts.append(("touch", p["side"], p["entry"], p["sl"], t0, (t.get("line") or {}).get("kind")))
+        alerts.append(("touch", p["side"], p["entry"], p["sl"], t0, None))
     for t in tlb.breaks(CRYPTO, symbol, "1d", daily, four, now, since, rules=BREAK_RULE):
         k = next((b[0] for b in fine if b[0] >= t["alert_ts"]), None)
         if k is None:
