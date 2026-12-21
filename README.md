@@ -28,7 +28,7 @@ were added (Bitunix perp, no pump/dump chart; `research/top30_brokers.py`, part 
 - `XSTOCK_WATCHLIST`: 3 tokenised stocks (TSLA, SNDK, QQQ)
 - `OTHER_WATCHLIST`: XAUT (gold) and SLVON (silver)
 
-NSE scans 200 stocks, market-cap ranks 100-300 (`NSE_RANK_START`/`END` in `nse_config.py`, `nse_scanner.load_watchlist`).
+NSE scans 300 stocks, market-cap ranks 1-300 (101-300 until 2026-12-21) (`NSE_RANK_START`/`END` in `nse_config.py`, `nse_scanner.load_watchlist`).
 
 ## Where the candles come from
 

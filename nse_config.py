@@ -1,8 +1,9 @@
 NSE_INDEX_CSV_URL = "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv"
-# Watchlist is a 200-symbol window by market-cap rank, not the top 300. Shiva
-# wants the biggest 100 names (rank 1-100) excluded - already well covered
-# elsewhere - and the next 200 down (rank 101-300) scanned instead.
-NSE_RANK_START = 100
+# Watchlist = market-cap ranks 1-300 (lakky, 2026-12-21, decision card "Watch ranks 1-300":
+# the journal's Stocks row filters Nifty Top 10 / 25 / 50 / 75 / 100 / 200, which needs the
+# biggest names). From 2026-09 to then it was ranks 101-300, the top 100 left out as "already
+# well covered elsewhere".
+NSE_RANK_START = 0
 NSE_RANK_END = 300
 
 # The niftyindices constituent CSV load_watchlist() fetches is alphabetical by

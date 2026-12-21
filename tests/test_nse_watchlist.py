@@ -37,10 +37,8 @@ class LoadWatchlistTests(unittest.TestCase):
         self.assertEqual(result, nse_config.NSE_MARKET_CAP_RANK[10:20])
 
     def test_a_failed_fetch_falls_back_to_the_same_rank_window(self):
-        # FALLBACK_WATCHLIST only covers rank ~1-100 - it must not be
-        # returned unsliced once the live path's job is to skip rank 1-100.
-        # NSE_MARKET_CAP_RANK[100:300] is what the live path would have
-        # produced too, so this is what a CSV outage should fall back to.
+        # A CSV outage falls back to the same rank window of
+        # NSE_MARKET_CAP_RANK the live path cuts (not FALLBACK_WATCHLIST).
         with patch.object(
             nse_scanner.requests, "get", side_effect=RuntimeError("network down")
         ):
@@ -50,10 +48,9 @@ class LoadWatchlistTests(unittest.TestCase):
             nse_config.NSE_RANK_START : nse_config.NSE_RANK_END
         ]
         self.assertEqual(result, expected)
-        # The specific regression: none of the top-100 fallback names leak
-        # through when the live fetch fails.
-        top_100 = set(nse_config.NSE_MARKET_CAP_RANK[:100])
-        self.assertFalse(top_100 & set(result))
+        # Ranks 1-300 since 2026-12-21: the biggest names are in, 300 of them.
+        self.assertEqual(result[:3], ["RELIANCE.NS", "BHARTIARTL.NS", "HDFCBANK.NS"])
+        self.assertEqual(len(result), 300)
 
     def test_a_short_csv_also_falls_back_to_the_rank_window(self):
         with patch.object(
