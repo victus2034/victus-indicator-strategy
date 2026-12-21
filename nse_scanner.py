@@ -287,7 +287,7 @@ def load_watchlist():
         # FALLBACK_WATCHLIST only covers rank ~1-100 - returning it directly
         # here used to be fine when the live path also took the top of the
         # list, but now the live path deliberately SKIPS rank 1-100 for
-        # rank 101-300. Returning FALLBACK_WATCHLIST unsliced on a CSV outage
+        # rank 101-300 (now 1-300). Returning FALLBACK_WATCHLIST unsliced on a CSV outage
         # would silently scan exactly the top-100 names the live path exists
         # to exclude. NSE_MARKET_CAP_RANK already runs to rank 399, so slice
         # it the same way the live path does instead of falling back to a

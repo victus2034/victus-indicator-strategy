@@ -241,8 +241,10 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   +0.05R / +0.38% vs -0.19R / -0.65%, fib 1D+ +1.21R vs -0.20R, TL 4H -0.33R vs -0.48R, TL 1D+ both ~-0.6R.
   2 of 3 split fib 4H far better than BTC alone (-0.69% vs -0.05% against/with; BTC -0.35% vs -0.26%).
   Zones went the other way (warned +0.56R on 12 trades), so they get none.
-- NSE: the zone scanner's 200 stocks (`nse_scanner.load_watchlist`), scanned only in the session
-  and at most every 8 minutes - that pass takes ~3 minutes (Yahoo, 5 intervals).
+- NSE: the zone scanner's 300 stocks (`nse_scanner.load_watchlist`, market-cap ranks 1-300 since 2026-12-21,
+  lakky's card "Watch ranks 1-300" for the journal's Nifty Top 10-200 Stocks row; 101-300 before), scanned only in the
+  session and at most every 8 minutes - that pass took ~3 minutes for 200 (Yahoo, 5 intervals). The fib/TL history
+  (parts `fibtl-rebuild-apply`, `fibtl-rebuild-2025-apply`) was re-run for the 300.
   **From the 09:15 open, not 09:00 (2026-10-27, Discord audit).** `nse_session_open` used the zone
   scanner's 09:00 start, so the first pass ran at 09:12-09:13 on Yahoo's pre-open bar (195 alerts
   21-27 Oct, 81 outside the band at any traded price). Candles Yahoo stamps after "now" are dropped too
