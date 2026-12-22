@@ -4,8 +4,10 @@ Every candle is [open_ts, open, high, low, close], open_ts in epoch seconds. Cry
 comes from Delta India (the book Shiva charts); NSE from yfinance, the same source
 nse_scanner.py uses, with 4h candles anchored to the 09:15 open the same way.
 """
+import bisect
 import time
 from datetime import datetime, timedelta, timezone
+from itertools import groupby
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -230,6 +232,54 @@ def fill_daily_gaps(daily, hourly):
     return sorted(daily + list(days.values()), key=lambda c: c[0])
 
 
+def on_daily_scale(hourly, daily):
+    """The 1h candles on the daily chart's price scale (history only).
+
+    lakky, 2026-12-22: Yahoo adjusts its daily candles for every split and bonus,
+    its 1h ones not always. BAJFINANCE's 1h candles were 5x its daily price until
+    13 Jun 2025, so a 1D break was entered at 3,963 when it traded at 793, and its
+    4H chart fell 80% in one night. A session whose 1h candles stay over 10% away
+    from the day's own range is scaled by the two closes; every other one is kept.
+    """
+    days = {datetime.fromtimestamp(c[0], IST).date(): c for c in daily}
+    out = []
+    for day, rows in groupby(hourly, key=lambda c: datetime.fromtimestamp(c[0], IST).date()):
+        rows, ref = list(rows), days.get(day)
+        if ref and (min(c[3] for c in rows) > ref[2] * 1.1 or max(c[2] for c in rows) < ref[3] * 0.9):
+            factor = ref[4] / rows[-1][4]
+            rows = [[c[0], *(price * factor for price in c[1:5])] for c in rows]
+        out += rows
+    return out
+
+
+def fill_eval_gaps(base, evalc, seconds):
+    """The evaluation candles, the chart's own candle standing in where there are none (history only).
+
+    lakky, 2026-12-22, wrong entry prices in the Indian history: Yahoo's 1h candles
+    start ~700 days back and miss months of a few stocks (ICICIGI, APARINDS, IIFL),
+    Bitunix's 4h ones start later than its daily ones on some coins (2023). "The next
+    candle" after a break was then one from weeks or months later: 338 NSE and ~110
+    crypto breaks took their entry, and their result, from it.
+    A chart candle (`seconds` long) with no finer candle inside it, or only a lone
+    print with no range (Yahoo's budget sessions), is used itself. One with no range of
+    its own is a holiday Yahoo repeats the last close on: it stands in for nothing.
+    """
+    stamps = [c[0] for c in evalc]
+    out, k = [], 0
+    for i, candle in enumerate(base):
+        end = candle[0] + seconds
+        if i + 1 < len(base):
+            end = min(end, base[i + 1][0])
+        start = bisect.bisect_left(stamps, candle[0], k)
+        stop = bisect.bisect_left(stamps, end, start)
+        inside = evalc[start:stop]
+        if candle[2] > candle[3] and not any(c[2] > c[3] for c in inside):
+            inside = [candle]
+        out += evalc[k:start] + inside
+        k = stop
+    return out + evalc[k:]
+
+
 def nse_charts(symbols, timeframes):
     """Live charts for the NSE watchlist: {symbol: {tf: candles}}.
 
@@ -271,3 +321,16 @@ def candle_close_ts(market, open_ts, tf):
 
 def candle_is_closed(market, open_ts, tf, now):
     return candle_close_ts(market, open_ts, tf) <= now
+
+
+def closed_candles(market, candles, tf, now):
+    """The chart without the candle still forming, and when the candle after its last one opens.
+
+    That is the forming candle's own open where there is one: 1 December after November's candle, Monday after Friday's.
+    """
+    if not candles:
+        return candles, None
+    last = candles[-1][0]
+    if not candle_is_closed(market, last, tf, now):
+        return candles[:-1], last
+    return candles, candle_close_ts(market, last, tf) if tf == "1M" else last + TF_SECONDS[tf]

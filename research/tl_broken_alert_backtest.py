@@ -38,7 +38,7 @@ import fib_trendline_backtest as fbt  # noqa: E402
 import fib_trendline_trades as trades  # noqa: E402
 import news_window_backtest as nw  # noqa: E402
 import scanner  # noqa: E402
-from fib_trendline_data import CRYPTO, IST, NSE, TF_SECONDS, bitunix_candles, candle_is_closed  # noqa: E402
+from fib_trendline_data import CRYPTO, IST, NSE, TF_SECONDS, bitunix_candles, closed_candles, fill_eval_gaps  # noqa: E402
 from trendlines import SUPPORT, build_trendlines  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out" / "tl_broken_alert"
@@ -54,11 +54,11 @@ RULES = (("at close, SL break candle, 1R", "close", "candle", 1),
 
 def breaks(market, symbol, tf, base, evalc, now, since, rules=RULES):
     """Every break trade, for each rule, on one chart."""
-    if base and not candle_is_closed(market, base[-1][0], tf, now):
-        base = base[:-1]
+    base, next_open = closed_candles(market, base, tf, now)
     n = len(base)
     if n <= fbt.MIN_BARS or not evalc:
         return []
+    evalc = fill_eval_gaps(base, evalc, TF_SECONDS[tf])     # else a hole's trade is entered and graded months later
     times = [c[0] for c in base]
     opens, highs, lows, closes = ([c[j] for c in base] for j in (1, 2, 3, 4))
     eval_ts = [c[0] for c in evalc]
@@ -71,7 +71,7 @@ def breaks(market, symbol, tf, base, evalc, now, since, rules=RULES):
         b = line.broken_at
         if b is None or b <= line.created or not line.live_during(b) or b >= n:
             continue                       # never drawn (confirm-window break) or not on the chart
-        close_ts = times[b + 1] if b + 1 < n else times[b] + TF_SECONDS[tf]
+        close_ts = times[b + 1] if b + 1 < n else next_open
         if close_ts < since:
             continue
         long = line.kind != SUPPORT        # resistance broken -> buy

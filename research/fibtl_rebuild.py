@@ -21,7 +21,8 @@ checked against):
 TL BROKEN alerts are added as trades too (lakky, 2026-10-31: "i trade only when a
 candle closes below or above the trendline ... sl is above the previous candle"):
 support closed below -> sell, resistance closed above -> buy, entered at the break
-close (the next candle's open), stop past the candle before the break candle, one 1R
+close (the next candle's open; where the finer candles have a hole, the chart's own
+next candle - fill_eval_gaps), stop past the candle before the break candle, one 1R
 target, no hold limit (tl_broken_alert_backtest, rule BREAK_RULE). Kind "trendline",
 key "tl|SYM|tf|line|x1|x2|br" with line = the broken line (0 support, 1 resistance),
 so the journal's SP TL BR / RS TL BR types pick them up. A fill within 15 min of US
@@ -29,8 +30,9 @@ CPI / PPI / FOMC is flagged news_window and left out (backtest standard).
 
 Writes OUT: fibtl_rebuild_records.jsonl (like fib_trendline_alert_records.jsonl),
 fibtl_rebuild_results.json (like fib_trendline_results.json),
-fibtl_rebuild_meta.json and SUMMARY.md. The workflow's -apply part copies the
-three data files to scanner-runtime-state (new files; no live file changes).
+fibtl_rebuild_meta.json ("closed" = up to when it has every alert, see cover) and
+SUMMARY.md. The workflow's -apply part copies the three data files to
+scanner-runtime-state (new files; no live file changes).
 
     PYTHONPATH=research python research/fibtl_rebuild.py --since 2026-06-01 --state /tmp/rt
 """
@@ -56,7 +58,10 @@ import config  # noqa: E402
 import fib_trendline_backtest as fbt  # noqa: E402
 import fib_trendline_trades as trades  # noqa: E402
 import scanner  # noqa: E402
-from fib_trendline_data import CRYPTO, HISTORY_START, IST, NSE, TF_SECONDS, bitunix_candles, delta_candles, monthly_from_daily  # noqa: E402
+from fib_trendline_data import (  # noqa: E402
+    CRYPTO, HISTORY_START, IST, NSE, TF_SECONDS, bitunix_candles, candle_close_ts, closed_candles, delta_candles,
+    monthly_from_daily,
+)
 import tl_broken_alert_backtest as tlb  # noqa: E402
 from zone_rebuild import jsonable, news_overlap  # noqa: E402
 
@@ -87,8 +92,25 @@ def crypto_data(symbol, now, since):
     return base, evals
 
 
+def cover(covered, market, base, evals, now):
+    """Note up to when this replay has every alert, by market and timeframe: "nse|1d", and "nse|1d|br" for breaks.
+
+    A touch alert of the candle still forming is not in it (on 1M that is a whole month), nor is a break whose entry
+    candle has not come yet. The journal swaps the scanner's own alerts for the rebuilt ones only up to here ("closed"
+    in the meta file); until 2026-12-22 it did so up to the cutoff, and those alerts were gone until the next rebuild.
+    """
+    for tf, candles in base.items():
+        res = trades.EVAL_RESOLUTION[market][tf]
+        if not candles or not evals.get(res):
+            continue
+        ends = {f"{market}|{tf}": closed_candles(market, candles, tf, now)[1],
+                f"{market}|{tf}|br": candle_close_ts(market, evals[res][-1][0], res)}
+        for key, end in ends.items():
+            covered[key] = max(covered.get(key, 0), int(min(now, end)))
+
+
 def replay_all(since, now, limit):
-    got, opens = [], {}
+    got, opens, covered = [], {}, {}
     started = time.time()
 
     def keep(market, symbol, evals):
@@ -111,23 +133,25 @@ def replay_all(since, now, limit):
             res += tlb.breaks(CRYPTO, symbol, tf, base[tf], evals[trades.EVAL_RESOLUTION[CRYPTO][tf]], now, since,
                               BREAK_RULE)
         print(f"crypto {symbol}: {len(res)} alerts ({time.time() - started:.0f}s)")
-        return symbol, evals, res
+        return symbol, data, res
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for symbol, evals, res in pool.map(one, list(config.WATCHLIST)[: limit or None]):
-            if evals:
-                keep(CRYPTO, symbol, evals)
+        for symbol, data, res in pool.map(one, list(config.WATCHLIST)[: limit or None]):
+            if data:
+                keep(CRYPTO, symbol, data[1])
+                cover(covered, CRYPTO, *data, now)
             got += res
 
     import nse_scanner
     for symbol, (base, evals) in fbt.nse_data(nse_scanner.load_watchlist()[: limit or None]).items():
         keep(NSE, symbol, evals)
+        cover(covered, NSE, base, evals, now)
         for tf in TIMEFRAMES:
             got += fbt.replay(NSE, symbol, tf, base.get(tf, []), evals.get(trades.EVAL_RESOLUTION[NSE][tf], []), now)
             got += tlb.breaks(NSE, symbol, tf, base.get(tf, []), evals.get(trades.EVAL_RESOLUTION[NSE][tf], []),
                               now, since, BREAK_RULE)
     print(f"replay done: {len(got)} alerts ({time.time() - started:.0f}s)")
-    return [t for t in got if t["kind"] in ("fib", "trendline", "break") and t["alert_ts"] >= since], opens
+    return [t for t in got if t["kind"] in ("fib", "trendline", "break") and t["alert_ts"] >= since], opens, covered
 
 
 def alert_price(t, opens):
@@ -247,7 +271,7 @@ def main() -> None:
     since = int(pd.Timestamp(args.since, tz=IST).timestamp())
     now = int(time.time())
 
-    got, opens = replay_all(since, now, args.limit)
+    got, opens, covered = replay_all(since, now, args.limit)
     if args.until:
         until = int(pd.Timestamp(args.until, tz=IST).timestamp())
         got = [t for t in got if t["alert_ts"] < until]
@@ -259,6 +283,7 @@ def main() -> None:
     meta = {"since": pd.Timestamp(since, unit="s", tz="UTC").isoformat(),
             **({"until": pd.Timestamp(args.until, tz=IST).tz_convert("UTC").isoformat()} if args.until else {}),
             "cutoff": pd.Timestamp(now, unit="s", tz="UTC").isoformat(),
+            "closed": {k: pd.Timestamp(v, unit="s", tz="UTC").isoformat() for k, v in sorted(covered.items())},
             "built_at": pd.Timestamp(now, unit="s", tz="UTC").isoformat(),
             "rows": len(recs), "fib": sum(1 for r in recs if r["kind"] == "fib"),
             "trendline": sum(1 for r in recs if r["kind"] == "trendline" and not r.get("broken")),

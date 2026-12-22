@@ -763,5 +763,19 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   Now a symbol not in `DELTA_LISTED_SYMBOLS` reads Bitunix (`pair_for`, closed candles, five columns); Delta-listed coins keep
   Delta. The old unscored ones resolve on the next morning run. The live bot's news skip now reads "N min from a ... release"
   (it said "away" after the release too). `tests/test_weekly_audit_2026_12_20.py`.
+- **History breaks are priced on their own day (2026-12-22, lakky: "Yes, fix them").** The rebuilt history (`fibtl_rebuild*`)
+  entered a TL BROKEN trade at the next evaluation candle, however late. Yahoo's 1h candles start ~700 days back and miss
+  months of ICICIGI, APARINDS, IIFL, LTM, CEMPRO; Bitunix's 4h ones start after its daily ones on XRP, DOGE, BCH ... in 2023.
+  So 338 of 6,533 NSE 1D breaks (243 of them 1-22 Jan 2025) and ~110 crypto ones took their entry and result from weeks or
+  months later, some open for good. Now `fib_trendline_data.fill_eval_gaps` lets the chart's own candle stand in for a hole
+  (a holiday row Yahoo repeats the last close on does not), used by `tl_broken_alert_backtest.breaks`. Fib / TL touches need
+  a fine candle to alert at all, so theirs are unchanged. `on_daily_scale` (in `nse_data`) brings 1h candles Yahoo did not
+  adjust for a split to the daily price: BAJFINANCE was 5x until 13 Jun 2025. The live scanner uses neither. `nse_data`
+  also fills the previous session's daily row like the live scan (`fill_daily_gaps`: Yahoo leaves it out while NSE trades,
+  so a rebuild can run at any hour) and asks once more for a stock yfinance lost (the 21 Dec rebuild had no LICI 4H).
+  **`closed` in the rebuild's meta** says up to when it has every alert (`nse|1d` touches, `nse|1d|br` breaks): the candle
+  still forming is not replayed, so on 1M that is the 1st of this month. The journal (v.361) swaps live alerts for the
+  rebuilt ones only up to there; before, up to `cutoff`, which hid live 1M alerts for weeks after a rebuild. Keep writing it.
+  `tests/test_history_entry_prices.py`. The journal's own NSE candles get the same rule (`tools/nse-candles.mjs` there).
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
