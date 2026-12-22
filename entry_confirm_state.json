@@ -542,6 +542,14 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "CANBK.NS|1M|long|116.53|114.2": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
+  "CANBK.NS|1w|long|116.53|111.99": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "CAPLIPOINT.NS|1M|long|2006.8|1801.96": {
     "reached_entry": true,
     "stage": 2,
@@ -610,15 +618,10 @@
     "stage": 1,
     "stopped_out": false
   },
-  "CESC.NS|1d|short|130.729|132.537": {
-    "reached_entry": true,
-    "stage": 2,
-    "stopped_out": false
-  },
   "CGCL.NS|1d|long|214.257|212.05": {
     "reached_entry": true,
     "stage": 2,
-    "stopped_out": false
+    "stopped_out": true
   },
   "CGCL.NS|1d|long|239.091|232.7": {
     "reached_entry": true,
@@ -808,7 +811,7 @@
   },
   "COROMANDEL.NS|1d|long|2026.51|1995.76": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "CREDITACC.NS|1M|long|1044.25|951.95": {
@@ -1498,6 +1501,7 @@
   },
   "IIFL.NS|1M|long|424.368|365.903": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "IIFL.NS|1M|long|471.14|458.95": {
@@ -2128,6 +2132,10 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "MSUMI.NS|1d|long|40.6412|40.1352": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "MSUMI.NS|1d|long|41.046|40.54": {
     "reached_entry": true,
     "stage": 2,
@@ -2352,7 +2360,7 @@
   "PAGEIND.NS|1d|long|29833|29550": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "PAGEIND.NS|1w|long|29206.3|28155.6": {
     "reached_entry": false,
@@ -2459,11 +2467,6 @@
   "POLYCAB.NS|1M|long|7061.95|6843.5": {
     "reached_entry": false,
     "stopped_out": false
-  },
-  "POLYMED.NS|1d|short|1659.95|1675.5": {
-    "reached_entry": true,
-    "stage": 3,
-    "stopped_out": true
   },
   "POLYMED.NS|1d|short|1787.33|1808.8": {
     "reached_entry": true,
@@ -2720,8 +2723,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1797924134.846381,
-  "_last_check|nse": 1797924134.846381,
+  "_last_check|crypto": 1797924404.834241,
+  "_last_check|nse": 1797924404.834241,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -4155,6 +4158,7 @@
   "_level_ready|IGL.NS|1w|short|146.62|147.9": 1796701607.694319,
   "_level_ready|IGL.NS|1w|short|148.117|149.99": 1796788027.533318,
   "_level_ready|IGL.NS|1w|short|153.114|157": 1797220008.402165,
+  "_level_ready|IIFL.NS|1M|long|424.368|365.903": 1797924404.834241,
   "_level_ready|IIFL.NS|1M|long|513.66|412.675": 1797825716.069739,
   "_level_ready|IIFL.NS|1M|long|560.432|412.675": 1796269607.084117,
   "_level_ready|IIFL.NS|1d|long|522.605|517.8": 1797308828.490731,
@@ -5848,7 +5852,7 @@
   "_ready|IFCI.NS|1w": 1795751227.856611,
   "_ready|IGL.NS|1d": 1797220008.402165,
   "_ready|IGL.NS|1w": 1797220008.402165,
-  "_ready|IIFL.NS|1M": 1797825716.069739,
+  "_ready|IIFL.NS|1M": 1797924404.834241,
   "_ready|IIFL.NS|1d": 1797566817.77881,
   "_ready|IIFL.NS|1w": 1796010421.214101,
   "_ready|IKS.NS|1M": 1797911843.113254,
