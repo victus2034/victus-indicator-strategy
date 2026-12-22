@@ -1,4 +1,4 @@
-# CoinDCX USDT futures (10 Dec 2026)
+# CoinDCX USDT futures (22 Dec 2026)
 
 - Active instruments: 506
 - Gold / silver / oil / stock names found: BZ, CL, CLANKER, CLO, COPPER, NATGAS, PAXG, XAG, XAU
@@ -14,9 +14,9 @@
 | PAXG | active | 0.001 | 0.001 | 6.0 | 5.0 |
 | XAG | active | 0.001 | 0.001 | 6.0 | None |
 | XAU | active | 0.001 | 0.001 | 6.0 | None |
-- Bitunix XAUUSDT 1d: 303 candles from 2026-02-10, last close 3826.91
-- Bitunix XAUUSDT 4h: 540 candles from 2026-09-11, last close 3826.91
-- Bitunix XAUUSDT last price 3789.88
-- Bitunix XAGUSDT 1d: 335 candles from 2026-01-09, last close 46.83
-- Bitunix XAGUSDT 4h: 540 candles from 2026-09-11, last close 46.83
-- Bitunix XAGUSDT last price 45.7
+- Bitunix XAUUSDT 1d: 315 candles from 2026-02-10, last close 3630.46
+- Bitunix XAUUSDT 4h: 540 candles from 2026-09-23, last close 3630.46
+- Bitunix XAUUSDT last price 3593.8
+- Bitunix XAGUSDT 1d: 347 candles from 2026-01-09, last close 42.37
+- Bitunix XAGUSDT 4h: 540 candles from 2026-09-23, last close 42.37
+- Bitunix XAGUSDT last price 41.27
