@@ -216,6 +216,24 @@ class DailyScaleTests(unittest.TestCase):
         self.assertLess(max(c[2] for c in evals["1h"]), 136)
         self.assertEqual((base["1d"], evals["1d"]), (rows, rows))
 
+    def test_a_first_session_the_download_cut_is_played_on_its_daily_candle(self):
+        # A rebuild at 14:42 IST: the 1h candles, "700 days back" to the minute, started at 15:15 on 22 Jan 2025, and 11
+        # breaks of the day before were entered there (DIXON at 14,420, not the day's open of 15,200).
+        rows = daily_chart()
+        cut = hourly(rows, range(BREAK + 1, 60))[6:]
+        base, evals = self.load(cut, rows)
+        self.assertEqual(evals["1h"], hourly(rows, range(BREAK + 2, 60)))
+        self.assertEqual(base["4h"], ftd._resample_4h(evals["1h"]))
+        entries = [tlb.breaks(ftd.NSE, "TEST.NS", "1d", rows, evalc, session(400), 0, RULE)[0]["plan"]["entry"]
+                   for evalc in (cut, evals["1h"])]
+        self.assertEqual(entries, [95.0, 98.0])                  # the last hour's price, the day's open
+
+    def test_a_whole_first_session_and_a_listing_day_are_kept(self):
+        rows = daily_chart()
+        whole, listed = hourly(rows, range(20, 60)), hourly(rows, range(0, 60))[1:]
+        self.assertEqual(self.load(whole, rows)[1]["1h"], whole)
+        self.assertEqual(self.load(listed, rows)[1]["1h"], listed)        # trading starts at 10:00 on that day
+
     def test_a_rebuild_during_the_session_has_the_day_before(self):
         # 22 Dec, 10:56 IST: Yahoo's daily download had no 21 Dec row, so that day's 1D alerts were gone and its
         # weekly breaks entered a day late.
