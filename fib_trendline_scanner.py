@@ -100,6 +100,9 @@ RETRY_BACKOFF_SECONDS = 30 * 60   # a failed Discord send is not retried sooner 
 # v10 (2026-10-13): a fib just born from a stop kill is not stop-killed (v12.7.12).
 # Not bumped for the 3% band on 1W / 1M (2026-10-21): the first pass then sends the 1W / 1M
 # levels already within 3% once - the early warning asked for - and nothing else is new.
+# Not bumped for the 0.1% past the stop (2026-12-22, v12.10.3): it redraws 17 of 1,368 fibs, 3 of
+# their levels in range. A bump drops everything due in each market's next pass, breaks and touches
+# too, with no record for the bot or the journal: on NSE the next open, 25-73 alerts (151 on 22 Dec).
 SEED_VERSION = "v10"
 # Bitunix candles draw different fibs and lines, each a new key: turning the
 # source on re-seeds silently rather than posting every level already in range.
