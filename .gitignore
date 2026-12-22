@@ -44,3 +44,8 @@ reports/fib_trendline_backtest_trades.csv
 
 # The journal Signals audit snapshot (part signals-parity): ~9 MB of candles, kept on the branch it ran on, not in main.
 research/out/signals_parity/
+research/out/signals_parity_2025/
+research/out/signals_parity_bitunix/
+
+# The live bot's real trades, read by research/tl_break_ideas_backtest.py. Never commit them: this repo is public.
+research/in/coindcx_live_state_*.json
