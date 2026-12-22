@@ -727,7 +727,8 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   (`killFrom`) keeps trades closed before it out either way. **Risk per strategy**: `COINDCX_LIVE_TL_RISK` /
   `_FIB_RISK` / `_TREND_RISK` (journal `tlRisk` / `fibRisk` / `trendRisk`, 0 = `COINDCX_LIVE_RISK`) size each order by
   its setup (`setup_of`, `setup_risk`); the kill switch limit stays killR x `COINDCX_LIVE_RISK`.
-  `tests/test_live_real_exits.py`. The repo is public: never put real fills in a test.
+  `tests/test_live_real_exits.py`. The repo is public: never put real fills in a test, a research input or a log
+  (`research/live_stop_audit.py` takes its orders from a file kept outside the repo).
 - **Smallest order value with 20% spare (2026-12-06, lakky: "check it does it missed something").** On 5 Dec 05:39 IST six
   TL break orders (1000PEPE x2, AERO, ARB, ONDO x2) were refused "Minimum order value should be 636.0 INR": sized at about
   the instrument's `min_notional` (6 USDT), checked by CoinDCX in INR on the INR-margined wallet at the price when the order
