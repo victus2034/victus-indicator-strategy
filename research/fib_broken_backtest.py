@@ -64,8 +64,8 @@ def variant(rule):
     if rule == "his":
         return lambda *a, **k: fib_engine_nested.run(*a, c=HOLD["c"], **k)
     s = inspect.getsource(fib_engine)
-    for old, new in (("(not fresh and l[i] < E - KILL * (E - O))", f"(not fresh and ({BUY[rule]}))"),
-                     ("(not fresh and h[i] > E + KILL * (O - E))", f"(not fresh and ({SELL[rule]}))")):
+    for old, new in (("(not fresh and l[i] < (E - KILL * (E - O)) * (1 - KILL_BUFFER))", f"(not fresh and ({BUY[rule]}))"),
+                     ("(not fresh and h[i] > (E + KILL * (O - E)) * (1 + KILL_BUFFER))", f"(not fresh and ({SELL[rule]}))")):
         assert s.count(old) == 1, old
         s = s.replace(old, new, 1)
     ns = {"C": HOLD}
