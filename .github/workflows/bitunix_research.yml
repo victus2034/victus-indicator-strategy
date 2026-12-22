@@ -14,25 +14,55 @@ permissions:
   contents: write
 
 jobs:
+  # Only the parts asked for start a runner. Before 2026-12-22 every part started one: 88 that did nothing, about
+  # 85 seconds of the queue the live scans share. A new part goes in PARTS here, in the case list and in the description.
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      parts: ${{ steps.pick.outputs.parts }}
+    steps:
+      - id: pick
+        env:
+          ASKED: ${{ inputs.parts }}
+          PARTS: >-
+            zones-30m zones-4h fib tl-trace tl-nse tl-length tl-crypto tl-anchor tl-quality chart-vs-bot bitunix-window
+            zone-pref-30m zone-pref-4h fzp fpri fsr xstock xstock-zones-30m xstock-zones-4h xstock-fib live-audit uni-trace
+            bitunix-page trend-all tl-confirm tl-break-audit tl-sl fib-sl tl-ex tl-sl-long tl-mkt-trend fib-start bitunix-depth
+            bnb-fib fib-touched fib-entry tl-entry doge-fib fib-kill coindcx magic-fib zone-htf volume qnt-late band-wick
+            risk-warn scores-audit realert trail-fibtl fib-rearm fib-l3l4 fib-levels-all ec-audit ec-replay early-band
+            discord-audit discord-trace fib-level-sl fib-sl-trace tl-broken tl-broken-long demo-sl demo-sl-dcx coindcx-demo
+            coindcx-strategy journal-verify coin-list top30 top50 fill50 dcx-list journal-setup journal-tl journal-tl-1pct
+            tl-touch tl-lower-tf bot-misses first-reach miss-check journal-v210 vol-consistency candle-quality more-trades
+            bot-health tl-with-trend btc-trend live-stops history-4y fib-candle-sl news-window news-window-long tl-break
+            tl-close nifty daily-fib daily-fib-break daily-fib-trace swing-fib chart-pattern fib-l1-void fib-broken fib-inner-sl
+            fib-inner-sl-journal fib-nested-dump journal-sl journal-screen journal-tl-05 journal-fib-05 xstock-delta sideways-tl
+            sideways-fib tl-breaks-only tl-verify tl-break-ideas trend-flip candle-compare funding tl-trail ema9-switch
+            ema9-switch-long loss-fix
+        run: |
+          picked=""
+          for p in $PARTS; do
+            case " $ASKED " in *" $p "*) picked="$picked,\"$p\"" ;; esac
+          done
+          echo "parts=[${picked#,}]" | tee -a "$GITHUB_OUTPUT"
+
   research:
+    needs: pick
+    if: needs.pick.outputs.parts != '[]'
     strategy:
       fail-fast: false
       matrix:
-        part: [zones-30m, zones-4h, fib, tl-trace, tl-nse, tl-length, tl-crypto, tl-anchor, tl-quality, chart-vs-bot, bitunix-window, zone-pref-30m, zone-pref-4h, fzp, fpri, fsr, xstock, xstock-zones-30m, xstock-zones-4h, xstock-fib, live-audit, uni-trace, bitunix-page, trend-all, tl-confirm, tl-break-audit, tl-sl, fib-sl, tl-ex, tl-sl-long, tl-mkt-trend, fib-start, bitunix-depth, bnb-fib, fib-touched, fib-entry, tl-entry, doge-fib, fib-kill, coindcx, magic-fib, zone-htf, volume, qnt-late, band-wick, risk-warn, scores-audit, realert, trail-fibtl, fib-rearm, fib-l3l4, fib-levels-all, ec-audit, ec-replay, early-band, discord-audit, discord-trace, fib-level-sl, fib-sl-trace, tl-broken, tl-broken-long, demo-sl, demo-sl-dcx, coindcx-demo, coindcx-strategy, journal-verify, coin-list, top30, top50, fill50, dcx-list, journal-setup, journal-tl, journal-tl-1pct, tl-touch, tl-lower-tf, bot-misses, first-reach, miss-check, journal-v210, vol-consistency, candle-quality, more-trades, bot-health, tl-with-trend, btc-trend, live-stops, history-4y, fib-candle-sl, news-window, news-window-long, tl-break, tl-close, nifty, daily-fib, daily-fib-break, daily-fib-trace, swing-fib, chart-pattern, fib-l1-void, fib-broken, fib-inner-sl, fib-inner-sl-journal, fib-nested-dump, journal-sl, journal-screen, journal-tl-05, journal-fib-05, xstock-delta, sideways-tl, sideways-fib, tl-breaks-only, tl-verify, tl-break-ideas, trend-flip, candle-compare, funding, tl-trail, ema9-switch, ema9-switch-long, loss-fix]
+        part: ${{ fromJSON(needs.pick.outputs.parts) }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
-        if: contains(format(' {0} ', inputs.parts), format(' {0} ', matrix.part))
       - uses: actions/setup-python@v5
-        if: contains(format(' {0} ', inputs.parts), format(' {0} ', matrix.part))
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install --prefer-binary -r requirements.txt tabulate
-        if: contains(format(' {0} ', inputs.parts), format(' {0} ', matrix.part))
       - name: Run
-        if: contains(format(' {0} ', inputs.parts), format(' {0} ', matrix.part))
         run: |
           mkdir -p research/out/bitunix
           case "${{ matrix.part }}" in
@@ -237,7 +267,7 @@ jobs:
             loss-fix) PYTHONPATH=research python research/loss_fix_backtest.py --since 2025-01-01 ;;
           esac 2>&1 | tee research/out/bitunix/run_${{ matrix.part }}.log
       - name: Commit results to this branch
-        if: always() && contains(format(' {0} ', inputs.parts), format(' {0} ', matrix.part))
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
