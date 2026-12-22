@@ -47,5 +47,7 @@ research/out/signals_parity/
 research/out/signals_parity_2025/
 research/out/signals_parity_bitunix/
 
-# The live bot's real trades, read by research/tl_break_ideas_backtest.py. Never commit them: this repo is public.
+# The live bot's real trades, read by research/tl_break_ideas_backtest.py and live_stop_audit.py. Never commit them:
+# this repo is public.
 research/in/coindcx_live_state_*.json
+research/in/live_stop_audit_*.json

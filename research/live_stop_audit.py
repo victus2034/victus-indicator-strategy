@@ -1,8 +1,12 @@
 """Read-only audit of the live bot's open trades (lakky, 2026-12-05: "are these SL placed perfect").
 
-For each open order in research/in/live_stop_audit_2026-12-05.json (copied from trading-journal's
-coindcx_live_state.json): re-fetch Bitunix daily candles, recompute the wick/body stop the bot should
-have used, the BTC day, leverage cap and risk, and print the last daily candles. Places nothing."""
+For each open order in the file given (a list copied from trading-journal's coindcx_live_state.json):
+re-fetch Bitunix daily candles, recompute the wick/body stop the bot should have used, the BTC day,
+leverage cap and risk, and print the last daily candles. Places nothing.
+
+    python research/live_stop_audit.py ~/open_orders.json
+
+Those are real trades and this repo is public: keep that file and this script's output out of it."""
 import json
 import sys
 from datetime import datetime, timezone
@@ -19,7 +23,7 @@ def day(ts):
     return datetime.fromtimestamp(ts, timezone.utc).strftime("%m-%d")
 
 
-def main(path="research/in/live_stop_audit_2026-12-05.json"):
+def main(path):
     orders = json.load(open(path))
     now = max(o["sent_ts"] for o in orders) + 3600
     btc = live.daily_candles("BTCUSD", now)
@@ -45,4 +49,6 @@ def main(path="research/in/live_stop_audit_2026-12-05.json"):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    if len(sys.argv) != 2:
+        sys.exit("usage: python research/live_stop_audit.py ORDERS.json (kept outside this public repo)")
+    main(sys.argv[1])
