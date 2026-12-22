@@ -779,5 +779,9 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   still forming is not replayed, so on 1M that is the 1st of this month. The journal (v.361) swaps live alerts for the
   rebuilt ones only up to there; before, up to `cutoff`, which hid live 1M alerts for weeks after a rebuild. Keep writing it.
   `tests/test_history_entry_prices.py`. The journal's own NSE candles get the same rule (`tools/nse-candles.mjs` there).
+- **Research index (2026-12-22): `research/README.md`** lists the studies brought in from the open research PRs (question,
+  result, workflow part) and the ones closed without files. Check it before testing an idea again. `zone_rebuild.py` runs
+  again too (it stopped on `KeyError: 'band'`; its hook and its part `zone-rebuild` had stayed on PR #67). The research
+  job's `run` block is 16,900 characters; GitHub refuses one with `${{ }}` in it past 21,000, so give a long part its own job.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

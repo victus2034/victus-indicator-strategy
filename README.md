@@ -98,7 +98,7 @@ Set as GitHub Actions secrets, never in `config.py` (this repo is public; the fi
 | `daily_backtest_summary.py`, `weekly_backtest_summary.py` | zone trade scoring and reports |
 | `paper_trading.py` | paper trades on Delta candles |
 | `zone_scoring.py`, `crypto_zone_rating.py`, `xstock_hybrid_rating.py`, `rating_validation_report.py` | the 1-10 zone score on each alert |
-| `research/` | backtests and probes; results in `research/out/` |
+| `research/` | backtests and probes; results in `research/out/`, index in `research/README.md` |
 | `reports/FIB_TRENDLINE_BACKTEST.md` | fib/trendline history backtest |
 | `tests/` | `python -m pytest -q` |
 

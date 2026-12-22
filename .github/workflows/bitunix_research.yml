@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: "Which parts to run (any of zones-30m zones-4h fib tl-trace tl-nse tl-length tl-crypto tl-anchor tl-quality chart-vs-bot bitunix-window zone-pref-30m zone-pref-4h fzp fpri fsr xstock xstock-zones-30m xstock-zones-4h xstock-fib live-audit uni-trace bitunix-page trend-all tl-confirm tl-break-audit tl-sl fib-sl tl-ex tl-sl-long tl-mkt-trend fib-start bitunix-depth bnb-fib fib-touched fib-entry tl-entry doge-fib fib-kill coindcx magic-fib zone-htf volume qnt-late band-wick risk-warn scores-audit realert trail-fibtl fib-levels fib-levels-apply fib-rearm fib-l3l4 fib-levels-all ec-audit ec-replay early-band discord-audit discord-trace fib-level-sl fib-sl-trace tl-broken tl-broken-long fibtl-rebuild fibtl-rebuild-apply fibtl-rebuild-2025 fibtl-rebuild-2025-apply fibtl-rebuild-2023 fibtl-rebuild-2023-apply demo-sl demo-sl-dcx coindcx-demo coindcx-strategy journal-verify coin-list top30 top50 fill50 dcx-list journal-setup journal-tl journal-tl-1pct tl-touch tl-lower-tf bot-misses first-reach miss-check signals-parity journal-v210 vol-consistency candle-quality more-trades bot-health tl-with-trend btc-trend live-stops history-4y)"
+        description: "Which parts to run (any of zones-30m zones-4h fib tl-trace tl-nse tl-length tl-crypto tl-anchor tl-quality chart-vs-bot bitunix-window zone-pref-30m zone-pref-4h fzp fpri fsr xstock xstock-zones-30m xstock-zones-4h xstock-fib live-audit uni-trace bitunix-page trend-all tl-confirm tl-break-audit tl-sl fib-sl tl-ex tl-sl-long tl-mkt-trend fib-start bitunix-depth bnb-fib fib-touched fib-entry tl-entry doge-fib fib-kill coindcx magic-fib zone-htf volume qnt-late band-wick risk-warn scores-audit realert trail-fibtl fib-levels fib-levels-apply fib-rearm fib-l3l4 fib-levels-all ec-audit ec-replay early-band discord-audit discord-trace fib-level-sl fib-sl-trace tl-broken tl-broken-long fibtl-rebuild fibtl-rebuild-apply fibtl-rebuild-2025 fibtl-rebuild-2025-apply fibtl-rebuild-2023 fibtl-rebuild-2023-apply demo-sl demo-sl-dcx coindcx-demo coindcx-strategy journal-verify coin-list top30 top50 fill50 dcx-list journal-setup journal-tl journal-tl-1pct tl-touch tl-lower-tf bot-misses first-reach miss-check signals-parity journal-v210 vol-consistency candle-quality more-trades bot-health tl-with-trend btc-trend live-stops history-4y fib-candle-sl news-window news-window-long tl-break tl-close nifty daily-fib daily-fib-break daily-fib-trace swing-fib chart-pattern fib-l1-void fib-broken fib-inner-sl fib-inner-sl-journal fib-nested-dump journal-sl journal-screen journal-tl-05 journal-fib-05 xstock-delta sideways-tl sideways-fib tl-breaks-only tl-verify tl-break-ideas trend-flip candle-compare funding tl-trail ema9-switch ema9-switch-long loss-fix signals-parity-2025 signals-parity-bitunix zone-rebuild zone-rebuild-apply)"
         default: "zones-30m zones-4h fib"
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [zones-30m, zones-4h, fib, tl-trace, tl-nse, tl-length, tl-crypto, tl-anchor, tl-quality, chart-vs-bot, bitunix-window, zone-pref-30m, zone-pref-4h, fzp, fpri, fsr, xstock, xstock-zones-30m, xstock-zones-4h, xstock-fib, live-audit, uni-trace, bitunix-page, trend-all, tl-confirm, tl-break-audit, tl-sl, fib-sl, tl-ex, tl-sl-long, tl-mkt-trend, fib-start, bitunix-depth, bnb-fib, fib-touched, fib-entry, tl-entry, doge-fib, fib-kill, coindcx, magic-fib, zone-htf, volume, qnt-late, band-wick, risk-warn, scores-audit, realert, trail-fibtl, fib-rearm, fib-l3l4, fib-levels-all, ec-audit, ec-replay, early-band, discord-audit, discord-trace, fib-level-sl, fib-sl-trace, tl-broken, tl-broken-long, demo-sl, demo-sl-dcx, coindcx-demo, coindcx-strategy, journal-verify, coin-list, top30, top50, fill50, dcx-list, journal-setup, journal-tl, journal-tl-1pct, tl-touch, tl-lower-tf, bot-misses, first-reach, miss-check, journal-v210, vol-consistency, candle-quality, more-trades, bot-health, tl-with-trend, btc-trend, live-stops, history-4y]
+        part: [zones-30m, zones-4h, fib, tl-trace, tl-nse, tl-length, tl-crypto, tl-anchor, tl-quality, chart-vs-bot, bitunix-window, zone-pref-30m, zone-pref-4h, fzp, fpri, fsr, xstock, xstock-zones-30m, xstock-zones-4h, xstock-fib, live-audit, uni-trace, bitunix-page, trend-all, tl-confirm, tl-break-audit, tl-sl, fib-sl, tl-ex, tl-sl-long, tl-mkt-trend, fib-start, bitunix-depth, bnb-fib, fib-touched, fib-entry, tl-entry, doge-fib, fib-kill, coindcx, magic-fib, zone-htf, volume, qnt-late, band-wick, risk-warn, scores-audit, realert, trail-fibtl, fib-rearm, fib-l3l4, fib-levels-all, ec-audit, ec-replay, early-band, discord-audit, discord-trace, fib-level-sl, fib-sl-trace, tl-broken, tl-broken-long, demo-sl, demo-sl-dcx, coindcx-demo, coindcx-strategy, journal-verify, coin-list, top30, top50, fill50, dcx-list, journal-setup, journal-tl, journal-tl-1pct, tl-touch, tl-lower-tf, bot-misses, first-reach, miss-check, journal-v210, vol-consistency, candle-quality, more-trades, bot-health, tl-with-trend, btc-trend, live-stops, history-4y, fib-candle-sl, news-window, news-window-long, tl-break, tl-close, nifty, daily-fib, daily-fib-break, daily-fib-trace, swing-fib, chart-pattern, fib-l1-void, fib-broken, fib-inner-sl, fib-inner-sl-journal, fib-nested-dump, journal-sl, journal-screen, journal-tl-05, journal-fib-05, xstock-delta, sideways-tl, sideways-fib, tl-breaks-only, tl-verify, tl-break-ideas, trend-flip, candle-compare, funding, tl-trail, ema9-switch, ema9-switch-long, loss-fix]
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -191,6 +191,50 @@ jobs:
             first-reach) PYTHONPATH=research python research/first_reach_replay.py --start 2026-11-21 --days 1 --step 15 --history 0 --debug SUIUSD BTCUSD ;;
             discord-trace) git fetch --shallow-since=2026-10-19 origin scanner-runtime-state
                        python research/discord_alert_trace.py ;;
+            fib-candle-sl) PYTHONPATH=research python research/fib_candle_sl_backtest.py --since 2026-09-01 ;;
+            news-window) PYTHONPATH=research python research/news_window_backtest.py --since 2026-09-01 ;;
+            news-window-long) PYTHONPATH=research python research/news_window_backtest.py --since 2025-01-01 --out news_window_long ;;
+            tl-break) PYTHONPATH=research python research/tl_break_candle_backtest.py --since 2026-09-01 ;;
+            tl-close) PYTHONPATH=research python research/tl_close_stop_backtest.py --since 2026-06-01 ;;
+            nifty) PYTHONPATH=research python research/nifty_fib_tl_backtest.py ;;
+            daily-fib) PYTHONPATH=research python research/daily_fib_backtest.py --since 2026-09-01 ;;
+            daily-fib-break) PYTHONPATH=research python research/daily_fib_breakout_backtest.py --since 2026-09-01 ;;
+            daily-fib-trace) PYTHONPATH=research python research/daily_fib_trace.py ;;
+            swing-fib) PYTHONPATH=research python research/swing_fib_backtest.py --since 2026-09-01 ;;
+            chart-pattern) PYTHONPATH=research python research/chart_pattern_backtest.py --since 2026-09-01 ;;
+            fib-l1-void) PYTHONPATH=research python research/fib_l1_void_backtest.py --since 2026-09-01 ;;
+            fib-broken) PYTHONPATH=research python research/fib_broken_backtest.py --since 2026-09-01 --rules live,two,his ;;
+            fib-inner-sl) PYTHONPATH=research python research/fib_inner_sl_backtest.py --since 2026-09-01 ;;
+            fib-inner-sl-journal) PYTHONPATH=research python research/fib_inner_sl_journal_backtest.py --since 2026-06-01 ;;
+            fib-nested-dump) python research/fib_nested_dump.py ;;
+            journal-sl) git fetch --depth 1 origin scanner-runtime-state
+                       mkdir -p /tmp/rt && git archive FETCH_HEAD | tar -x -C /tmp/rt
+                       python research/journal_sl_verify.py /tmp/rt/fibtl_rebuild_records.jsonl /tmp/rt/fibtl_rebuild_results.json /tmp/rt/fib_trendline_alert_records.jsonl 1794078474 --dump ;;
+            journal-screen) git fetch --depth 1 origin scanner-runtime-state
+                       mkdir -p /tmp/rt /tmp/jr
+                       git archive FETCH_HEAD | tar -x -C /tmp/rt
+                       curl -fsSL https://raw.githubusercontent.com/victus2034/journal/main/tools/signals-retest.py -o /tmp/jr/signals_retest.py
+                       curl -fsSL https://raw.githubusercontent.com/victus2034/journal/main/index.html -o /tmp/jr/index.html
+                       python research/journal_screen_check.py /tmp/rt /tmp/jr/signals_retest.py /tmp/jr/index.html ;;
+            journal-tl-05) PYTHONPATH=research python research/journal_tl_setup_backtest.py replay --since 2025-01-01 --shift-to 0.5 --step 0.5 ;;
+            journal-fib-05) PYTHONPATH=research python research/journal_fib_setup_backtest.py replay --since 2025-01-01 --shift-to 0.5 --step 0.5 ;;
+            xstock-delta) PYTHONPATH=research python research/xstock_delta_backtest.py --since 2026-09-01
+                       PYTHONPATH=research python research/xstock_delta_backtest.py --since 2026-09-01 --min 1e5 --out wide ;;
+            sideways-tl) PYTHONPATH=research python research/sideways_filter_backtest.py --setup tl --since 2025-01-01 ;;
+            sideways-fib) PYTHONPATH=research python research/sideways_filter_backtest.py --setup fib --since 2025-01-01 ;;
+            tl-breaks-only) PYTHONPATH=research python research/tl_breaks_only_backtest.py --since 2025-01-01 ;;
+            tl-verify) git fetch --depth 1 origin scanner-runtime-state
+                       mkdir -p /tmp/rt
+                       git archive FETCH_HEAD | tar -x -C /tmp/rt
+                       PYTHONPATH=research python research/tl_breaks_verify.py /tmp/rt --since 2025-01-01 ;;
+            tl-break-ideas) PYTHONPATH=research python research/tl_break_ideas_backtest.py --since 2026-09-01 ;;
+            trend-flip) PYTHONPATH=research python research/trend_flip_backtest.py ;;
+            candle-compare) PYTHONPATH=research python research/candle_source_compare.py ;;
+            funding) python research/funding_dump.py ;;
+            tl-trail) PYTHONPATH=research python research/tl_trail_exit_backtest.py --since 2025-01-01 ;;
+            ema9-switch) PYTHONPATH=research python research/tl_ema9_switch_backtest.py --since 2026-06-20 ;;
+            ema9-switch-long) PYTHONPATH=research python research/tl_ema9_switch_backtest.py --since 2025-01-01 ;;
+            loss-fix) PYTHONPATH=research python research/loss_fix_backtest.py --since 2025-01-01 ;;
           esac 2>&1 | tee research/out/bitunix/run_${{ matrix.part }}.log
       - name: Commit results to this branch
         if: always() && contains(format(' {0} ', inputs.parts), format(' {0} ', matrix.part))
@@ -408,4 +452,86 @@ jobs:
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
           git add -A -f research/out/signals_parity
           git commit -m "Signals audit data [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*5)); done
+
+  signals-parity-2025:
+    if: contains(format(' {0} ', inputs.parts), ' signals-parity-2025 ') || contains(format(' {0} ', inputs.parts), ' signals-parity-bitunix ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install --prefer-binary -r requirements.txt
+      - name: Alerts + Delta candles from 1 Jan 2025 for the journal's Signals audit
+        id: data
+        env:
+          PARTS: ${{ inputs.parts }}
+        run: |
+          git fetch --depth 1 origin scanner-runtime-state
+          mkdir -p /tmp/rt && git archive FETCH_HEAD | tar -x -C /tmp/rt
+          SRC=delta; OUTD=research/out/signals_parity_2025
+          if [[ " $PARTS " == *" signals-parity-bitunix "* ]]; then SRC=bitunix; OUTD=research/out/signals_parity_bitunix; fi
+          echo "OUTD=$OUTD" >> "$GITHUB_ENV"
+          rm -rf $OUTD
+          python research/signals_parity_data.py --state /tmp/rt --out $OUTD --since 2025-01-01 --source $SRC 2>&1 | tee /tmp/signals_parity.log
+          test -s $OUTD/meta.json
+      - name: Commit to this branch
+        if: always() && steps.data.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add -A -f $OUTD
+          git commit -m "Signals audit data from 2025 [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*5)); done
+
+  # S/R zone backtest rebuilt under today's rules, 4H / 1D / 1W / 1M, Sep 1 to now
+  # (lakky, 2026-10-27: "remove all the 30m ... make new backtest data up to date";
+  # research/zone_rebuild.py). "zone-rebuild" commits the report to this branch;
+  # "zone-rebuild-apply" also writes the four zone_rebuild_* files to
+  # scanner-runtime-state for the journal. New files only - no live file changes.
+  zone-rebuild:
+    if: contains(format(' {0} ', inputs.parts), ' zone-rebuild ') || contains(format(' {0} ', inputs.parts), ' zone-rebuild-apply ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      APPLY: ${{ contains(format(' {0} ', inputs.parts), ' zone-rebuild-apply ') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install --prefer-binary -r requirements.txt tabulate
+      - name: Rebuild
+        id: rebuild
+        run: |
+          git fetch --depth 1 origin scanner-runtime-state
+          mkdir -p /tmp/rt && git archive FETCH_HEAD | tar -x -C /tmp/rt
+          PYTHONPATH=research python research/zone_rebuild.py --since 2026-09-01 --state /tmp/rt 2>&1 | tee research/out/zone_rebuild_run.log
+          test -s research/out/zone_rebuild/zone_rebuild_meta.json
+          cat research/out/zone_rebuild/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Persist runtime state
+        if: ${{ steps.rebuild.outcome == 'success' && env.APPLY == 'true' }}
+        run: |
+          cp research/out/zone_rebuild/zone_rebuild_*.json* .
+          bash .github/scripts/persist_runtime_state.sh \
+            zone_rebuild_4h.jsonl \
+            zone_rebuild_htf.jsonl \
+            zone_rebuild_htf_results.json \
+            zone_rebuild_meta.json
+          rm -f zone_rebuild_*.json*
+      - name: Commit the report to this branch
+        if: always() && steps.rebuild.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add research/out/zone_rebuild research/out/zone_rebuild_run.log
+          git commit -m "Zone rebuild report [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*5)); done
