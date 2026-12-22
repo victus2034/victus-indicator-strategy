@@ -21,7 +21,8 @@ checked against):
 TL BROKEN alerts are added as trades too (lakky, 2026-10-31: "i trade only when a
 candle closes below or above the trendline ... sl is above the previous candle"):
 support closed below -> sell, resistance closed above -> buy, entered at the break
-close (the next candle's open), stop past the candle before the break candle, one 1R
+close (the next candle's open; where the finer candles have a hole, the chart's own
+next candle - fill_eval_gaps), stop past the candle before the break candle, one 1R
 target, no hold limit (tl_broken_alert_backtest, rule BREAK_RULE). Kind "trendline",
 key "tl|SYM|tf|line|x1|x2|br" with line = the broken line (0 support, 1 resistance),
 so the journal's SP TL BR / RS TL BR types pick them up. A fill within 15 min of US

@@ -38,7 +38,7 @@ import fib_trendline_backtest as fbt  # noqa: E402
 import fib_trendline_trades as trades  # noqa: E402
 import news_window_backtest as nw  # noqa: E402
 import scanner  # noqa: E402
-from fib_trendline_data import CRYPTO, IST, NSE, TF_SECONDS, bitunix_candles, candle_is_closed  # noqa: E402
+from fib_trendline_data import CRYPTO, IST, NSE, TF_SECONDS, bitunix_candles, candle_is_closed, fill_eval_gaps  # noqa: E402
 from trendlines import SUPPORT, build_trendlines  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out" / "tl_broken_alert"
@@ -59,6 +59,7 @@ def breaks(market, symbol, tf, base, evalc, now, since, rules=RULES):
     n = len(base)
     if n <= fbt.MIN_BARS or not evalc:
         return []
+    evalc = fill_eval_gaps(base, evalc, TF_SECONDS[tf])     # else a hole's trade is entered and graded months later
     times = [c[0] for c in base]
     opens, highs, lows, closes = ([c[j] for c in base] for j in (1, 2, 3, 4))
     eval_ts = [c[0] for c in evalc]

@@ -46,8 +46,8 @@ from config import (
     alert_band_pct,
 )
 from fib_trendline_data import (
-    CRYPTO, IST, NSE, TF_LABEL, TF_SECONDS, TIMEFRAMES, candle_is_closed, delta_candles,
-    monthly_from_daily, nse_download,
+    CRYPTO, IST, NSE, TF_LABEL, TF_SECONDS, TIMEFRAMES, _resample_4h, candle_is_closed, delta_candles,
+    monthly_from_daily, nse_download, on_daily_scale,
 )
 from fib_trendline_scanner import MIN_BARS, fib_level_stops, fib_zones, sl_rule_for
 from trendlines import SUPPORT, build_trendlines
@@ -125,8 +125,17 @@ def nse_data(symbols):
     # call - reuse it rather than downloading it twice.
     evals = {res: base[res] if res in base else _cached(f"n_eval_{res}", lambda res=res: nse_download(symbols, res))
              for res in sorted(set(trades.EVAL_RESOLUTION[NSE].values()))}
-    return {s: ({tf: base[tf].get(s, []) for tf in TIMEFRAMES},
-                {res: evals[res].get(s, []) for res in evals}) for s in symbols}
+    out = {}
+    for s in symbols:
+        charts = {tf: base[tf].get(s, []) for tf in TIMEFRAMES}
+        fine = {res: evals[res].get(s, []) for res in evals}
+        hourly = on_daily_scale(fine["1h"], fine["1d"])
+        if hourly != fine["1h"]:
+            fine["1h"] = hourly
+            if "4h" in charts:
+                charts["4h"] = _resample_4h(hourly)
+        out[s] = charts, fine
+    return out
 
 
 # ----------------------------------------------------------------- replay
