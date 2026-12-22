@@ -296,6 +296,8 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   **v12.10.3 (lakky, ENA 4H, 2026-10-26; live here since 2026-12-22): the stop kill needs a wick more than 0.1% past
   the stop** (`fib_engine.KILL_BUFFER`; base/top kills unchanged). ENA's SELL fib 0.22579 -> 0.18371 died on a wick to
   0.21279, 0.07% past its stop 0.21264, and flipped to BUY (`tests/fixtures/ena_usdt_4h_bitunix_400.csv`).
+  Jun 1 - Dec 22 R per trade, any wick -> 0.1%: crypto 4H -0.154 both ways, 1D+ -0.160 -> -0.166, NSE 4H -0.185 -> -0.180,
+  1D+ -0.163 -> -0.165: no edge either way, the point is the chart's fib; 17 of 1,368 charts drew another fib on 22 Dec.
   `research/fib_kill_buffer_backtest.py`, part `fib-kill-buffer`. `SEED_VERSION` v11 re-seeds silently.
 - **Deeper fib zone only (Lakky, 2026-10-08, Notion 20).** Each fib has two boxes; only Zone 2, the
   deeper one, alerts - the lower box for a buy, the upper for a sell (`FIB_ALERT_ZONES`, crypto and NSE;
