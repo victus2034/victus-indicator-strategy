@@ -167,7 +167,8 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   it was 1.5% first - the backtest at both is in `config.py`),
   same for every timeframe. Fib distance is to the zone's near edge; trendline distance to the
   line, and price through the line before a close shows as 0.00%. Changing what counts as an
-  alert means bumping `SEED_VERSION`, or the first pass posts everything the new rule catches.
+  alert means bumping `SEED_VERSION`, or the first pass posts everything the new rule catches
+  (a bump also loses every alert due in that pass - see v12.10.3 below).
 - **30m is off (Shiva, 2026-09-29).** At the 1.5% band the history backtest counted ~530 30m
   alerts a day (crypto + NSE), 90% of the total; 4H-1M is ~75/day. `FIB_TL_TIMEFRAMES` turns it back on.
 - **Backtest verdict (2026-09-29): no edge.** Read win rates against the report's random-level
@@ -298,7 +299,9 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   0.21279, 0.07% past its stop 0.21264, and flipped to BUY (`tests/fixtures/ena_usdt_4h_bitunix_400.csv`).
   Jun 1 - Dec 22 R per trade, any wick -> 0.1%: crypto 4H -0.154 both ways, 1D+ -0.160 -> -0.166, NSE 4H -0.185 -> -0.180,
   1D+ -0.163 -> -0.165: no edge either way, the point is the chart's fib; 17 of 1,368 charts drew another fib on 22 Dec.
-  `research/fib_kill_buffer_backtest.py`, part `fib-kill-buffer`. `SEED_VERSION` v11 re-seeds silently.
+  `research/fib_kill_buffer_backtest.py`, part `fib-kill-buffer`. `SEED_VERSION` not bumped on purpose: a bump drops
+  everything due in each market's next pass, breaks and touches too, with no record for the bot - on NSE the next open's
+  25-73 alerts (151 on 22 Dec). Bump it only when most keys change; here 3 levels were in range.
 - **Deeper fib zone only (Lakky, 2026-10-08, Notion 20).** Each fib has two boxes; only Zone 2, the
   deeper one, alerts - the lower box for a buy, the upper for a sell (`FIB_ALERT_ZONES`, crypto and NSE;
   the history backtest replays the same rule). Sep 1 - Oct 8 (`research/fib_zone_preference.py`): crypto
