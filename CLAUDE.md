@@ -773,6 +773,9 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   adjust for a split to the daily price: BAJFINANCE was 5x until 13 Jun 2025. The live scanner uses neither. `nse_data`
   also fills the previous session's daily row like the live scan (`fill_daily_gaps`: Yahoo leaves it out while NSE trades,
   so a rebuild can run at any hour) and asks once more for a stock yfinance lost (the 21 Dec rebuild had no LICI 4H).
+  **`closed` in the rebuild's meta** says up to when it has every alert (`nse|1d` touches, `nse|1d|br` breaks): the candle
+  still forming is not replayed, so on 1M that is the 1st of this month. The journal (v.361) swaps live alerts for the
+  rebuilt ones only up to there; before, up to `cutoff`, which hid live 1M alerts for weeks after a rebuild. Keep writing it.
   `tests/test_history_entry_prices.py`. The journal's own NSE candles get the same rule (`tools/nse-candles.mjs` there).
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

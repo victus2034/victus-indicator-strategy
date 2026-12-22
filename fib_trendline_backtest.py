@@ -46,7 +46,7 @@ from config import (
     alert_band_pct,
 )
 from fib_trendline_data import (
-    CRYPTO, IST, NSE, TF_LABEL, TF_SECONDS, TIMEFRAMES, _resample_4h, candle_is_closed, delta_candles,
+    CRYPTO, IST, NSE, TF_LABEL, TF_SECONDS, TIMEFRAMES, _resample_4h, closed_candles, delta_candles,
     fill_daily_gaps, monthly_from_daily, nse_download, on_daily_scale,
 )
 from fib_trendline_scanner import MIN_BARS, fib_level_stops, fib_zones, sl_rule_for
@@ -202,8 +202,7 @@ def band_for(tf):
 def replay(market, symbol, tf, base, evalc, now):
     """Every alert the live scanner would have sent on this chart, traded and scored."""
     band = band_for(tf)
-    if base and not candle_is_closed(market, base[-1][0], tf, now):
-        base = base[:-1]
+    base, next_open = closed_candles(market, base, tf, now)
     n = len(base)
     if n <= MIN_BARS or not evalc:
         return []
@@ -218,7 +217,7 @@ def replay(market, symbol, tf, base, evalc, now):
     horizon = (FIB_TL_ENTRY_WAIT_BARS + FIB_TL_MAX_HOLD_BARS + 1) * trades.EVAL_PER_BAR[market][tf]
 
     def bar_slice(i):
-        end = times[i + 1] if i + 1 < n else times[i] + TF_SECONDS[tf]
+        end = times[i + 1] if i + 1 < n else next_open
         return bisect.bisect_left(eval_ts, times[i]), bisect.bisect_left(eval_ts, end)
 
     def trade(kind, plan, k, extra):

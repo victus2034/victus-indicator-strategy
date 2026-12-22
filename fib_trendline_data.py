@@ -321,3 +321,16 @@ def candle_close_ts(market, open_ts, tf):
 
 def candle_is_closed(market, open_ts, tf, now):
     return candle_close_ts(market, open_ts, tf) <= now
+
+
+def closed_candles(market, candles, tf, now):
+    """The chart without the candle still forming, and when the candle after its last one opens.
+
+    That is the forming candle's own open where there is one: 1 December after November's candle, Monday after Friday's.
+    """
+    if not candles:
+        return candles, None
+    last = candles[-1][0]
+    if not candle_is_closed(market, last, tf, now):
+        return candles[:-1], last
+    return candles, candle_close_ts(market, last, tf) if tf == "1M" else last + TF_SECONDS[tf]

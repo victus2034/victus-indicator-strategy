@@ -1,14 +1,18 @@
 """History trades are priced on their own day (lakky, 2026-12-22: "Fix 117 wrong entry prices in the Indian history?" - yes)."""
+import json
 import pathlib
 import sys
+import tempfile
 import unittest
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from unittest import mock
 
+import config
 import fib_trendline_backtest as fbt
 import fib_trendline_data as ftd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "research"))
+import fibtl_rebuild  # noqa: E402
 import tl_broken_alert_backtest as tlb  # noqa: E402
 
 RULE = (("at close, SL candle before break, 1R", "close", "before", 1),)
@@ -92,6 +96,87 @@ class BreakEntryDayTests(unittest.TestCase):
         four = [[58 * 86400 + 14400 * k, 212.76, 213.0, 212.0, 212.5] for k in range(12)]
         got = tlb.breaks(ftd.CRYPTO, "BCHUSD", "1d", rows, four, 400 * 86400, 0, RULE)
         self.assertEqual([(t["alert_ts"], t["plan"]["entry"]) for t in got], [(51 * 86400, 98.0)])
+
+    def test_a_break_of_the_month_just_closed_is_entered_on_the_1st(self):
+        # Five 1M breaks of November were entered on 2 Dec: with December still forming, its month was "31 days later".
+        months = [int(datetime(2022 + (8 + i) // 12, (8 + i) % 12 + 1, 1, tzinfo=ftd.IST).timestamp()) for i in range(52)]
+        rows = [[ts, *c[1:]] for ts, c in zip(months, daily_chart())]
+        days = [ist(2026, 12, d) for d in (1, 2, 3)]
+        daily = [[ts, o, o + 1, o - 1, o] for ts, o in zip(days, (98.0, 90.0, 85.0))]
+        got = tlb.breaks(ftd.NSE, "TEST.NS", "1M", rows, daily, ist(2026, 12, 3, 12), 0, RULE)
+        self.assertEqual([(t["alert_ts"], t["plan"]["entry"]) for t in got], [(ist(2026, 12, 1), 98.0)])
+
+
+def ist(*when):
+    return int(datetime(*when, tzinfo=ftd.IST).timestamp())
+
+
+def utc(*when):
+    return int(datetime(*when, tzinfo=timezone.utc).timestamp())
+
+
+def candles(*opens):
+    return [[ts, 100.0, 101.0, 99.0, 100.0] for ts in opens]
+
+
+class RebuildCoverTests(unittest.TestCase):
+    """The rebuild says up to when it has every alert, so the journal keeps the live ones after that (22 Dec 2026)."""
+
+    def test_indian_alerts_during_the_session(self):
+        base = {"4h": candles(ist(2026, 12, 21, 13, 15), ist(2026, 12, 22, 9, 15)),
+                "1d": candles(ist(2026, 12, 21), ist(2026, 12, 22)), "1w": candles(ist(2026, 12, 14), ist(2026, 12, 21)),
+                "1M": candles(ist(2026, 11, 1), ist(2026, 12, 1))}
+        evals = {"1h": candles(ist(2026, 12, 22, 9, 15), ist(2026, 12, 22, 10, 15)), "1d": base["1d"]}
+        got, now = {}, ist(2026, 12, 22, 10, 56)
+        fibtl_rebuild.cover(got, ftd.NSE, base, evals, now)
+        self.assertEqual(got, {"nse|4h": ist(2026, 12, 22, 9, 15), "nse|1d": ist(2026, 12, 22), "nse|1w": ist(2026, 12, 21),
+                               "nse|1M": ist(2026, 12, 1), **{f"nse|{tf}|br": now for tf in ("4h", "1d", "1w", "1M")}})
+
+    def test_indian_alerts_after_the_close(self):
+        base = {"4h": candles(ist(2026, 12, 22, 9, 15), ist(2026, 12, 22, 13, 15)),
+                "1d": candles(ist(2026, 12, 21), ist(2026, 12, 22)), "1w": candles(ist(2026, 12, 14), ist(2026, 12, 21))}
+        evals = {"1h": candles(ist(2026, 12, 22, 14, 15), ist(2026, 12, 22, 15, 15)), "1d": base["1d"]}
+        got, now, bell = {}, ist(2026, 12, 22, 16), ist(2026, 12, 22, 15, 30)
+        fibtl_rebuild.cover(got, ftd.NSE, base, evals, now)
+        # today's breaks enter at tomorrow's open: not in it yet
+        self.assertEqual(got, {"nse|4h": now, "nse|1d": now, "nse|1w": ist(2026, 12, 21),
+                               "nse|4h|br": bell, "nse|1d|br": bell, "nse|1w|br": bell})
+
+    def test_crypto_has_closed_candles_only(self):
+        base = {"4h": candles(utc(2026, 12, 21, 16), utc(2026, 12, 21, 20)), "1d": candles(utc(2026, 12, 21)),
+                "1w": candles(utc(2026, 12, 14)), "1M": candles(utc(2026, 11, 1), utc(2026, 12, 1))}
+        evals = {"1h": candles(utc(2026, 12, 22, 2)), "4h": base["4h"], "1d": base["1d"]}
+        got, now, day = {}, utc(2026, 12, 22, 3, 20), utc(2026, 12, 22)
+        fibtl_rebuild.cover(got, ftd.CRYPTO, base, evals, now)
+        want = {"crypto|4h": day, "crypto|1d": day, "crypto|1w": utc(2026, 12, 21), "crypto|1M": utc(2026, 12, 1),
+                "crypto|4h|br": utc(2026, 12, 22, 3), "crypto|1d|br": day, "crypto|1w|br": day, "crypto|1M|br": day}
+        self.assertEqual(got, want)
+        # a coin whose candles stop early (or are missing) does not take the others' back
+        short = [{k: c[:1] for k, c in charts.items()} for charts in (base, evals)]
+        fibtl_rebuild.cover(got, ftd.CRYPTO, *short, now)
+        fibtl_rebuild.cover(got, ftd.CRYPTO, {tf: [] for tf in base}, {}, now)
+        self.assertEqual(got, want)
+
+    def test_the_meta_file_says_it(self):
+        rows = daily_chart()
+        charts = {"TEST.NS": ({"1d": rows}, {"1h": hourly(rows, range(0, 60))})}
+        with tempfile.TemporaryDirectory() as out, \
+                mock.patch.object(fibtl_rebuild, "OUT", pathlib.Path(out)), \
+                mock.patch.object(fibtl_rebuild, "TIMEFRAMES", ["1d"]), \
+                mock.patch.object(config, "WATCHLIST", []), \
+                mock.patch.object(fbt, "nse_data", lambda symbols: charts), \
+                mock.patch.object(fbt, "TIMEFRAMES", fbt.TIMEFRAMES), \
+                mock.patch.object(fbt, "FIB_LEVELS", fbt.FIB_LEVELS), \
+                mock.patch.object(fbt, "EARLY_BAND", fbt.EARLY_BAND), \
+                mock.patch.object(fibtl_rebuild.time, "time", lambda: session(59) + 12 * 3600), \
+                mock.patch.object(sys, "argv", ["fibtl_rebuild.py", "--since", "2025-01-01"]), \
+                mock.patch("builtins.print"):
+            fibtl_rebuild.main()
+            meta = json.loads((pathlib.Path(out) / "fibtl_rebuild_meta.json").read_text(encoding="utf-8"))
+        # 1 Mar 2025, 12:00 IST: that day's candle is still forming
+        self.assertEqual((meta["cutoff"], meta["closed"], meta["tl_broken"]),
+                         ("2025-03-01T06:30:00+00:00", {"nse|1d": "2025-02-28T18:30:00+00:00",
+                                                        "nse|1d|br": "2025-03-01T06:30:00+00:00"}, 1))
 
 
 class DailyScaleTests(unittest.TestCase):
