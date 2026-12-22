@@ -770,7 +770,9 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   months later, some open for good. Now `fib_trendline_data.fill_eval_gaps` lets the chart's own candle stand in for a hole
   (a holiday row Yahoo repeats the last close on does not), used by `tl_broken_alert_backtest.breaks`. Fib / TL touches need
   a fine candle to alert at all, so theirs are unchanged. `on_daily_scale` (in `nse_data`) brings 1h candles Yahoo did not
-  adjust for a split to the daily price: BAJFINANCE was 5x until 13 Jun 2025. The live scanner uses neither.
+  adjust for a split to the daily price: BAJFINANCE was 5x until 13 Jun 2025. The live scanner uses neither. `nse_data`
+  also fills the previous session's daily row like the live scan (`fill_daily_gaps`: Yahoo leaves it out while NSE trades,
+  so a rebuild can run at any hour) and asks once more for a stock yfinance lost (the 21 Dec rebuild had no LICI 4H).
   `tests/test_history_entry_prices.py`. The journal's own NSE candles get the same rule (`tools/nse-candles.mjs` there).
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

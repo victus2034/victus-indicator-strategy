@@ -114,18 +114,44 @@ class DailyScaleTests(unittest.TestCase):
         self.assertEqual(ftd.on_daily_scale(got, rows), got)
         self.assertEqual(ftd.on_daily_scale(got, []), got)
 
+    def load(self, one_hour, daily):
+        charts = {"4h": ftd._resample_4h(one_hour), "1h": one_hour, "1d": daily, "1w": daily, "1M": daily,
+                  "5m": [], "30m": []}
+        with mock.patch.object(fbt, "_cached", lambda name, fetch: fetch()), \
+                mock.patch.object(fbt, "nse_download", lambda symbols, tf: {"BAJFINANCE.NS": charts[tf]}), \
+                mock.patch.object(fbt, "TIMEFRAMES", ["4h", "1d", "1w", "1M"]):
+            return fbt.nse_data(["BAJFINANCE.NS"])["BAJFINANCE.NS"]
+
     def test_the_history_loader_uses_it_for_the_4h_chart_too(self):
         rows = daily_chart()
         good = hourly(rows, range(0, 60))
         five = [[ts, *(x * 5 for x in c)] if ts < session(30) else [ts, *c] for ts, *c in good]
-        charts = {"4h": ftd._resample_4h(five), "1h": five, "1d": rows, "1w": rows, "1M": rows, "5m": [], "30m": []}
-        with mock.patch.object(fbt, "_cached", lambda name, fetch: fetch()), \
-                mock.patch.object(fbt, "nse_download", lambda symbols, tf: {"BAJFINANCE.NS": charts[tf]}), \
-                mock.patch.object(fbt, "TIMEFRAMES", ["4h", "1d", "1w", "1M"]):
-            base, evals = fbt.nse_data(["BAJFINANCE.NS"])["BAJFINANCE.NS"]
+        base, evals = self.load(five, rows)
         self.assertLess(max(c[2] for c in base["4h"]), 136)
         self.assertLess(max(c[2] for c in evals["1h"]), 136)
-        self.assertEqual(base["1d"], rows)
+        self.assertEqual((base["1d"], evals["1d"]), (rows, rows))
+
+    def test_a_rebuild_during_the_session_has_the_day_before(self):
+        # 22 Dec, 10:56 IST: Yahoo's daily download had no 21 Dec row, so that day's 1D alerts were gone and its
+        # weekly breaks entered a day late.
+        rows = daily_chart()
+        base, evals = self.load(hourly(rows, range(0, 60)), rows[:58] + rows[59:])
+        self.assertEqual([c[0] for c in base["1d"]], [c[0] for c in rows])
+        self.assertEqual(base["1d"][58], [session(58), 98.0, 101.0, 90.0, 95.0])
+        self.assertEqual(evals["1d"], base["1d"])
+
+    def test_a_stock_the_download_lost_is_asked_again(self):
+        asked = []
+
+        def download(symbols, tf):
+            asked.append(list(symbols))
+            return {s: [[1, 1, 1, 1, 1]] for s in symbols if s != "LICI.NS" or len(asked) > 1}
+
+        with mock.patch.object(fbt, "nse_download", download):
+            got = fbt.nse_charts(["LT.NS", "LICI.NS"], "4h")
+            self.assertEqual((sorted(got), asked), (["LICI.NS", "LT.NS"], [["LT.NS", "LICI.NS"], ["LICI.NS"]]))
+            fbt.nse_charts(["LT.NS"], "4h")
+        self.assertEqual(len(asked), 3)                          # nothing missing: asked once
 
 
 if __name__ == "__main__":

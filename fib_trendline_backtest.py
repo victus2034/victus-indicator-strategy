@@ -47,7 +47,7 @@ from config import (
 )
 from fib_trendline_data import (
     CRYPTO, IST, NSE, TF_LABEL, TF_SECONDS, TIMEFRAMES, _resample_4h, candle_is_closed, delta_candles,
-    monthly_from_daily, nse_download, on_daily_scale,
+    fill_daily_gaps, monthly_from_daily, nse_download, on_daily_scale,
 )
 from fib_trendline_scanner import MIN_BARS, fib_level_stops, fib_zones, sl_rule_for
 from trendlines import SUPPORT, build_trendlines
@@ -119,11 +119,19 @@ def crypto_data(symbol, now):
     return base, evals
 
 
+def nse_charts(symbols, tf):
+    """nse_download, asked once more for the stocks it came back without: yfinance now and then loses one
+    ("database is locked"), and the 21 Dec 2026 rebuild had no 4H alert of LICI."""
+    got = nse_download(symbols, tf)
+    missing = [s for s in symbols if s not in got]
+    return {**got, **nse_download(missing, tf)} if got and missing else got
+
+
 def nse_data(symbols):
-    base = {tf: _cached(f"n_{tf}", lambda tf=tf: nse_download(symbols, tf)) for tf in TIMEFRAMES}
+    base = {tf: _cached(f"n_{tf}", lambda tf=tf: nse_charts(symbols, tf)) for tf in TIMEFRAMES}
     # A resolution already downloaded as a base timeframe (1d) is the same
     # call - reuse it rather than downloading it twice.
-    evals = {res: base[res] if res in base else _cached(f"n_eval_{res}", lambda res=res: nse_download(symbols, res))
+    evals = {res: base[res] if res in base else _cached(f"n_eval_{res}", lambda res=res: nse_charts(symbols, res))
              for res in sorted(set(trades.EVAL_RESOLUTION[NSE].values()))}
     out = {}
     for s in symbols:
@@ -134,6 +142,10 @@ def nse_data(symbols):
             fine["1h"] = hourly
             if "4h" in charts:
                 charts["4h"] = _resample_4h(hourly)
+        # While NSE trades, Yahoo's daily download leaves the previous session out: filled like the live scan does.
+        fine["1d"] = fill_daily_gaps(fine["1d"], hourly)
+        if "1d" in charts:
+            charts["1d"] = fine["1d"]
         out[s] = charts, fine
     return out
 
