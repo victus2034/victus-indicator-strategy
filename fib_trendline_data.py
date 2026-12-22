@@ -232,6 +232,23 @@ def fill_daily_gaps(daily, hourly):
     return sorted(daily + list(days.values()), key=lambda c: c[0])
 
 
+def from_whole_session(hourly, daily):
+    """The 1h candles from their first whole session on (history only).
+
+    The download starts "700 days back" to the minute, so a rebuild made while NSE trades got only the last hours of
+    its first day, and the breaks of the day before took their entry from there: DIXON at 14,420 on 22 Jan 2025, a day
+    that opened at 15,200. Without those hours that day's own candle stands in (fill_eval_gaps). A stock's first day
+    on the exchange is kept, whenever it opened.
+    """
+    if not hourly or not daily:
+        return hourly
+    first = datetime.fromtimestamp(hourly[0][0], IST)
+    midnight = first.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+    if (first.hour, first.minute) <= (9, 15) or daily[0][0] >= midnight:
+        return hourly
+    return [c for c in hourly if c[0] >= midnight + 86400]
+
+
 def on_daily_scale(hourly, daily):
     """The 1h candles on the daily chart's price scale (history only).
 

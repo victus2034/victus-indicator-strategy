@@ -47,7 +47,7 @@ from config import (
 )
 from fib_trendline_data import (
     CRYPTO, IST, NSE, TF_LABEL, TF_SECONDS, TIMEFRAMES, _resample_4h, closed_candles, delta_candles,
-    fill_daily_gaps, monthly_from_daily, nse_download, on_daily_scale,
+    fill_daily_gaps, from_whole_session, monthly_from_daily, nse_download, on_daily_scale,
 )
 from fib_trendline_scanner import MIN_BARS, fib_level_stops, fib_zones, sl_rule_for
 from trendlines import SUPPORT, build_trendlines
@@ -137,7 +137,7 @@ def nse_data(symbols):
     for s in symbols:
         charts = {tf: base[tf].get(s, []) for tf in TIMEFRAMES}
         fine = {res: evals[res].get(s, []) for res in evals}
-        hourly = on_daily_scale(fine["1h"], fine["1d"])
+        hourly = on_daily_scale(from_whole_session(fine["1h"], fine["1d"]), fine["1d"])
         if hourly != fine["1h"]:
             fine["1h"] = hourly
             if "4h" in charts:
