@@ -756,6 +756,16 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   BTC day)").** An added strategy's BTC day miss names BTC's state and what it needed (`btc_need`: "BTC 4h sideways, it
   needs bearish (with trend for a sell)") and keeps `btc_day` / `btc_tf` on the order; when none of the bot's own setups
   wants the alert either, `builtin_why` says why (touches off, coin not in the with-trend list, fib level / off).
+  **EMA, BTC volatility, ADX + Assets (lakky, 2026-12-23: "fix this", Trendline slot 1 read "Backtest only").** Spec `ema`
+  ("with|coin|50", "against|btc|21", "ext|coin|50|20", "stack|coin", "cross|coin|9-21", "nochop|coin"), `vol` (BTC's ATR14%
+  over its 100-day average, 1.2 = skip above 1.2x), `adx` ("gt|40" skips above, "lt|20" below) and `asset` ("crypto" leaves
+  gold and silver out). `daily_filters.py` = the journal's sigEmaPass / sigVolPass / sigAdxPass on Bitunix daily candles
+  closed by the alert (1,000 days back): change both together. `custom_daily_ok` runs them after the BTC move and before
+  Max trades; the day before's candle not in = the alert waits like unknown BTC data. The order keeps what each row read
+  (`filters`). A spec key the bot does not know now refuses the list (`SPEC_KEYS`): it used to be ignored, so a strategy
+  from a newer journal would have traded without its filter. **A new row ships here first, then in the journal.**
+  Checked against the journal's own code on CoinDCX dailies of 71 coins: 579,600 verdicts, none differ.
+  `tests/test_live_daily_filters.py`.
 - **Live bot audit (weekly audit, 2026-12-13).** `coindcx_live.py`: a limit that filled and closed between two ticks
   (the order gone, no position) was booked `r=None`, so its loss reached neither `realized` nor the kill switch
   (leftover since 15 Nov). Now `round_trip` reads the exchange's fills: a fill of half its size or more = it opened
