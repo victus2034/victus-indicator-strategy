@@ -760,11 +760,14 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   ("with|coin|50", "against|btc|21", "ext|coin|50|20", "stack|coin", "cross|coin|9-21", "nochop|coin"), `vol` (BTC's ATR14%
   over its 100-day average, 1.2 = skip above 1.2x), `adx` ("gt|40" skips above, "lt|20" below) and `asset` ("crypto" leaves
   gold and silver out). `daily_filters.py` = the journal's sigEmaPass / sigVolPass / sigAdxPass on Bitunix daily candles
-  closed by the alert (1,000 days back): change both together. `custom_daily_ok` runs them after the BTC move and before
+  closed by the alert (as far back as the longest EMA needs, `days_needed`: slot 1 reads 400 days, one request per 200, so
+  an order at the daily close is not held up): change both together. `custom_daily_ok` runs them after the BTC move and before
   Max trades; the day before's candle not in = the alert waits like unknown BTC data. The order keeps what each row read
   (`filters`). A spec key the bot does not know now refuses the list (`SPEC_KEYS`): it used to be ignored, so a strategy
   from a newer journal would have traded without its filter. **A new row ships here first, then in the journal.**
-  Checked against the journal's own code on CoinDCX dailies of 71 coins: 579,600 verdicts, none differ.
+  Checked against the journal's own code on CoinDCX dailies of 71 coins: 579,600 verdicts, none differ. On every 1D crypto
+  trendline alert, the bot on Bitunix candles and the journal on CoinDCX's take the same side on 99.7% of the last 12
+  months (2,056 alerts; `research/live_filters_check.py`, part `live-filters`).
   `tests/test_live_daily_filters.py`.
 - **Live bot audit (weekly audit, 2026-12-13).** `coindcx_live.py`: a limit that filled and closed between two ticks
   (the order gone, no position) was booked `r=None`, so its loss reached neither `realized` nor the kill switch

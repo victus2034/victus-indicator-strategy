@@ -996,7 +996,7 @@ def daily_history(symbol, now):
     if _HISTORY["now"] != int(now):
         _HISTORY.update(now=int(now), rows={})
     if symbol not in _HISTORY["rows"]:
-        _HISTORY["rows"][symbol] = daily_candles(symbol, now, daily_filters.HISTORY_DAYS)
+        _HISTORY["rows"][symbol] = daily_candles(symbol, now, daily_filters.days_needed(config.COINDCX_LIVE_CUSTOM))
     return _HISTORY["rows"][symbol]
 
 

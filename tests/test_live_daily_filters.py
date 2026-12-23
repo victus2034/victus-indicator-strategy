@@ -3,6 +3,7 @@
 sigAdxPass; the expected values below were worked out by the journal's own code on the same candles."""
 import csv
 import json
+import random
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -219,11 +220,27 @@ class History(unittest.TestCase):
         def klines(pair, interval, start, end):
             calls.append((pair, interval, (end - start) // DAY))
             return days()
-        with patch.object(live.bitunix_data, "klines", klines), patch.dict(live._HISTORY, {"now": None, "rows": {}}):
+        with patch.object(live.bitunix_data, "klines", klines), patch.dict(live._HISTORY, {"now": None, "rows": {}}), using(slot1()):
             for sym in ("BTCUSD", "LINKUSD", "BTCUSD"):
                 live.daily_history(sym, NOW)
             live.daily_history("BTCUSD", NOW + 120)
-        self.assertEqual(calls, [("BTCUSDT", "1d", 1000), ("LINKUSDT", "1d", 1000), ("BTCUSDT", "1d", 1000)])
+        self.assertEqual(calls, [("BTCUSDT", "1d", 400), ("LINKUSDT", "1d", 400), ("BTCUSDT", "1d", 400)])
+
+    def test_as_many_days_as_the_strategies_need(self):
+        for rows, days_read in (((), 320), ((only(vol=1.2, adx="gt|40"),), 320), ((slot1(),), 400), ((only(ema="cross|coin|9-21"),), 320),
+                                ((only(ema="with|btc|233"),), 1000), ((slot1(), only(ema="stack|coin"), only(ema="with|coin|100")), 800)):
+            self.assertEqual(filters.days_needed(rows), days_read, rows)
+
+    def test_those_days_read_the_same_as_the_whole_history(self):
+        dice, long, close = random.Random(23), [], 100.0
+        for i in range(1000):
+            close *= 1 + dice.uniform(-0.05, 0.051)
+            long.append([i * DAY, close, close * (1 + dice.uniform(0, 0.04)), close * (1 - dice.uniform(0, 0.04)), close])
+        for check, row in ((filters.check_ema, "ext|coin|50|20"), (filters.check_volatility, 1.2), (filters.check_adx, "gt|40")):
+            of = {"ema": row} if check is filters.check_ema else {}
+            whole, needed = (check(row, "long", rows, "X") for rows in (long, long[-filters.days_needed([of]):]))
+            self.assertAlmostEqual(whole[1], needed[1], places=4, msg=row)
+            self.assertEqual(whole[0], needed[0])
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ DAY = 86400
 STACK = (9, 21, 50)
 GUPPY_FAST, GUPPY_SLOW = (3, 5, 8, 10, 12, 15), (30, 35, 40, 45, 50, 60)
 MAX_LENGTH = 300            # days: HISTORY_DAYS is long enough to settle an EMA this long
-HISTORY_DAYS = 1000         # daily candles to read behind an alert
+HISTORY_DAYS = (320, 1000)  # daily candles to read behind an alert: at least, at most
 MIN_CANDLES = 111           # before this many, no volatility ratio and no ADX (the journal's SIG_IND_MIN)
 WILDER, SWING_DAYS = 14, 100
 # rule -> what follows "rule|source" in its key
@@ -55,6 +55,14 @@ def parse_adx(key):
     if not found:
         raise ValueError(f"adx {key!r}")
     return found[1], int(found[2])
+
+
+def days_needed(specs):
+    """Days of candles that settle every row of these strategies: 8 lengths of the longest EMA (what is left of the first
+    candle is then under a millionth). A coin costs a request for every 200 days, in the minute the daily close is
+    traded, so slot 1's EMA50 reads 400 days and not the most an EMA can need."""
+    longest = max([0] + [max(parse_ema(spec["ema"])[2]) for spec in specs if spec.get("ema")])
+    return max(HISTORY_DAYS[0], min(HISTORY_DAYS[1], 8 * longest))
 
 
 def closed_by(candles, ts):

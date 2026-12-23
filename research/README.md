@@ -27,6 +27,7 @@ again. R = net of fees, per trade unless it says total. Reports are in `research
 | [#142](https://github.com/victus2034/victus-indicator-strategy/pull/142) | What funding costs | About 0.014% a trade: +87.0R becomes +85.3R on the journal's trendline setup | `funding` | `funding/` |
 | [#149](https://github.com/victus2034/victus-indicator-strategy/pull/149) | Trailing exits on trendlines: EMA20 close, EMA9 low, swing | None beats the bot's exits on breaks once the top 1% of wins is out; touches lose under every exit | `tl-trail`, `ema9-switch`, `ema9-switch-long` | `tl_trail_exit/`, `tl_ema9_switch/` |
 | [#150](https://github.com/victus2034/victus-indicator-strategy/pull/150) | The live bot's exits and Trendline slot 2 after the December losses | The bot's exits are the best of 8 (+0.130R, the others +0.05R to +0.11R). Slot 2: touches -0.108R (139), breaks +0.207R (637) | `loss-fix` | `loss_fix/` |
+| [#157](https://github.com/victus2034/victus-indicator-strategy/pull/157) | Does the live bot pick the alerts the journal's backtest picks (Trendline slot 1, with EMA, BTC volatility and ADX) | Yes: the same answer on 99.7% of 2,056 alerts in the last 12 months, 99.3% of 5,162 since May 2024. The rest sit on a limit, where Bitunix and CoinDCX candles differ a little | `live-filters` | `live_filters/` |
 
 Closed without bringing files in (the script and report stay on the PR):
 

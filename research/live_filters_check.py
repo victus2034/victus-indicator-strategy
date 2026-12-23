@@ -88,14 +88,14 @@ def picks(state_dir, folder, out):
     spec, records = live.custom_spec(SLOT1), alerts(state_dir)
     records = [r for r in records if live.custom_wants(r, spec)]
     print(f"{len(records)} 1D crypto trendline alerts, {live.demo.coin(records[0]['symbol'])} to {live.demo.coin(records[-1]['symbol'])}")
-    first, src, began = float(records[0]["sent_ts"]), Candles(folder), time.time()
-    jobs = [(s, "1d", first - daily_filters.HISTORY_DAYS * DAY) for s in sorted({r["symbol"] for r in records} | {"BTCUSD"})]
+    first, src, began, days = float(records[0]["sent_ts"]), Candles(folder), time.time(), daily_filters.days_needed([spec])
+    jobs = [(s, "1d", first - days * DAY) for s in sorted({r["symbol"] for r in records} | {"BTCUSD"})]
     jobs += [("BTCUSD", "4h", first - 30 * DAY)] + [("BTCUSD", "15m", first - 2 * DAY)]
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda j: src.load(*j), jobs))
     print(f"candles in {time.time() - began:.0f} s; none for: {src.missing or 'nothing'}")
     live.demo.fetch_candles = lambda symbol, start, end, tf="1m": src.between(symbol, tf, start, end)
-    history = lambda symbol, now: src.between(symbol, "1d", now - daily_filters.HISTORY_DAYS * DAY, now - DAY + 1)  # noqa: E731
+    history = lambda symbol, now: src.between(symbol, "1d", now - days * DAY, now - DAY + 1)  # noqa: E731
     rows = []
     for r in records:
         sent, side, symbol = int(float(r["sent_ts"])), r["plan"]["side"], r["symbol"]
@@ -122,25 +122,33 @@ def picks(state_dir, folder, out):
 def compare(picks_file, journal_file, out):
     bot, page = json.loads(Path(picks_file).read_text()), json.loads(Path(journal_file).read_text())
     have = {x["k"]: x for x in bot["rows"]}
-    pairs = [(x, have[x["k"]]) for x in page["rows"] if x["k"] in have]
-    passes = {"BTC trend 4h": lambda j, b: (j["bd"], b["bd"]), "BTC 24h move, side of 1.5%": lambda j, b: (kind(j["mv"]), kind(b["mv"])),
-              "Grade": lambda j, b: (j["g"], b["g"]), "EMA": lambda j, b: (j["ep"], bool(b["ep"])), "BTC volatility": lambda j, b: (j["vp"], bool(b["vp"])),
-              "ADX": lambda j, b: (j["ap"], bool(b["ap"])), "**Takes the alert**": lambda j, b: (j["pre"], b["pre"])}
-    lines = [f"# Live bot ({bot['source']}) against the journal's backtest (CoinDCX), Trendline slot 1", "",
-             f"{len(pairs)} alerts on both sides ({len(page['rows'])} in the journal, {len(have)} here).", "", "| Rule | Same answer | Differ |", "|---|---|---|"]
-    for name, both in passes.items():
-        bad = sum(1 for j, b in pairs if both(j, b)[0] != both(j, b)[1])
-        lines.append(f"| {name} | {(1 - bad / len(pairs)) * 100:.2f}% | {bad} |")
-    mine, theirs = sum(j["pre"] for j, _ in pairs), sum(b["pre"] for _, b in pairs)
-    lines += ["", f"The journal takes {mine}, the bot {theirs}, both {sum(j['pre'] and b['pre'] for j, b in pairs)}"
-              " (before Max trades and one trade per coin).", "", "| Reading | Median gap | 99% within | Largest |", "|---|---|---|---|"]
+    pairs = sorted(((x, have[x["k"]]) for x in page["rows"] if x["k"] in have), key=lambda p: p[0]["t"])
+    # Bitunix's 15m candles start on 31 May 2024: before that the bot's side has no BTC 24h move, which never happens live.
+    start = next(j["t"] for j, b in pairs if b["mv"] is not None)
+    pairs = [p for p in pairs if p[0]["t"] >= start]
+    year = [p for p in pairs if p[0]["t"] >= pairs[-1][0]["t"] - 365 * DAY]
+    rules = {"BTC trend 4h": lambda j, b: j["bd"] == b["bd"], "BTC 24h move": lambda j, b: kind(j["mv"]) == kind(b["mv"]),
+             "Grade": lambda j, b: j["g"] == b["g"], "EMA": lambda j, b: j["ep"] == bool(b["ep"]),
+             "BTC volatility": lambda j, b: j["vp"] == bool(b["vp"]), "ADX": lambda j, b: j["ap"] == bool(b["ap"]),
+             "**All of them: takes the alert**": lambda j, b: j["pre"] == b["pre"]}
+    share = lambda same, some: f"{sum(same(j, b) for j, b in some) / len(some) * 100:.2f}%"  # noqa: E731
+    lines = [f"# Live bot ({bot['source']} candles) against the journal's backtest (CoinDCX candles), Trendline slot 1", "",
+             "`research/live_filters_check.py`, part `live-filters`. 1D crypto trendline alerts, the bot's own filter code on one side and the"
+             " journal page's on the other. Before Max trades and one trade per coin.", "",
+             f"| Same answer | Since {pairs[0][0]['d'][:10]} ({len(pairs):,} alerts) | Last 12 months ({len(year):,}) |", "|---|---|---|"]
+    lines += [f"| {name} | {share(same, pairs)} | {share(same, year)} |" for name, same in rules.items()]
+    count = lambda some: (f"{sum(j['pre'] for j, _ in some):,} / {sum(b['pre'] for _, b in some):,} / "  # noqa: E731
+                          f"{sum(j['pre'] and b['pre'] for j, b in some):,}")
+    lines += [f"| Alerts taken: journal / bot / both | {count(pairs)} | {count(year)} |", "",
+              "| Reading | Median gap | 99% within | Largest |", "|---|---|---|---|"]
     for name, key in (("% past the coin's EMA50", "e"), ("BTC volatility, x", "v"), ("ADX", "a"), ("BTC 24h move, %", "mv")):
         gaps = sorted(abs(j[key] - b[key]) for j, b in pairs if j[key] is not None and b[key] is not None)
         lines.append(f"| {name} | {gaps[len(gaps) // 2]:.3f} | {gaps[int(len(gaps) * .99)]:.3f} | {gaps[-1]:.3f} |")
-    odd = [(j, b) for j, b in pairs if j["pre"] != b["pre"]]
-    lines += ["", f"The {min(len(odd), 40)} newest of the {len(odd)} alerts only one side takes:", "", "| Alert | Taken by | Journal: trend, move, EMA, volatility, ADX | Bot |", "|---|---|---|---|"]
+    odd = [(j, b) for j, b in year if j["pre"] != b["pre"]]
     said = lambda x: f"{x['bd']}, {fmt(x['mv'])}, {fmt(x['e'])}, {fmt(x['v'])}, {fmt(x['a'])}"  # noqa: E731
-    lines += [f"| {j['k'].split('|')[1]} {j['d']} | {'journal' if j['pre'] else 'bot'} | {said(j)} | {said(b)} |" for j, b in odd[::-1][:40]]
+    lines += ["", f"The {len(odd)} alerts of the last 12 months that only one side takes (BTC trend, BTC 24h move, EMA, volatility, ADX):", "",
+              "| Alert | Taken by | Journal | Bot |", "|---|---|---|---|"]
+    lines += [f"| {j['k'].split('|')[1]} {j['d']} | {'journal' if j['pre'] else 'bot'} | {said(j)} | {said(b)} |" for j, b in odd[::-1]]
     out.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
