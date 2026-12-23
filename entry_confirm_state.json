@@ -1967,11 +1967,11 @@
   "M&MFIN.NS|1d|long|253.445|251.05": {
     "reached_entry": true,
     "stage": 2,
-    "stopped_out": false
+    "stopped_out": true
   },
   "M&MFIN.NS|1w|long|252.155|246.35": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "MAHABANK.NS|1M|long|70.875|58.4062": {
@@ -2066,6 +2066,7 @@
   },
   "MPHASIS.NS|1d|long|2355.52|2323.5": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "MPHASIS.NS|1w|long|2296.36|2210.2": {
@@ -2109,6 +2110,7 @@
   },
   "MSUMI.NS|1M|short|42.1005|42.85": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "MSUMI.NS|1M|short|44.1895|47.0619": {
@@ -2140,6 +2142,7 @@
   },
   "MSUMI.NS|1w|short|42.1005|42.79": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "MSUMI.NS|1w|short|44.1895|45": {
@@ -2706,8 +2709,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1798003977.564639,
-  "_last_check|nse": 1798003977.564639,
+  "_last_check|crypto": 1798004252.01615,
+  "_last_check|nse": 1798004252.01615,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -4653,6 +4656,7 @@
   "_level_ready|MOTILALOFS.NS|1w|short|1157.29|1266.45": 1794196905.696003,
   "_level_ready|MPHASIS.NS|1d|long|2327.1|2231.12": 1795064211.522707,
   "_level_ready|MPHASIS.NS|1d|long|2351.75|2323.5": 1797913049.835785,
+  "_level_ready|MPHASIS.NS|1d|long|2355.52|2323.5": 1798004252.01615,
   "_level_ready|MPHASIS.NS|1d|long|2396.9|2307.9": 1794973600.547603,
   "_level_ready|MPHASIS.NS|1d|short|2339.95|2438.93": 1791517599.357562,
   "_level_ready|MPHASIS.NS|1d|short|2428.25|2461.1": 1791863502.097245,
@@ -4705,7 +4709,7 @@
   "_level_ready|MRVL/USDT:USDT|4h|short|258.433|261.017": 1790014567.180453,
   "_level_ready|MSFT/USDT:USDT|30m|long|497.07|495.733": 1789542964.512681,
   "_level_ready|MSUMI.NS|1M|short|39.8026|40.54": 1795060016.749852,
-  "_level_ready|MSUMI.NS|1M|short|42.1005|42.85": 1797911254.793713,
+  "_level_ready|MSUMI.NS|1M|short|42.1005|42.85": 1798004252.01615,
   "_level_ready|MSUMI.NS|1d|long|40.6412|40.1352": 1797925329.09723,
   "_level_ready|MSUMI.NS|1d|long|41.046|40.54": 1797997645.278105,
   "_level_ready|MSUMI.NS|1d|long|41.4085|40.9406": 1797912162.394739,
@@ -4716,7 +4720,7 @@
   "_level_ready|MSUMI.NS|1d|short|42.9515|43.44": 1797392792.553949,
   "_level_ready|MSUMI.NS|1d|short|42.9547|43.44": 1797306412.456764,
   "_level_ready|MSUMI.NS|1w|short|39.8026|40.5": 1795060016.749852,
-  "_level_ready|MSUMI.NS|1w|short|42.1005|42.79": 1797911254.793713,
+  "_level_ready|MSUMI.NS|1w|short|42.1005|42.79": 1798004252.01615,
   "_level_ready|NAM-INDIA.NS|1M|long|904.816|532.087": 1793333500.515903,
   "_level_ready|NAM-INDIA.NS|1d|long|1046.49|1038.1": 1792384311.792363,
   "_level_ready|NAM-INDIA.NS|1d|long|985.509|978": 1797911843.113254,
@@ -5981,7 +5985,7 @@
   "_ready|MOTILALOFS.NS|1M": 1794196905.696003,
   "_ready|MOTILALOFS.NS|1d": 1797485818.072613,
   "_ready|MOTILALOFS.NS|1w": 1794196905.696003,
-  "_ready|MPHASIS.NS|1d": 1797913049.835785,
+  "_ready|MPHASIS.NS|1d": 1798004252.01615,
   "_ready|MRF.NS|1M": 1791517599.357562,
   "_ready|MRF.NS|1d": 1796010421.214101,
   "_ready|MRF.NS|1w": 1796788027.533318,
@@ -5994,9 +5998,9 @@
   "_ready|MRVL/USDT:USDT|4h": 1790014567.180453,
   "_ready|MSFT/USDT:USDT|30m": 1789542964.512681,
   "_ready|MSFT/USDT:USDT|4h": 1789376756.136711,
-  "_ready|MSUMI.NS|1M": 1797911254.793713,
+  "_ready|MSUMI.NS|1M": 1798004252.01615,
   "_ready|MSUMI.NS|1d": 1797997645.278105,
-  "_ready|MSUMI.NS|1w": 1797911254.793713,
+  "_ready|MSUMI.NS|1w": 1798004252.01615,
   "_ready|NAM-INDIA.NS|1M": 1793333500.515903,
   "_ready|NAM-INDIA.NS|1d": 1797911843.113254,
   "_ready|NAM-INDIA.NS|1w": 1797227232.717284,
