@@ -168,6 +168,7 @@
   },
   "ALKEM.NS|1d|short|5315.54|5422": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "AMBER.NS|1M|short|7258.82|7440.5": {
@@ -873,6 +874,7 @@
   },
   "DEEPAKFERT.NS|1w|long|1343.29|1285.18": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "DEEPAKNTR.NS|1d|long|1560.78|1529": {
@@ -1010,10 +1012,6 @@
     "reached_entry": false,
     "stopped_out": false
   },
-  "FACT.NS|1w|long|750.98|734.95": {
-    "reached_entry": false,
-    "stopped_out": false
-  },
   "FEDERALBNK.NS|1d|long|334.708|332": {
     "reached_entry": false,
     "stage": 1,
@@ -1091,13 +1089,14 @@
     "stopped_out": false
   },
   "FORTIS.NS|1d|short|896.634|914.65": {
-    "reached_entry": false,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "FORTIS.NS|1w|short|884.658|896.45": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "FORTIS.NS|1w|short|924.593|937.7": {
     "reached_entry": false,
@@ -1336,8 +1335,8 @@
     "stopped_out": false
   },
   "HEXT.NS|1d|long|474.904|471.1": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "HFCL.NS|1M|long|159.913|129.329": {
@@ -1775,7 +1774,7 @@
   },
   "KEI.NS|1d|long|3626.79|3540.6": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "KIMS.NS|1M|long|685.28|666.7": {
@@ -2690,8 +2689,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1797998853.198362,
-  "_last_check|nse": 1797998853.198362,
+  "_last_check|crypto": 1797999119.687782,
+  "_last_check|nse": 1797999119.687782,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -2901,7 +2900,7 @@
   "_level_ready|ALKEM.NS|1d|short|5105.98|5261.66": 1793591209.526473,
   "_level_ready|ALKEM.NS|1d|short|5171.52|5261.66": 1793677604.261117,
   "_level_ready|ALKEM.NS|1d|short|5243.63|5333.76": 1793947607.792405,
-  "_level_ready|ALKEM.NS|1d|short|5315.54|5422": 1797572520.116709,
+  "_level_ready|ALKEM.NS|1d|short|5315.54|5422": 1797999119.687782,
   "_level_ready|ALKEM.NS|1w|long|5140.48|4942.23": 1794887199.104532,
   "_level_ready|ALKEM.NS|1w|short|5192.65|5582.72": 1796096794.408297,
   "_level_ready|ALKEM.NS|1w|short|5316.12|5582.72": 1794196012.334544,
@@ -3604,6 +3603,7 @@
   "_level_ready|DEEPAKFERT.NS|1d|short|1204.26|1249.41": 1794369405.866023,
   "_level_ready|DEEPAKFERT.NS|1d|short|1240.38|1282.25": 1794541608.650168,
   "_level_ready|DEEPAKFERT.NS|1d|short|1273.22|1318.37": 1794551498.998474,
+  "_level_ready|DEEPAKFERT.NS|1w|long|1343.29|1285.18": 1797999119.687782,
   "_level_ready|DEEPAKFERT.NS|1w|short|1357.38|1392.6": 1794801374.168667,
   "_level_ready|DEEPAKFERT.NS|1w|short|1416.22|1436.3": 1797498156.520423,
   "_level_ready|DEEPAKFERT.NS|1w|short|1480.94|1502": 1797232620.07181,
@@ -3817,7 +3817,7 @@
   "_level_ready|FORTIS.NS|1d|short|805.214|816.35": 1795146417.323549,
   "_level_ready|FORTIS.NS|1d|short|820.986|833": 1793867517.446432,
   "_level_ready|FORTIS.NS|1d|short|884.658|935.575": 1796874428.28391,
-  "_level_ready|FORTIS.NS|1d|short|896.634|914.65": 1797824836.876796,
+  "_level_ready|FORTIS.NS|1d|short|896.634|914.65": 1797999119.687782,
   "_level_ready|FORTIS.NS|1d|short|897.526|914.65": 1797397617.639449,
   "_level_ready|FORTIS.NS|1d|short|898.418|914.65": 1797307029.03056,
   "_level_ready|FORTIS.NS|1w|short|840.729|855.7": 1796275620.12999,
@@ -5522,7 +5522,7 @@
   "_ready|AJANTPHARM.NS|1w": 1796615229.576497,
   "_ready|AKE/USDT|30m": 1791434503.947933,
   "_ready|ALGO/USDT|30m": 1789460760.736088,
-  "_ready|ALKEM.NS|1d": 1797572520.116709,
+  "_ready|ALKEM.NS|1d": 1797999119.687782,
   "_ready|ALKEM.NS|1w": 1796096794.408297,
   "_ready|AMBER.NS|1d": 1797998853.198362,
   "_ready|ANANDRATHI.NS|1d": 1792554711.035895,
@@ -5693,7 +5693,7 @@
   "_ready|DATAPATTNS.NS|1d": 1797397945.649476,
   "_ready|DATAPATTNS.NS|1w": 1795147915.241937,
   "_ready|DEEPAKFERT.NS|1d": 1794551498.998474,
-  "_ready|DEEPAKFERT.NS|1w": 1797498156.520423,
+  "_ready|DEEPAKFERT.NS|1w": 1797999119.687782,
   "_ready|DEEPAKNTR.NS|1d": 1794973600.547603,
   "_ready|DEEPAKNTR.NS|1w": 1795580521.223337,
   "_ready|DELHIVERY.NS|1M": 1792986387.062464,
@@ -5751,7 +5751,7 @@
   "_ready|FORCEMOT.NS|1d": 1794368805.895201,
   "_ready|FORCEMOT.NS|1w": 1796701607.694319,
   "_ready|FORTIS.NS|1M": 1792727505.027921,
-  "_ready|FORTIS.NS|1d": 1797824836.876796,
+  "_ready|FORTIS.NS|1d": 1797999119.687782,
   "_ready|FORTIS.NS|1w": 1797997645.278105,
   "_ready|FSL.NS|1M": 1796269607.084117,
   "_ready|FSL.NS|1d": 1797997645.278105,
