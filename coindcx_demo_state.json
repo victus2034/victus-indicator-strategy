@@ -1,10 +1,10 @@
 {
- "balance": 746.1058,
+ "balance": 801.4173,
  "orders": {
   "fib|1000PEPEUSD|1d|-1|1793232000|0.0025036|1|L2@1797508564": {
    "best_r": 0.318246349898527,
    "capped": false,
-   "checked_until": 1798055220,
+   "checked_until": 1798055520,
    "entry": 0.003936175,
    "fill_ts": 1797637800,
    "id": "fib|1000PEPEUSD|1d|-1|1793232000|0.0025036|1|L2@1797508564",
@@ -27,10 +27,13 @@
    "tp": 0.003327330625
   },
   "fib|1000PEPEUSD|1d|-1|1793232000|0.0025036|2@1797641179": {
+   "balance_after": 801.4173,
    "best_r": 1.0223738880877276,
    "capped": false,
-   "checked_until": 1798055220,
+   "checked_until": 1798055460,
    "entry": 0.004254525,
+   "exit_ts": 1798055400,
+   "exit_why": "SL shift",
    "fill_ts": 1797666720,
    "id": "fib|1000PEPEUSD|1d|-1|1793232000|0.0025036|2@1797641179",
    "level": "L3",
@@ -38,12 +41,14 @@
    "margin": 36.45,
    "pair": "B-1000PEPE_USDT",
    "placed_ts": 1797641179,
+   "pnl": 55.3115,
    "position": 728.96,
+   "r": 0.7375,
    "risk": 75.0,
    "sent_ts": 1797641179,
    "side": "short",
    "sl": 0.0046922562499999996,
-   "status": "open",
+   "status": "won",
    "stop_pct": 10.288604485812145,
    "stop_r": 0.75,
    "stop_why": "SL shift",
@@ -541,7 +546,7 @@
   "fib|XMRUSD|1d|-1|1795651200|238.16|1|L2@1797509416": {
    "best_r": 0.5637389497259612,
    "capped": false,
-   "checked_until": 1798055220,
+   "checked_until": 1798055520,
    "entry": 369.27199999999993,
    "fill_ts": 1797539220,
    "id": "fib|XMRUSD|1d|-1|1795651200|238.16|1|L2@1797509416",
@@ -627,7 +632,7 @@
   "fib|ZECUSD|1d|-1|1796342400|593.24|2|L4@1797978428": {
    "best_r": 0.0,
    "capped": false,
-   "checked_until": 1798055220,
+   "checked_until": 1798055520,
    "entry": 850.1978,
    "id": "fib|ZECUSD|1d|-1|1796342400|593.24|2|L4@1797978428",
    "level": "L4",
