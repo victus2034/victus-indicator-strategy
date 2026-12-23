@@ -176,6 +176,7 @@
   },
   "AMBER.NS|1d|long|6310.93|6126.75": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "AMBER.NS|1d|long|6592.23|6421.44": {
@@ -257,6 +258,7 @@
   },
   "ASHOKLEY.NS|1d|long|140.84|138.58": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "ASHOKLEY.NS|1d|long|141.221|140.01": {
@@ -483,6 +485,7 @@
   },
   "BRIGADE.NS|1w|long|545.414|536.05": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "BRITANNIA.NS|1M|long|4588.95|4475": {
@@ -761,13 +764,13 @@
     "stopped_out": false
   },
   "COROMANDEL.NS|1d|long|2002.4|1969.24": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "COROMANDEL.NS|1d|long|2020.46|1991.12": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "COROMANDEL.NS|1d|long|2026.51|1995.76": {
@@ -1174,6 +1177,11 @@
     "stage": 3,
     "stopped_out": false
   },
+  "GMDCLTD.NS|1d|short|438.85|442.15": {
+    "reached_entry": true,
+    "stage": 3,
+    "stopped_out": true
+  },
   "GMRAIRPORT.NS|1M|long|89.3005|87.2": {
     "reached_entry": false,
     "stage": 1,
@@ -1329,6 +1337,7 @@
   },
   "HEXT.NS|1d|long|474.904|471.1": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "HFCL.NS|1M|long|159.913|129.329": {
@@ -1529,6 +1538,10 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "INDIGO.NS|1w|long|5211.08|5037.99": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "INDUSINDBK.NS|1d|long|961.428|946.121": {
     "reached_entry": false,
     "stopped_out": false
@@ -1670,6 +1683,7 @@
   },
   "JSWINFRA.NS|1M|long|322.018|267.356": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "JSWINFRA.NS|1d|short|338.85|345.607": {
@@ -1912,7 +1926,7 @@
   "M&MFIN.NS|1M|long|261.546|254.55": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "M&MFIN.NS|1M|long|316.683|292.104": {
     "reached_entry": true,
@@ -1921,6 +1935,7 @@
   },
   "M&MFIN.NS|1d|long|253.445|251.05": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "M&MFIN.NS|1w|long|252.155|246.35": {
@@ -2085,12 +2100,12 @@
   "MSUMI.NS|1d|long|41.4085|40.9406": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "MSUMI.NS|1d|long|41.414|40.9448": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "MSUMI.NS|1d|short|42.9418|43.44": {
     "reached_entry": false,
@@ -2232,6 +2247,7 @@
   },
   "OIL.NS|1d|long|411.956|408.75": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "OIL.NS|1d|short|429.3|433.89": {
@@ -2674,8 +2690,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1797998535.43803,
-  "_last_check|nse": 1797998535.43803,
+  "_last_check|crypto": 1797998853.198362,
+  "_last_check|nse": 1797998853.198362,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -2890,7 +2906,7 @@
   "_level_ready|ALKEM.NS|1w|short|5192.65|5582.72": 1796096794.408297,
   "_level_ready|ALKEM.NS|1w|short|5316.12|5582.72": 1794196012.334544,
   "_level_ready|ALKEM.NS|1w|short|5428.38|5485": 1794455172.242815,
-  "_level_ready|AMBER.NS|1d|long|6310.93|6126.75": 1797913624.14721,
+  "_level_ready|AMBER.NS|1d|long|6310.93|6126.75": 1797998853.198362,
   "_level_ready|AMBER.NS|1d|long|6592.23|6421.44": 1797565633.865271,
   "_level_ready|AMBER.NS|1d|short|6514.59|6781.13": 1794542792.910453,
   "_level_ready|AMBER.NS|1d|short|6727.82|6974.98": 1795146697.449561,
@@ -3259,6 +3275,7 @@
   "_level_ready|BRIGADE.NS|1d|short|569.5|584.927": 1793864200.948365,
   "_level_ready|BRIGADE.NS|1d|short|581.6|598.237": 1795491997.102085,
   "_level_ready|BRIGADE.NS|1w|long|523.568|518.95": 1793764008.797417,
+  "_level_ready|BRIGADE.NS|1w|long|545.414|536.05": 1797998853.198362,
   "_level_ready|BTCUSD|1M|long|53098|42560.6": 1796291775.50232,
   "_level_ready|BTCUSD|1M|long|65280.4|61203.4": 1794669394.4963,
   "_level_ready|BTCUSD|1M|long|76355.4|71362.9": 1793368605.402768,
@@ -3974,6 +3991,7 @@
   "_level_ready|HDBFS.NS|1d|short|568.253|598.221": 1794973600.547603,
   "_level_ready|HDFCAMC.NS|1d|long|2647.06|2618.24": 1797921423.249419,
   "_level_ready|HDFCAMC.NS|1d|long|2691.08|2664.36": 1797912162.394739,
+  "_level_ready|HEXT.NS|1d|long|474.904|471.1": 1797998853.198362,
   "_level_ready|HEXT.NS|1d|long|478.132|472": 1794819995.534577,
   "_level_ready|HEXT.NS|1d|long|478.254|472": 1794983522.045896,
   "_level_ready|HEXT.NS|1d|long|478.679|472": 1796183207.129793,
@@ -4280,7 +4298,7 @@
   "_level_ready|JSL.NS|1w|long|709.67|617.663": 1794800793.028569,
   "_level_ready|JSL.NS|1w|long|721.3|703.268": 1791517599.357562,
   "_level_ready|JSL.NS|1w|long|721.3|715": 1792556798.737244,
-  "_level_ready|JSWINFRA.NS|1M|long|322.018|267.356": 1797916342.469176,
+  "_level_ready|JSWINFRA.NS|1M|long|322.018|267.356": 1797998853.198362,
   "_level_ready|JSWINFRA.NS|1d|long|315.786|312.4": 1797307029.03056,
   "_level_ready|JSWINFRA.NS|1d|long|323.336|317.9": 1792558293.591918,
   "_level_ready|JSWINFRA.NS|1d|long|324.77|315.764": 1797220008.402165,
@@ -4509,7 +4527,7 @@
   "_level_ready|M&MFIN.NS|1M|long|261.546|254.55": 1797824836.876796,
   "_level_ready|M&MFIN.NS|1M|long|316.683|292.104": 1792037507.522088,
   "_level_ready|M&MFIN.NS|1M|long|316.683|307.835": 1791517599.357562,
-  "_level_ready|M&MFIN.NS|1d|long|253.445|251.05": 1797922324.023754,
+  "_level_ready|M&MFIN.NS|1d|long|253.445|251.05": 1797998853.198362,
   "_level_ready|M&MFIN.NS|1d|long|276.105|273.4": 1793072802.908836,
   "_level_ready|M&MFIN.NS|1d|long|277.905|275.7": 1792728706.729785,
   "_level_ready|M&MFIN.NS|1w|long|252.155|246.35": 1797923223.446004,
@@ -4830,7 +4848,7 @@
   "_level_ready|OBEROIRLTY.NS|1w|short|1979.1|2002": 1796269607.084117,
   "_level_ready|OGNUSD|1d|long|0.031879|0.0264587": 1791981396.099046,
   "_level_ready|OIL.NS|1d|long|411.763|407": 1797488787.109263,
-  "_level_ready|OIL.NS|1d|long|411.956|408.75": 1797921730.141381,
+  "_level_ready|OIL.NS|1d|long|411.956|408.75": 1797998853.198362,
   "_level_ready|OIL.NS|1d|long|420.937|417.7": 1797565633.865271,
   "_level_ready|OIL.NS|1d|long|441.389|438.05": 1792986700.301796,
   "_level_ready|OIL.NS|1d|long|443.186|438.05": 1793850405.511611,
@@ -5506,7 +5524,7 @@
   "_ready|ALGO/USDT|30m": 1789460760.736088,
   "_ready|ALKEM.NS|1d": 1797572520.116709,
   "_ready|ALKEM.NS|1w": 1796096794.408297,
-  "_ready|AMBER.NS|1d": 1797913624.14721,
+  "_ready|AMBER.NS|1d": 1797998853.198362,
   "_ready|ANANDRATHI.NS|1d": 1792554711.035895,
   "_ready|ANANTRAJ.NS|1M": 1797220008.402165,
   "_ready|ANANTRAJ.NS|1d": 1797221515.176122,
@@ -5596,7 +5614,7 @@
   "_ready|BPCL.NS|1d": 1797997645.278105,
   "_ready|BRIGADE.NS|1M": 1793764008.797417,
   "_ready|BRIGADE.NS|1d": 1797911254.793713,
-  "_ready|BRIGADE.NS|1w": 1793764008.797417,
+  "_ready|BRIGADE.NS|1w": 1797998853.198362,
   "_ready|BTCUSD|1M": 1796291775.50232,
   "_ready|BTCUSD|1d": 1796290579.643545,
   "_ready|BTCUSD|1w": 1795189596.275423,
@@ -5779,7 +5797,7 @@
   "_ready|HCLTECH.NS|1d": 1797997645.278105,
   "_ready|HDBFS.NS|1d": 1794973600.547603,
   "_ready|HDFCAMC.NS|1d": 1797921423.249419,
-  "_ready|HEXT.NS|1d": 1796183207.129793,
+  "_ready|HEXT.NS|1d": 1797998853.198362,
   "_ready|HEXT.NS|1w": 1793245588.963685,
   "_ready|HFCL.NS|1M": 1797479509.102902,
   "_ready|HFCL.NS|1d": 1794462099.308749,
@@ -5856,7 +5874,7 @@
   "_ready|JSL.NS|1M": 1797911254.793713,
   "_ready|JSL.NS|1d": 1795405599.683569,
   "_ready|JSL.NS|1w": 1795593409.332841,
-  "_ready|JSWINFRA.NS|1M": 1797916342.469176,
+  "_ready|JSWINFRA.NS|1M": 1797998853.198362,
   "_ready|JSWINFRA.NS|1d": 1797307029.03056,
   "_ready|JSWINFRA.NS|1w": 1797220008.402165,
   "_ready|JUBLFOOD.NS|1M": 1791776795.761218,
@@ -5911,7 +5929,7 @@
   "_ready|LTTS.NS|1d": 1797916607.386364,
   "_ready|LTTS.NS|1w": 1795751498.352544,
   "_ready|M&MFIN.NS|1M": 1797824836.876796,
-  "_ready|M&MFIN.NS|1d": 1797922324.023754,
+  "_ready|M&MFIN.NS|1d": 1797998853.198362,
   "_ready|M&MFIN.NS|1w": 1797923223.446004,
   "_ready|MAHABANK.NS|1M": 1793076400.727512,
   "_ready|MAHABANK.NS|1d": 1797997645.278105,
@@ -5994,7 +6012,7 @@
   "_ready|OBEROIRLTY.NS|1d": 1797913049.835785,
   "_ready|OBEROIRLTY.NS|1w": 1797911254.793713,
   "_ready|OGNUSD|1d": 1791981396.099046,
-  "_ready|OIL.NS|1d": 1797921730.141381,
+  "_ready|OIL.NS|1d": 1797998853.198362,
   "_ready|OIL.NS|1w": 1797921730.141381,
   "_ready|OLAELEC.NS|1d": 1797997645.278105,
   "_ready|OLAELEC.NS|1w": 1794457311.601108,
