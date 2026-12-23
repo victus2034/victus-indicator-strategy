@@ -14,7 +14,7 @@ import config
 import daily_filters as filters
 from tests.test_coindcx_live import DAY, NOW, FakeExchange, record, state
 from tests.test_live_custom import entry, spec, using
-from tests.test_live_fib_v210 import HOOKS
+from tests.test_live_fib_v210 import HOOKS, bars_from
 from tests.test_live_trend_tl import UP
 
 FIXTURE = Path(__file__).with_name("fixtures") / "doge_usdt_1d_bitunix_300.csv"
@@ -153,6 +153,23 @@ class Place(unittest.TestCase):
         self.assertEqual(ex.orders[0]["type"], "market_order")
         self.assertEqual(o["filters"], {"ema": 0.0, "vol": 1.0, "adx": 0.0})
         json.dumps(s)
+
+    def test_its_exits(self):
+        # BE at +1.25R (the stop goes to the entry itself), then from +2R the stop follows each +0.25R reached
+        s, ex, o = run(slot1(), link())
+        pos = {"id": "p1", "pair": o["pair"], "active_pos": 1, "avg_price": 100.1, "stop_loss_trigger": 98.0}
+        ex.pos[o["pair"]] = pos
+        live.tick(s, ex, [], NOW + 120, candles=lambda *a: [])
+        self.assertEqual((o["status"], o.get("stop_r")), ("open", None))
+        risk, t = o["entry"] - o["sl"], NOW + 180
+        for best, stop_r, why in ((1.2, None, None), (1.3, 0.0, "SL shift"), (1.9, 0.0, "SL shift"), (2.3, 2.25, "Trail TP"), (3.1, 3.0, "Trail TP")):
+            high = o["entry"] + best * risk
+            live.tick(s, ex, [], t + 120, candles=bars_from([[t, high - 0.01, high, high - 0.01, high]]))
+            t += 120
+            self.assertEqual((o["status"], o.get("stop_r"), o.get("stop_why")), ("open", stop_r, why), best)
+            if stop_r is not None:
+                self.assertAlmostEqual(ex.stops[-1][1], o["entry"] + stop_r * risk, delta=0.1)      # one price step
+        self.assertEqual(ex.exits, [])
 
     def test_too_far_past_the_ema(self):
         steep = days(step=0.01)                                             # +1% a day: 24.3% over its EMA50
