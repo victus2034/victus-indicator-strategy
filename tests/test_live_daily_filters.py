@@ -103,7 +103,7 @@ class SameAsTheJournal(unittest.TestCase):
             for a, b in ((9, 21), (12, 26), (20, 50), (21, 55), (50, 200)):
                 self.assertEqual(filters.parse_ema(f"cross|{source}|{a}-{b}"), ("cross", source, (a, b), 0))
             self.assertEqual(filters.parse_ema(f"stack|{source}")[2], (9, 21, 50))
-            self.assertEqual(len(filters.parse_ema(f"nochop|{source}")[2]), 12)
+            self.assertEqual(filters.parse_ema(f"nochop|{source}")[2], (3, 5, 8, 10, 12, 15, 30, 35, 40, 45, 50, 60))
         for level in (20, 25, 30, 35, 40):
             self.assertEqual((filters.parse_adx(f"gt|{level}"), filters.parse_adx(f"lt|{level}")), (("gt", level), ("lt", level)))
 
