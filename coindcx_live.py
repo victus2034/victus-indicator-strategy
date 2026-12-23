@@ -80,6 +80,7 @@ import requests
 import bitunix_data
 import coindcx_demo as demo
 import config
+import daily_filters
 import delta_live
 import news_calendar
 import scanner
@@ -399,12 +400,19 @@ CAP_WINDOWS = {"1h": 3600, "4h": 4 * 3600, "1d": DAY}  # the journal's Max trade
 SL_MODES = ("near", "body", "wick", "pct", "alert")
 GRADES = ("A", "B", "C")                            # the journal's trendline Grade (sigGradeOf), trendlines only
 DOWS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")  # the journal's Weekday row: the alert's IST date
+# Everything a strategy can say. One with a key not named here comes from a newer journal: it is refused, since the bot
+# would trade it without that rule (until 2026-12-23 an unknown key was passed over without a word).
+SPEC_KEYS = {"id", "name", "kind", "tf", "levels", "tl", "coins", "asset", "btc", "btcTf", "mv", "grade", "dow", "ema", "vol",
+             "adx", "cap", "capWin", "sl", "slGap", "slPct", "early", "target", "step", "gap", "shAt", "shTo", "hold", "risk"}
 
 
 def custom_spec(b):
     """One added strategy as the bot trades it (the journal's botSpecOf), or raises ValueError with why."""
     if not isinstance(b, dict):
         raise ValueError("not a strategy")
+    odd = sorted(str(k) for k in b if k not in SPEC_KEYS)
+    if odd:
+        raise ValueError(f"{', '.join(odd)[:80]}: a rule this bot does not know")
     num = lambda k, lo, hi: _num(b.get(k), k, lo, hi)  # noqa: E731
     spec = {"id": b.get("id"), "name": b.get("name"), "kind": b.get("kind")}
     if not isinstance(spec["id"], str) or not CUSTOM_ID.match(spec["id"]):
@@ -431,6 +439,17 @@ def custom_spec(b):
     if not isinstance(coins, list) or len(coins) > 200 or any(not isinstance(c, str) or not 0 < len(c) <= 20 for c in coins):
         raise ValueError("coins")
     spec["coins"] = tuple(coins)
+    spec["asset"] = b.get("asset") or ""
+    if spec["asset"] not in ("", "crypto"):             # the journal's Assets row: "crypto" leaves gold and silver out
+        raise ValueError(f"asset {spec['asset']!r}")
+    # The journal's EMA, BTC volatility and ADX rows (daily_filters, 2026-12-23); "" / 0 = off
+    spec["ema"], spec["adx"], spec["vol"] = b.get("ema") or "", b.get("adx") or "", num("vol", 0.0, 5.0)
+    if spec["ema"]:
+        daily_filters.parse_ema(spec["ema"])
+    if spec["adx"]:
+        daily_filters.parse_adx(spec["adx"])
+    if 0 < spec["vol"] < 1:
+        raise ValueError(f"vol {spec['vol']:g}")
     spec["btcTf"] = b.get("btcTf", "4h")
     if spec["btcTf"] not in ("4h", "1d"):
         raise ValueError("btcTf")
@@ -521,6 +540,8 @@ def custom_wants(record, spec):
         return False
     if spec.get("dow") and alert_dow(record.get("sent_ts")) not in spec["dow"]:
         return False
+    if spec.get("asset") == "crypto" and record.get("symbol") in config.COMMODITY_SYMBOLS:
+        return False
     return not spec["coins"] or demo.coin(str(record.get("symbol", ""))) in spec["coins"]
 
 
@@ -599,6 +620,31 @@ def custom_mv_ok(spec, side, move):
     else:
         rel = "with" if (move > 0) == (side == "long") else "against"
     return rel in spec["mv"]
+
+
+def custom_daily_ok(spec, symbol, side, sent, now, history):
+    """The journal's EMA, BTC volatility and ADX rows at an alert (daily_filters): (True, "", readings) = passes,
+    (False, why, readings) = left out, (None, why, readings) = a daily candle it needs is not in yet (Bitunix down, or
+    yesterday's not served in the first minutes after 00:00 UTC), so the filter cannot tell."""
+    readings = {}
+    for row, check in (("ema", daily_filters.check_ema), ("vol", daily_filters.check_volatility), ("adx", daily_filters.check_adx)):
+        if not spec.get(row):
+            continue
+        of_btc = row == "vol" or (row == "ema" and daily_filters.parse_ema(spec["ema"])[1] == "btc")
+        source = "BTCUSD" if of_btc else symbol
+        name = demo.coin(source)
+        try:
+            candles = daily_filters.closed_by(history(source, now), sent)
+        except Exception as error:  # noqa: BLE001 - Bitunix down: unknown, the filter does not pass
+            print(f"coindcx live: {name} daily candles unavailable: {str(error)[:120]}")
+            candles = []
+        if not daily_filters.up_to_date(candles, sent):
+            return None, f"{name} daily candles not in", readings
+        ok, value, words = check(spec[row], side, candles, name)
+        readings[row] = None if value is None else round(value, 3)
+        if not ok:
+            return False, words, readings
+    return True, "", readings
 
 
 def custom_capped(state, spec, sent):
@@ -935,10 +981,23 @@ def posted(event):
     return kinds is None or event.get("kind", "info") in kinds
 
 
-def daily_candles(symbol, now):
+def daily_candles(symbol, now, days=320):
     """Bitunix daily candles, bad rows dropped: a zero low used to make the wick stop 0 (weekly audit 2026-11-22)."""
     pair = bitunix_data.bitunix_pair(symbol)
-    return scanner.clean_candles(bitunix_data.klines(pair, "1d", int(now - 320 * DAY), int(now)))
+    return scanner.clean_candles(bitunix_data.klines(pair, "1d", int(now - days * DAY), int(now)))
+
+
+_HISTORY = {"now": None, "rows": {}}
+
+
+def daily_history(symbol, now):
+    """The long daily history the EMA, volatility and ADX rows read, once a tick for each coin (BTC's is read for
+    every alert)."""
+    if _HISTORY["now"] != int(now):
+        _HISTORY.update(now=int(now), rows={})
+    if symbol not in _HISTORY["rows"]:
+        _HISTORY["rows"][symbol] = daily_candles(symbol, now, daily_filters.days_needed(config.COINDCX_LIVE_CUSTOM))
+    return _HISTORY["rows"][symbol]
 
 
 def last_price(symbol):
@@ -1062,7 +1121,7 @@ def minute_candles(symbol, start, end):
 # ---------------------------------------------------------------- the tick
 
 def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc_move=btc_move_today, btc_at=btc_move_at,
-          btc_4h=btc_4h_candles, btc_24h=btc_move_24h):
+          btc_4h=btc_4h_candles, btc_24h=btc_move_24h, history=daily_history):
     plan, symbol = record["plan"], record["symbol"]
     side = plan["side"]
     broken = bool(record.get("broken"))
@@ -1106,16 +1165,23 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
                 unknown = unknown or moves.get("mv") is None
                 why.append(f"{spec['name']}: BTC move")
                 continue
+            ok, said, readings = custom_daily_ok(spec, symbol, side, order["sent_ts"], now, history)
+            if not ok:
+                unknown = unknown or ok is None
+                why.append(f"{spec['name']}: {said}")
+                continue
             if custom_capped(state, spec, order["sent_ts"]):
                 why.append(f"{spec['name']}: max {spec['cap']} trades a {spec['capWin']}")
                 continue
             if spec["mv"]:
                 order["btc_24h"] = None if moves.get("mv") is None else round(moves["mv"], 3)
+            if readings:
+                order["filters"] = readings         # what each row read, to hold against the journal's backtest
             return place_custom(state, ex, record, order, spec, bias.get(spec["btcTf"]), now, daily, price_now, btc_move)
         if unknown and can_wait(order, now):
             # Weekly audit 2026-12-13: BTC's candles were down (or too few), so an added strategy could not tell
             # whether it wanted the alert. It used to be skipped for good; it is asked again next tick instead.
-            print(f"coindcx live: {demo.coin(symbol)} {record.get('kind')} waits: BTC data unknown for "
+            print(f"coindcx live: {demo.coin(symbol)} {record.get('kind')} waits: BTC or daily data unknown for "
                   + "; ".join(why) + ", asked again next tick")
             return None
         custom_why = why
@@ -1873,7 +1939,7 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
 
 def tick(state, ex, records, now, **hooks):
     manage_hooks = {k: v for k, v in hooks.items() if k == "candles"}
-    place_hooks = {k: v for k, v in hooks.items() if k in ("daily", "price_now", "btc_move", "btc_at", "btc_4h", "btc_24h")}
+    place_hooks = {k: v for k, v in hooks.items() if k in ("daily", "price_now", "btc_move", "btc_at", "btc_4h", "btc_24h", "history")}
     confirm_hooks = {k: v for k, v in hooks.items() if k in ("hourly", "daily", "price_now", "btc_move")}
     try:
         positions = ex.positions()
