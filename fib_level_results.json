@@ -1943,24 +1943,32 @@
   "L2": {
    "alert_ts": 1797818399,
    "ambiguous": false,
-   "be": false,
-   "end_ts": null,
+   "be": true,
+   "end_ts": 1797984000,
    "entry": 92.37299999999999,
    "fill_ts": 1797858000,
    "filled": true,
-   "half": false,
-   "outcome": "open",
+   "half": true,
+   "outcome": "BE",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797955199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797966000,
    "entry": 88.83239999999999,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797962400,
+   "filled": true,
+   "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
+   "sl": false
   }
  },
  "fib|ABBOTINDIA.NS|1d|-1|1790620200|24650.0|2@1793180001": {
@@ -2405,7 +2413,7 @@
    "alert_ts": 1795067099,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797914700,
    "entry": 942.8800109863281,
    "fill_ts": 1795405500,
    "filled": true,
@@ -2413,7 +2421,7 @@
    "outcome": "1R",
    "r1": true,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L4": {
@@ -3079,6 +3087,146 @@
    "r2": false,
    "resolved": true,
    "sl": false
+  }
+ },
+ "fib|ADANIGREEN.NS|4h|1|1774323900|1588.9000244140625|2@1797911351": {
+  "L1": {
+   "alert_ts": null,
+   "entry": 1321.2010119628908,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  },
+  "L2": {
+   "alert_ts": null,
+   "entry": 1234.5925079345702,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1069.2490002441405,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
+ "fib|ADANIPORTS.NS|4h|1|1791431100|1968.5|2@1797911351": {
+  "L1": {
+   "alert_ts": 1794807899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1795063500,
+   "entry": 1868.71,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1796096699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796291100,
+   "entry": 1836.425,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1774.79,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
+ "fib|ADANIPOWER.NS|1d|1|1769106600|254.1999969482422|2@1797911351": {
+  "L1": {
+   "alert_ts": 1784706299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1787283900,
+   "entry": 211.32600006103516,
+   "fill_ts": 1784796300,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1788169499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1788774300,
+   "entry": 197.45500106811522,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 170.97400299072265,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
+ "fib|ADANIPOWER.NS|1w|1|1768761000|254.1999969482422|2@1797911351": {
+  "L1": {
+   "alert_ts": 1784658599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1792693800,
+   "entry": 211.32600006103516,
+   "fill_ts": 1784745000,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1788114599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1792693800,
+   "entry": 197.45500106811522,
+   "fill_ts": 1790274600,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 170.97400299072265,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
   }
  },
  "fib|ADAUSD|1d|1|1782345600|0.2825|2@1792911192": {
@@ -5468,11 +5616,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797911099,
+   "ambiguous": true,
+   "be": true,
+   "end_ts": 1797929100,
    "entry": 6310.93,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797921900,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
   }
  },
  "fib|AMBER.NS|4h|-1|1791359100|6380.0|2@1791869610": {
@@ -5999,11 +6155,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797921899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
    "entry": 2456.304033203125,
+   "fill_ts": null,
    "filled": false,
+   "half": false,
    "outcome": "open",
-   "resolved": false
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
   }
  },
  "fib|ANANTRAJ.NS|1M|1|1654021800|947.9000244140625|2@1792727613": {
@@ -6945,6 +7109,45 @@
    "sl": true
   }
  },
+ "fib|APARINDS.NS|4h|-1|1796787900|14270.0|2@1797931125": {
+  "L1": {
+   "alert_ts": 1797918299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 14911.58,
+   "fill_ts": 1797925500,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797929099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 15119.15,
+   "fill_ts": 1797929100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 15515.42,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|APARINDS.NS|4h|1|1789530300|19261.0|2@1790741090": {
   "L1": {
    "alert_ts": 1790063099,
@@ -6996,16 +7199,16 @@
   "L1": {
    "alert_ts": 1796885099,
    "ambiguous": false,
-   "be": false,
-   "end_ts": null,
+   "be": true,
+   "end_ts": 1797911100,
    "entry": 15355.28,
    "fill_ts": 1796888700,
    "filled": true,
    "half": true,
-   "outcome": "open",
+   "outcome": "BE",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L2": {
@@ -7298,11 +7501,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797914700,
    "entry": 427.3939959716797,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
+   "sl": false
   }
  },
  "fib|APOLLOTYRE.NS|4h|1|1796269500|464.6499938964844|2@1797825103": {
@@ -7337,11 +7548,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797914700,
    "entry": 427.4259979248047,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
+   "sl": false
   }
  },
  "fib|APTUSD|1d|-1|1791676800|0.7493|2@1792135136": {
@@ -7584,38 +7803,46 @@
    "alert_ts": 1797760799,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797962400,
    "entry": 0.36119199999999996,
    "fill_ts": 1797775200,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L2": {
    "alert_ts": 1797803999,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797962400,
    "entry": 0.35225999999999996,
    "fill_ts": 1797804000,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797944399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797962400,
    "entry": 0.33520799999999995,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797955200,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|ARBUSD|4h|-1|1791705600|0.16935|2@1792077864": {
@@ -7890,6 +8117,37 @@
    "filled": false,
    "outcome": "not reached",
    "resolved": true
+  }
+ },
+ "fib|ASIANPAINT.NS|1w|1|1792953000|2665.5|2@1797922746": {
+  "L1": {
+   "alert_ts": 1795717799,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1796149800,
+   "entry": 2513.044033203125,
+   "fill_ts": 1795717800,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": null,
+   "entry": 2463.7200439453127,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 2369.556064453125,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|ASTERDM.NS|1w|1|1769970600|891.2999877929688|2@1790827469": {
@@ -8287,15 +8545,15 @@
    "alert_ts": 1796701499,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 5094.25,
    "fill_ts": 1796705100,
    "filled": true,
    "half": true,
-   "outcome": "1R",
+   "outcome": "2R",
    "r1": true,
-   "r2": false,
-   "resolved": false,
+   "r2": true,
+   "resolved": true,
    "sl": false
   },
   "L2": {
@@ -9863,6 +10121,45 @@
    "resolved": true
   }
  },
+ "fib|BAJFINANCE.NS|1M|-1|1785522600|899.1500244140625|2@1797922137": {
+  "L1": {
+   "alert_ts": 1793730599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1793817000,
+   "entry": 993.4150244140625,
+   "fill_ts": 1793730600,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1793816999,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1793817000,
+   "entry": 1023.9125244140625,
+   "fill_ts": 1793817000,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1082.1350244140626,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
  "fib|BALKRISIND.NS|1w|-1|1785695400|1964.699951171875|2@1793764717": {
   "L1": {
    "alert_ts": 1793039399,
@@ -10221,6 +10518,45 @@
    "r2": true,
    "resolved": true,
    "sl": false
+  }
+ },
+ "fib|BANKBARODA.NS|1M|-1|1769884200|223.82000732421875|2@1797922746": {
+  "L1": {
+   "alert_ts": 1794162599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1795026600,
+   "entry": 258.3912048339844,
+   "fill_ts": 1794162600,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1794335399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1795026600,
+   "entry": 269.5760040283203,
+   "fill_ts": 1794335400,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 290.9288024902344,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
   }
  },
  "fib|BANKINDIA.NS|1d|-1|1792521000|123.63999938964844|2@1793167702": {
@@ -11021,6 +11357,45 @@
    "resolved": true
   }
  },
+ "fib|BEL.NS|1w|-1|1772389800|354.54998779296875|2@1797917667": {
+  "L1": {
+   "alert_ts": 1793730599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1795977000,
+   "entry": 394.97599609375,
+   "fill_ts": 1793730600,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1794421799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1795977000,
+   "entry": 408.05499877929685,
+   "fill_ts": 1795631400,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 433.02400390625,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
  "fib|BELRISE.NS|1d|-1|1790533800|194.19000244140625|2@1793852988": {
   "L1": {
    "alert_ts": 1793076299,
@@ -11717,6 +12092,84 @@
    "resolved": true
   }
  },
+ "fib|BHARATFORG.NS|1d|1|1793903400|2049.0|2@1797918235": {
+  "L1": {
+   "alert_ts": 1796791499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1923.5739916992188,
+   "fill_ts": 1796795100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1796798699,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797576300,
+   "entry": 1882.9949890136718,
+   "fill_ts": 1796960700,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1805.5259838867187,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
+ "fib|BHARATFORG.NS|4h|1|1793936700|2042.0|2@1797918892": {
+  "L1": {
+   "alert_ts": 1796795099,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797479100,
+   "entry": 1919.1579833984374,
+   "fill_ts": 1796795100,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1796802299,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797842700,
+   "entry": 1879.4149780273438,
+   "fill_ts": 1796960700,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1803.5419677734376,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|BHARTIHEXA.NS|1d|1|1737484200|2052.89990234375|2@1791517992": {
   "L1": {
    "alert_ts": 1751953499,
@@ -11989,6 +12442,84 @@
    "filled": false,
    "outcome": "not reached",
    "resolved": true
+  }
+ },
+ "fib|BHEL.NS|1d|1|1796927400|459.8999938964844|2@1797918235": {
+  "L1": {
+   "alert_ts": 1797831899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 446.77599182128904,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 442.52999114990234,
+   "fill_ts": 1797918300,
+   "filled": true,
+   "half": true,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 434.4239898681641,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
+ "fib|BHEL.NS|4h|1|1796960700|459.8999938964844|2@1797918235": {
+  "L1": {
+   "alert_ts": 1797831899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 446.94599182128906,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 442.75499114990237,
+   "fill_ts": 1797914700,
+   "filled": true,
+   "half": true,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 434.75398986816407,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|BIOCON.NS|1d|-1|1784140200|318.3999938964844|2@1796714027": {
@@ -13004,16 +13535,16 @@
    "alert_ts": 1797824699,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 559.0629919433594,
-   "fill_ts": null,
-   "filled": false,
+   "fill_ts": 1797911100,
+   "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|BRIGADE.NS|4h|-1|1792035900|515.2999877929688|2@1795148919": {
@@ -13090,16 +13621,16 @@
    "alert_ts": 1797824699,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 558.9049877929688,
-   "fill_ts": null,
-   "filled": false,
+   "fill_ts": 1797911100,
+   "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|BTCUSD|1M|1|1667260800|126192.6|2@1794623630": {
@@ -13522,31 +14053,31 @@
    "alert_ts": 1797223499,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 756.6769958496094,
    "fill_ts": 1797227100,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L2": {
    "alert_ts": 1797306299,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 748.3224945068359,
    "fill_ts": 1797309900,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L4": {
    "alert_ts": 1797392699,
@@ -13562,6 +14093,84 @@
    "r2": true,
    "resolved": true,
    "sl": false
+  }
+ },
+ "fib|CANBK.NS|1M|1|1740767400|162.88999938964844|2@1797923849": {
+  "L1": {
+   "alert_ts": 1773340199,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1777487400,
+   "entry": 134.23139907836915,
+   "fill_ts": 1773599400,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1774808999,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1776796200,
+   "entry": 124.95949897766113,
+   "fill_ts": 1774809000,
+   "filled": true,
+   "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 107.25859878540038,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
+ "fib|CANBK.NS|1w|1|1740940200|162.88999938964844|2@1797923849": {
+  "L1": {
+   "alert_ts": 1773340199,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1777487400,
+   "entry": 134.23139907836915,
+   "fill_ts": 1773599400,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1774808999,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1779042600,
+   "entry": 124.95949897766113,
+   "fill_ts": 1774809000,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 107.25859878540038,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
   }
  },
  "fib|CAPLIPOINT.NS|1M|1|1772303400|2990.0|2@1792640596": {
@@ -13999,15 +14608,15 @@
    "alert_ts": 1796063399,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797877800,
    "entry": 1146.7000244140625,
    "fill_ts": 1796927400,
    "filled": true,
    "half": true,
-   "outcome": "1R",
+   "outcome": "2R",
    "r1": true,
-   "r2": false,
-   "resolved": false,
+   "r2": true,
+   "resolved": true,
    "sl": false
   },
   "L4": {
@@ -15205,38 +15814,46 @@
    "alert_ts": 1797824699,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 244.6057974243164,
    "fill_ts": 1797824700,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L2": {
    "alert_ts": 1797824699,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 239.09149856567382,
    "fill_ts": 1797824700,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797911100,
    "entry": 228.56420074462892,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|CGCL.NS|4h|-1|1792381500|225.5500030517578|2@1793864995": {
@@ -15385,38 +16002,46 @@
    "alert_ts": 1797824699,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 244.55480621337892,
    "fill_ts": 1797824700,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L2": {
    "alert_ts": 1797824699,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 239.07900466918946,
    "fill_ts": 1797824700,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797911100,
    "entry": 228.6252017211914,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|CHALET.NS|1M|-1|1753986600|691.3499755859375|2@1796199452": {
@@ -16027,6 +16652,29 @@
    "r2": false,
    "resolved": true,
    "sl": true
+  }
+ },
+ "fib|CHOICEIN.NS|1d|-1|1797359400|378.29998779296875|2@1797911351": {
+  "L1": {
+   "alert_ts": null,
+   "entry": 386.5279919433594,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  },
+  "L2": {
+   "alert_ts": null,
+   "entry": 389.1899932861328,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 394.27199584960937,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|CHOICEIN.NS|1d|-1|1797359400|379.04998779296875|2@1797831077": {
@@ -16815,16 +17463,16 @@
    "alert_ts": 1796787899,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797918300,
    "entry": 1711.8950134277343,
    "fill_ts": 1796787900,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L4": {
    "alert_ts": null,
@@ -17158,8 +17806,8 @@
    "alert_ts": null,
    "entry": 1975.6019995117188,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|CPPLUS.NS|1d|-1|1791916200|3619.300048828125|2@1795586966": {
@@ -18375,6 +19023,53 @@
    "sl": true
   }
  },
+ "fib|CUMMINSIND.NS|4h|-1|1793778300|3903.60009765625|2@1797911351": {
+  "L1": {
+   "alert_ts": 1794368699,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1795671900,
+   "entry": 4191.886064453125,
+   "fill_ts": 1794372300,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1794455099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796024700,
+   "entry": 4285.155053710938,
+   "fill_ts": 1794455100,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1796269499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796636700,
+   "entry": 4463.214033203125,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  }
+ },
  "fib|DABUR.NS|1d|1|1793039400|402.8500061035156|2@1794196098": {
   "L1": {
    "alert_ts": 1793853899,
@@ -18419,38 +19114,46 @@
    "alert_ts": 1796010299,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797921900,
    "entry": 406.6379998779297,
    "fill_ts": 1796031900,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L2": {
    "alert_ts": 1796787899,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797921900,
    "entry": 397.91499786376954,
    "fill_ts": 1796787900,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797921900,
    "entry": 381.2619940185547,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797918300,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|DABUR.NS|4h|1|1793072700|402.0|2@1793951298": {
@@ -18512,16 +19215,16 @@
    "alert_ts": 1796787899,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797921900,
    "entry": 397.7224945068359,
    "fill_ts": 1796787900,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L4": {
    "alert_ts": null,
@@ -19775,6 +20478,45 @@
    "sl": true
   }
  },
+ "fib|DLF.NS|1M|-1|1711909800|489.3999938964844|2@1797912556": {
+  "L1": {
+   "alert_ts": 1782844199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1795113000,
+   "entry": 651.9879876708984,
+   "fill_ts": 1782930600,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1793298599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1795113000,
+   "entry": 704.5899856567382,
+   "fill_ts": 1793557800,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 805.0119818115235,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
  "fib|DOGEUSD|1d|1|1785542400|0.1059|2@1791946571": {
   "L1": {
    "alert_ts": 1790164799,
@@ -19953,6 +20695,45 @@
    "r2": false,
    "resolved": true,
    "sl": true
+  }
+ },
+ "fib|DOGEUSD|4h|-1|1796083200|0.04154|2@1797977514": {
+  "L1": {
+   "alert_ts": 1796558399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796850000,
+   "entry": 0.048091800000000004,
+   "fill_ts": 1796558400,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1796569199,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1796824800,
+   "entry": 0.0502115,
+   "fill_ts": 1796619600,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 0.054258200000000006,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|DOGEUSD|4h|-1|1796083200|0.05256|2@1796313661": {
@@ -22083,43 +22864,43 @@
    "sl": false
   }
  },
- "fib|ETHFIUSD|4h|1|1797292800|0.3942|2@1797866922": {
+ "fib|ETHFIUSD|4h|-1|1797652800|0.3426|2@1797977514": {
   "L1": {
-   "alert_ts": 1797850799,
+   "alert_ts": 1797969599,
    "ambiguous": false,
    "be": false,
    "end_ts": null,
-   "entry": 0.370298,
-   "fill_ts": 1797850800,
+   "entry": 0.360144,
+   "fill_ts": 1797973200,
    "filled": true,
-   "half": false,
-   "outcome": "open",
-   "r1": false,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
    "r2": false,
    "resolved": false,
    "sl": false
   },
   "L2": {
-   "alert_ts": 1797850799,
+   "alert_ts": 1797973199,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
-   "entry": 0.362565,
-   "fill_ts": 1797865200,
+   "end_ts": 1797987600,
+   "entry": 0.36582,
+   "fill_ts": 1797976800,
    "filled": true,
-   "half": false,
-   "outcome": "open",
-   "r1": false,
-   "r2": false,
-   "resolved": false,
+   "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
    "sl": false
   },
   "L4": {
-   "alert_ts": 1797883199,
+   "alert_ts": 1797976799,
    "ambiguous": false,
    "be": false,
    "end_ts": null,
-   "entry": 0.347802,
+   "entry": 0.376656,
    "fill_ts": null,
    "filled": false,
    "half": false,
@@ -22127,6 +22908,53 @@
    "r1": false,
    "r2": false,
    "resolved": false,
+   "sl": false
+  }
+ },
+ "fib|ETHFIUSD|4h|1|1797292800|0.3942|2@1797866922": {
+  "L1": {
+   "alert_ts": 1797850799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797951600,
+   "entry": 0.370298,
+   "fill_ts": 1797850800,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1797850799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797951600,
+   "entry": 0.362565,
+   "fill_ts": 1797865200,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": 1797883199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797930000,
+   "entry": 0.347802,
+   "fill_ts": 1797922800,
+   "filled": true,
+   "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
    "sl": false
   }
  },
@@ -23027,16 +23855,16 @@
    "alert_ts": 1796183099,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797918300,
    "entry": 356.1879919433594,
    "fill_ts": 1796183100,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L2": {
    "alert_ts": 1796269499,
@@ -23057,16 +23885,16 @@
    "alert_ts": 1797576299,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797918300,
    "entry": 335.61199584960934,
-   "fill_ts": null,
-   "filled": false,
+   "fill_ts": 1797911100,
+   "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|FEDERALBNK.NS|4h|-1|1796024700|342.1499938964844|2@1796788156": {
@@ -24336,6 +25164,53 @@
    "sl": false
   }
  },
+ "fib|FSL.NS|4h|1|1797392700|301.95001220703125|2@1797911983": {
+  "L1": {
+   "alert_ts": 1797846299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 297.59800598144534,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797846299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797918300,
+   "entry": 296.1900039672852,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 293.5020001220703,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  }
+ },
  "fib|GABRIEL.NS|1d|1|1789497000|1690.0|2@1796192073": {
   "L1": {
    "alert_ts": 1794541499,
@@ -24428,6 +25303,45 @@
    "r2": false,
    "resolved": true,
    "sl": false
+  }
+ },
+ "fib|GAIL.NS|1d|1|1792693800|203.0|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797306299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 188.61799896240234,
+   "fill_ts": 1797306300,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797392699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 183.964998626709,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 175.08199798583985,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|GESHIP.NS|1d|-1|1793212200|1408.9000244140625|2@1794810472": {
@@ -24795,16 +25709,16 @@
    "alert_ts": 1796190299,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 333.41,
    "fill_ts": 1796615100,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L2": {
    "alert_ts": 1796615099,
@@ -24825,16 +25739,16 @@
    "alert_ts": 1797846299,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 321.09,
-   "fill_ts": null,
-   "filled": false,
+   "fill_ts": 1797911100,
+   "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|GICRE.NS|4h|-1|1789717500|308.0|2@1792575215": {
@@ -26167,6 +27081,45 @@
    "resolved": true
   }
  },
+ "fib|GMRAIRPORT.NS|1M|1|1738348200|115.63999938964844|2@1797911351": {
+  "L1": {
+   "alert_ts": 1787250599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1792521000,
+   "entry": 99.35739959716797,
+   "fill_ts": 1787509800,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1788114599,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1789410600,
+   "entry": 94.08949966430664,
+   "fill_ts": 1788114600,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 84.03259979248047,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
  "fib|GODFRYPHLP.NS|1M|1|1538332200|3947.0|2@1790759980": {
   "L1": {
    "alert_ts": 1765132199,
@@ -26726,8 +27679,8 @@
    "alert_ts": null,
    "entry": 840.6029919433594,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|GODREJIND.NS|1M|-1|1782844200|890.0|2@1794558453": {
@@ -27505,11 +28458,66 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
    "entry": 839.0890161132812,
+   "fill_ts": null,
    "filled": false,
+   "half": false,
    "outcome": "open",
-   "resolved": false
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  }
+ },
+ "fib|GROWW.NS|4h|1|1797219900|247.61000061035156|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797828299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797911100,
+   "entry": 241.73819915771483,
+   "fill_ts": 1797839100,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1797839099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797911100,
+   "entry": 239.83849868774413,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797911100,
+   "entry": 236.21179779052736,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|GRSE.NS|4h|-1|1791949500|1845.0|2@1793332054": {
@@ -27625,16 +28633,16 @@
   "L2": {
    "alert_ts": 1797306299,
    "ambiguous": false,
-   "be": false,
-   "end_ts": null,
+   "be": true,
+   "end_ts": 1797911100,
    "entry": 2168.4850158691406,
    "fill_ts": 1797306300,
    "filled": true,
    "half": true,
-   "outcome": "open",
+   "outcome": "BE",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L4": {
@@ -27674,6 +28682,100 @@
    "filled": false,
    "outcome": "not reached",
    "resolved": true
+  }
+ },
+ "fib|GVT&D.NS|1d|-1|1796841000|4058.800048828125|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797306299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 4199.423999023437,
+   "fill_ts": 1797392700,
+   "filled": true,
+   "half": true,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797479099,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797497100,
+   "entry": 4244.919982910156,
+   "fill_ts": 1797479100,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797479099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797828300,
+   "entry": 4331.775952148438,
+   "fill_ts": 1797824700,
+   "filled": true,
+   "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
+   "sl": false
+  }
+ },
+ "fib|GVT&D.NS|4h|-1|1796874300|4060.39990234375|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797306299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 4199.935869140625,
+   "fill_ts": 1797479100,
+   "filled": true,
+   "half": true,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797479099,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797497100,
+   "entry": 4245.079858398438,
+   "fill_ts": 1797479100,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797479099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797828300,
+   "entry": 4331.263837890625,
+   "fill_ts": 1797824700,
+   "filled": true,
+   "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
+   "sl": false
   }
  },
  "fib|HAVELLS.NS|1d|-1|1792089000|999.2000122070312|2@1793778998": {
@@ -28552,6 +29654,233 @@
    "resolved": true
   }
  },
+ "fib|HCLTECH.NS|1d|1|1795026600|1604.800048828125|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797306299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1504.3640405273438,
+   "fill_ts": 1797392700,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797392699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1471.8700378417968,
+   "fill_ts": 1797399900,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797565499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1409.8360327148437,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  }
+ },
+ "fib|HDFCAMC.NS|1d|1|1796149800|2785.39990234375|2@1797912556": {
+  "L1": {
+   "alert_ts": 1797309899,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797839100,
+   "entry": 2714.1359521484374,
+   "fill_ts": 1797309900,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797309899,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797565500,
+   "entry": 2691.079968261719,
+   "fill_ts": 1797396300,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797479099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797921900,
+   "entry": 2647.0639990234376,
+   "fill_ts": 1797918300,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  }
+ },
+ "fib|HDFCAMC.NS|4h|1|1796183100|2778.699951171875|2@1797912556": {
+  "L1": {
+   "alert_ts": 1797309899,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797839100,
+   "entry": 2709.7819677734374,
+   "fill_ts": 1797309900,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797309899,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797565500,
+   "entry": 2687.484973144531,
+   "fill_ts": 1797396300,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797479099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797846300,
+   "entry": 2644.9179833984376,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  }
+ },
+ "fib|HDFCBANK.NS|1M|-1|1759257000|669.2000122070312|2@1797911351": {
+  "L1": {
+   "alert_ts": 1793903399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1795977000,
+   "entry": 788.6420080566406,
+   "fill_ts": 1794162600,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1795026599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1795977000,
+   "entry": 827.2850067138672,
+   "fill_ts": 1795113000,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 901.0580041503906,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
+ "fib|HDFCLIFE.NS|4h|1|1796355900|616.7000122070312|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797392699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797911100,
+   "entry": 601.1620080566406,
+   "fill_ts": 1797479100,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1797479099,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797824700,
+   "entry": 596.1350067138671,
+   "fill_ts": 1797565500,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797911100,
+   "entry": 586.5380041503906,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  }
+ },
  "fib|HEXT.NS|1d|-1|1770057000|400.20001220703125|2@1792132959": {
   "L1": {
    "alert_ts": 1779173099,
@@ -28800,6 +30129,53 @@
    "r2": false,
    "resolved": true,
    "sl": true
+  }
+ },
+ "fib|HINDALCO.NS|4h|-1|1794455100|879.4500122070312|2@1797911351": {
+  "L1": {
+   "alert_ts": 1795664699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796975100,
+   "entry": 910.4580163574219,
+   "fill_ts": 1795664700,
+   "filled": true,
+   "half": true,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1795668299,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1796197500,
+   "entry": 920.4900177001953,
+   "fill_ts": 1795682700,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1795751099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796118300,
+   "entry": 939.6420202636718,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
   }
  },
  "fib|HINDCOPPER.NS|1M|1|1743445800|760.0499877929688|2@1792395839": {
@@ -29084,6 +30460,45 @@
    "sl": false
   }
  },
+ "fib|HINDZINC.NS|1M|1|1740767400|733.0|2@1797911351": {
+  "L1": {
+   "alert_ts": 1769970599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1773858600,
+   "entry": 612.3509979248047,
+   "fill_ts": 1769970600,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1769970599,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1772994600,
+   "entry": 573.317497253418,
+   "fill_ts": 1769970600,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 498.7989959716797,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
  "fib|HONAUT.NS|1d|1|1774809000|41495.0|2@1790826856": {
   "L1": {
    "alert_ts": 1786941899,
@@ -29217,6 +30632,45 @@
    "sl": true
   }
  },
+ "fib|HSCL.NS|1d|1|1792953000|639.4000244140625|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797317099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 586.615014038086,
+   "fill_ts": 1797320700,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797410699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 569.5375106811523,
+   "fill_ts": 1797479100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 536.9350042724609,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|HSCL.NS|4h|-1|1789962300|485.3500061035156|2@1796705969": {
   "L1": {
    "alert_ts": 1793767499,
@@ -29262,6 +30716,45 @@
    "r2": false,
    "resolved": true,
    "sl": true
+  }
+ },
+ "fib|HSCL.NS|4h|1|1792986300|639.4000244140625|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797309899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 587.0230181884766,
+   "fill_ts": 1797320700,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797403499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 570.0775161743164,
+   "fill_ts": 1797479100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 537.7270123291015,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|HYPEUSD|1d|-1|1790121600|74.411|2@1793272693": {
@@ -29960,6 +31453,53 @@
    "sl": true
   }
  },
+ "fib|HYPEUSD|4h|1|1797912000|69.868|2@1797990393": {
+  "L1": {
+   "alert_ts": 1797983999,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 67.66344,
+   "fill_ts": 1797984000,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797983999,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 66.9502,
+   "fill_ts": 1797987600,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797991199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 65.58856,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  }
+ },
  "fib|ICICIGI.NS|1d|-1|1792002600|1533.0|2@1794204475": {
   "L1": {
    "alert_ts": 1793763899,
@@ -30557,31 +32097,31 @@
   "L2": {
    "alert_ts": 1797803999,
    "ambiguous": false,
-   "be": false,
-   "end_ts": null,
+   "be": true,
+   "end_ts": 1797980400,
    "entry": 1.4651,
    "fill_ts": 1797804000,
    "filled": true,
-   "half": false,
-   "outcome": "open",
+   "half": true,
+   "outcome": "BE",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L4": {
    "alert_ts": 1797854399,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797926400,
    "entry": 1.40588,
    "fill_ts": null,
    "filled": false,
    "half": false,
-   "outcome": "open",
+   "outcome": "no fill",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   }
  },
@@ -30671,20 +32211,59 @@
    "sl": false
   }
  },
+ "fib|IDFCFIRSTB.NS|1d|1|1792953000|88.98999786376953|2@1797919437": {
+  "L1": {
+   "alert_ts": 1796625899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797230700,
+   "entry": 82.37019744873047,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797392699,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797824700,
+   "entry": 80.22849731445312,
+   "fill_ts": 1797392700,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 76.13979705810547,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|IDFCFIRSTB.NS|1w|1|1774809000|89.61000061035156|2@1792640596": {
   "L1": {
    "alert_ts": 1790620199,
    "ambiguous": false,
-   "be": false,
-   "end_ts": null,
+   "be": true,
+   "end_ts": 1797877800,
    "entry": 78.88980102539062,
    "fill_ts": 1790620200,
    "filled": true,
    "half": true,
-   "outcome": "open",
+   "outcome": "BE",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L2": {
@@ -30755,6 +32334,45 @@
    "r2": false,
    "resolved": true,
    "sl": false
+  }
+ },
+ "fib|IDFCFIRSTB.NS|4h|1|1792986300|88.9800033569336|2@1797919437": {
+  "L1": {
+   "alert_ts": 1796625899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796881500,
+   "entry": 82.3806021118164,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797392699,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797824700,
+   "entry": 80.24550170898438,
+   "fill_ts": 1797392700,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 76.16940093994141,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|IFCI.NS|1w|1|1743964200|107.5|2@1790759378": {
@@ -31460,6 +33078,92 @@
    "end_ts": 1797532200,
    "entry": 1486.0880322265625,
    "fill_ts": 1797532200,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  }
+ },
+ "fib|INDIANB.NS|1d|1|1790793000|964.4500122070312|2@1797917667": {
+  "L1": {
+   "alert_ts": 1796273099,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797227100,
+   "entry": 904.0659997558594,
+   "fill_ts": 1796276700,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797392699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 884.529995727539,
+   "fill_ts": 1797839100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 847.2339880371094,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
+ "fib|INDIANB.NS|4h|1|1792986300|964.4500122070312|2@1797911351": {
+  "L1": {
+   "alert_ts": 1795589099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796017500,
+   "entry": 915.4220080566406,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1796276699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796705100,
+   "entry": 899.5600067138672,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797846299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797921900,
+   "entry": 869.2780041503906,
+   "fill_ts": 1797918300,
    "filled": true,
    "half": false,
    "outcome": "SL",
@@ -32482,8 +34186,8 @@
    "alert_ts": null,
    "entry": 470.9639959716797,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|IRCTC.NS|1d|1|1793298600|468.0|2@1793936892": {
@@ -32663,16 +34367,16 @@
    "alert_ts": 1796269499,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 121.76120361328125,
    "fill_ts": 1796273100,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L2": {
    "alert_ts": 1796960699,
@@ -32690,11 +34394,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797911100,
    "entry": 110.61880126953125,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|IREDA.NS|1w|-1|1776623400|98.77999877929688|2@1794204475": {
@@ -32889,6 +34601,45 @@
    "entry": 110.61199981689452,
    "filled": false,
    "outcome": "not reached",
+   "resolved": true
+  }
+ },
+ "fib|ITC.NS|1M|1|1583001000|508.90069580078125|2@1797912556": {
+  "L1": {
+   "alert_ts": 1767205799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1774809000,
+   "entry": 379.9413146972656,
+   "fill_ts": 1767205800,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1767637799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1774809000,
+   "entry": 338.2191619873047,
+   "fill_ts": 1767637800,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 258.5677795410156,
+   "filled": false,
+   "outcome": "no fill",
    "resolved": true
   }
  },
@@ -33318,8 +35069,8 @@
    "alert_ts": null,
    "entry": 235.95060485839844,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|JINDALSAW.NS|1d|-1|1788978600|260.6000061035156|2@1792382059": {
@@ -33453,6 +35204,84 @@
    "r2": false,
    "resolved": true,
    "sl": true
+  }
+ },
+ "fib|JINDALSTEL.NS|1d|1|1792607400|1175.5|2@1797911351": {
+  "L1": {
+   "alert_ts": 1794887099,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1796276700,
+   "entry": 1116.1019958496095,
+   "fill_ts": 1794973500,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1794991499,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1795146300,
+   "entry": 1096.884994506836,
+   "fill_ts": 1795059900,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1060.1979919433593,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
+ "fib|JINDALSTEL.NS|4h|1|1792640700|1175.199951171875|2@1797911351": {
+  "L1": {
+   "alert_ts": 1794887099,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1796276700,
+   "entry": 1116.1079760742186,
+   "fill_ts": 1794973500,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1794991499,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1795146300,
+   "entry": 1096.9899841308593,
+   "fill_ts": 1795059900,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1060.4919995117189,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|JKCEMENT.NS|1d|-1|1784658600|4676.0|2@1793857879": {
@@ -34542,6 +36371,45 @@
    "sl": true
   }
  },
+ "fib|JUBLFOOD.NS|1d|1|1796581800|439.25|2@1797914713": {
+  "L1": {
+   "alert_ts": 1797846299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 424.9869958496094,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 420.37249450683595,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 411.56299194335935,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|JUBLFOOD.NS|4h|-1|1793864700|397.6000061035156|2@1797321994": {
   "L1": {
    "alert_ts": 1796708699,
@@ -34587,6 +36455,45 @@
    "r2": false,
    "resolved": true,
    "sl": false
+  }
+ },
+ "fib|JUBLFOOD.NS|4h|1|1796615100|439.25|2@1797914713": {
+  "L1": {
+   "alert_ts": 1797846299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 425.0890020751953,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 420.507502746582,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 411.7610040283203,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|JYOTICNC.NS|1M|-1|1732991400|580.0999755859375|2@1793850487": {
@@ -36694,6 +38601,53 @@
    "sl": true
   }
  },
+ "fib|KPRMILL.NS|4h|-1|1797493500|1192.0999755859375|2@1797929982": {
+  "L1": {
+   "alert_ts": 1797914699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1215.7639672851562,
+   "fill_ts": 1797929100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797929099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1223.4199645996093,
+   "fill_ts": 1797929100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797929099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1238.0359594726563,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  }
+ },
  "fib|KPRMILL.NS|4h|1|1773287100|1328.300048828125|2@1791517992": {
   "L1": {
    "alert_ts": 1782704699,
@@ -36862,16 +38816,16 @@
    "alert_ts": 1797569099,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797911100,
    "entry": 1227.5779833984375,
-   "fill_ts": null,
-   "filled": false,
+   "fill_ts": 1797911100,
+   "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|LALPATHLAB.NS|1d|-1|1790793000|1797.800048828125|2@1793093900": {
@@ -37313,11 +39267,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797921899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
    "entry": 533.00400390625,
-   "filled": false,
+   "fill_ts": 1797932700,
+   "filled": true,
+   "half": false,
    "outcome": "open",
-   "resolved": false
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
   }
  },
  "fib|LICHSGFIN.NS|1w|1|1679855400|826.75|2@1790743772": {
@@ -37540,11 +39502,66 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797921899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
    "entry": 532.8669958496093,
-   "filled": false,
+   "fill_ts": 1797932700,
+   "filled": true,
+   "half": false,
    "outcome": "open",
-   "resolved": false
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  }
+ },
+ "fib|LICI.NS|4h|-1|1796096700|401.0|2@1797915926": {
+  "L1": {
+   "alert_ts": 1796355899,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1796615100,
+   "entry": 407.4259979248047,
+   "fill_ts": 1796359500,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1796359499,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797219900,
+   "entry": 409.50499725341797,
+   "fill_ts": 1796701500,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1796701499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796895900,
+   "entry": 413.4739959716797,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
   }
  },
  "fib|LINDEINDIA.NS|1d|1|1793298600|7099.0|2@1797410189": {
@@ -37579,11 +39596,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797918300,
    "entry": 6072.7,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797914700,
+   "filled": true,
+   "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
+   "sl": false
   }
  },
  "fib|LINDEINDIA.NS|4h|-1|1792136700|5544.0|2@1793696822": {
@@ -38314,6 +40339,92 @@
    "sl": false
   }
  },
+ "fib|LINKUSD|4h|1|1797912000|8.113|2@1797985577": {
+  "L1": {
+   "alert_ts": 1797980399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797991200,
+   "entry": 7.89574,
+   "fill_ts": 1797980400,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1797980399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797991200,
+   "entry": 7.82545,
+   "fill_ts": 1797984000,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": 1797987599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797991200,
+   "entry": 7.69126,
+   "fill_ts": 1797991200,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  }
+ },
+ "fib|LLOYDSME.NS|1w|1|1769970600|2125.0|2@1797911351": {
+  "L1": {
+   "alert_ts": 1788114599,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1792693800,
+   "entry": 1757.0860083007813,
+   "fill_ts": 1789410600,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1795544999,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796581800,
+   "entry": 1638.0550109863282,
+   "fill_ts": 1795545000,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1410.8140161132812,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
  "fib|LTCUSD|1d|1|1789516800|74.98|2@1791945253": {
   "L1": {
    "alert_ts": 1790697599,
@@ -38650,14 +40761,53 @@
    "resolved": true
   }
  },
- "fib|LTTS.NS|1M|-1|1722450600|3010.0|2@1796712170": {
+ "fib|LTM.NS|1M|1|1583001000|7588.7998046875|2@1797911351": {
   "L1": {
-   "alert_ts": 1792520999,
+   "alert_ts": 1650306599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1653417000,
+   "entry": 5420.0078710937505,
+   "fill_ts": 1650306600,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1650997799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1653417000,
+   "entry": 4718.339892578126,
+   "fill_ts": 1650997800,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 3378.7919335937495,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
+ "fib|LTM.NS|1d|1|1791311400|4603.5|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797227099,
    "ambiguous": false,
    "be": false,
    "end_ts": null,
-   "entry": 4026.6,
-   "fill_ts": 1792521000,
+   "entry": 4366.214033203125,
+   "fill_ts": 1797392700,
    "filled": true,
    "half": false,
    "outcome": "open",
@@ -38667,12 +40817,12 @@
    "sl": false
   },
   "L2": {
-   "alert_ts": 1793557799,
+   "alert_ts": 1797403499,
    "ambiguous": false,
    "be": false,
    "end_ts": null,
-   "entry": 4355.5,
-   "fill_ts": 1795977000,
+   "entry": 4289.445043945312,
+   "fill_ts": 1797410700,
    "filled": true,
    "half": false,
    "outcome": "open",
@@ -38680,6 +40830,139 @@
    "r2": false,
    "resolved": false,
    "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797565499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 4142.886064453125,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  }
+ },
+ "fib|LTM.NS|1w|1|1584297000|7588.7998046875|2@1797911351": {
+  "L1": {
+   "alert_ts": 1650306599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1653417000,
+   "entry": 5420.0078710937505,
+   "fill_ts": 1650306600,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1650997799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1653417000,
+   "entry": 4718.339892578126,
+   "fill_ts": 1650997800,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 3378.7919335937495,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
+ "fib|LTM.NS|4h|1|1791359100|4603.5|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797227099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 4367.165966796875,
+   "fill_ts": 1797392700,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797403499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 4290.7049560546875,
+   "fill_ts": 1797410700,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797565499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797932700,
+   "entry": 4144.733935546875,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  }
+ },
+ "fib|LTTS.NS|1M|-1|1722450600|3010.0|2@1796712170": {
+  "L1": {
+   "alert_ts": 1792520999,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797877800,
+   "entry": 4026.6,
+   "fill_ts": 1792521000,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1793557799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797877800,
+   "entry": 4355.5,
+   "fill_ts": 1795977000,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
   },
   "L4": {
    "alert_ts": null,
@@ -38956,21 +41239,12 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
-   "entry": 84.59859695434571,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
-  }
- },
- "fib|MAHABANK.NS|1w|1|1792953000|107.55999755859375|2@1797825103": {
-  "L1": {
-   "alert_ts": 1797359399,
+   "alert_ts": 1797914699,
    "ambiguous": false,
    "be": false,
    "end_ts": null,
-   "entry": 95.73139724731445,
-   "fill_ts": 1797359400,
+   "entry": 84.59859695434571,
+   "fill_ts": 1797929100,
    "filled": true,
    "half": false,
    "outcome": "open",
@@ -38978,6 +41252,23 @@
    "r2": false,
    "resolved": false,
    "sl": false
+  }
+ },
+ "fib|MAHABANK.NS|1w|1|1792953000|107.55999755859375|2@1797825103": {
+  "L1": {
+   "alert_ts": 1797359399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797877800,
+   "entry": 95.73139724731445,
+   "fill_ts": 1797359400,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
   },
   "L2": {
    "alert_ts": 1797359399,
@@ -39214,11 +41505,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797918299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
    "entry": 84.53859756469727,
-   "filled": false,
+   "fill_ts": 1797929100,
+   "filled": true,
+   "half": false,
    "outcome": "open",
-   "resolved": false
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
   }
  },
  "fib|MANAPPURAM.NS|1M|1|1727721000|381.54998779296875|2@1797321994": {
@@ -39359,15 +41658,15 @@
    "alert_ts": 1793644199,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797791400,
    "entry": 308.48799987792967,
    "fill_ts": 1793730600,
    "filled": true,
    "half": true,
-   "outcome": "1R",
+   "outcome": "2R",
    "r1": true,
-   "r2": false,
-   "resolved": false,
+   "r2": true,
+   "resolved": true,
    "sl": false
   },
   "L2": {
@@ -39737,6 +42036,45 @@
    "resolved": true
   }
  },
+ "fib|MEDANTA.NS|1d|1|1796322600|1620.0|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797824699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1547.92,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1524.6,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": true,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1480.08,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|MEDANTA.NS|1w|1|1774809000|1544.0|2@1792554808": {
   "L1": {
    "alert_ts": 1790706599,
@@ -39771,6 +42109,45 @@
   "L4": {
    "alert_ts": null,
    "entry": 1155.92,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
+ "fib|MEDANTA.NS|4h|1|1796024700|1619.5|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797824699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1548.1,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1525.0,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": true,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1480.9,
    "filled": false,
    "outcome": "open",
    "resolved": false
@@ -41318,6 +43695,53 @@
    "resolved": false
   }
  },
+ "fib|MSUMI.NS|1d|1|1796927400|43.06999969482422|2@1797912556": {
+  "L1": {
+   "alert_ts": 1797479099,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797569100,
+   "entry": 41.818799591064455,
+   "fill_ts": 1797479100,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797486299,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797918300,
+   "entry": 41.41399955749512,
+   "fill_ts": 1797911100,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797921899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 40.6411994934082,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  }
+ },
  "fib|MSUMI.NS|1w|-1|1767551400|32.70000076293945|2@1795162096": {
   "L1": {
    "alert_ts": 1793557799,
@@ -41352,6 +43776,45 @@
   "L4": {
    "alert_ts": null,
    "entry": 46.48740036010742,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
+ "fib|MUTHOOTFIN.NS|1M|1|1677609000|4149.5|2@1797912556": {
+  "L1": {
+   "alert_ts": 1774204199,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1780857000,
+   "entry": 3048.495,
+   "fill_ts": 1774204200,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1785695399,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1790793000,
+   "entry": 2692.2875000000004,
+   "fill_ts": 1785695400,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 2012.255,
    "filled": false,
    "outcome": "no fill",
    "resolved": true
@@ -41554,7 +44017,7 @@
    "entry": 1012.0390002441407,
    "fill_ts": 1796787900,
    "filled": true,
-   "half": false,
+   "half": true,
    "outcome": "open",
    "r1": false,
    "r2": false,
@@ -42646,6 +45109,53 @@
    "r2": false,
    "resolved": true,
    "sl": true
+  }
+ },
+ "fib|NEARUSD|4h|-1|1797652800|2.03|2@1797975757": {
+  "L1": {
+   "alert_ts": 1797969599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 2.1775599999999997,
+   "fill_ts": 1797969600,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797973199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 2.2253,
+   "fill_ts": 1797973200,
+   "filled": true,
+   "half": true,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797976799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 2.31644,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
   }
  },
  "fib|NEARUSD|4h|1|1791475200|6.019|2@1791890964": {
@@ -43784,9 +46294,9 @@
    "entry": 225.3731982421875,
    "fill_ts": 1797583500,
    "filled": true,
-   "half": false,
-   "outcome": "open",
-   "r1": false,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
    "r2": false,
    "resolved": false,
    "sl": false
@@ -43795,11 +46305,50 @@
    "alert_ts": 1797583499,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797914700,
    "entry": 228.7259994506836,
    "fill_ts": 1797583500,
    "filled": true,
    "half": true,
+   "outcome": "2R",
+   "r1": true,
+   "r2": true,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 235.1268017578125,
+   "filled": false,
+   "outcome": "not reached",
+   "resolved": true
+  }
+ },
+ "fib|NLCINDIA.NS|4h|-1|1797579900|212.75|2@1797930526": {
+  "L1": {
+   "alert_ts": 1797918299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 219.04,
+   "fill_ts": 1797921900,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797925499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 221.075,
+   "fill_ts": 1797929100,
+   "filled": true,
+   "half": false,
    "outcome": "open",
    "r1": false,
    "r2": false,
@@ -43808,7 +46357,7 @@
   },
   "L4": {
    "alert_ts": null,
-   "entry": 235.1268017578125,
+   "entry": 224.96,
    "filled": false,
    "outcome": "open",
    "resolved": false
@@ -44659,6 +47208,45 @@
    "sl": true
   }
  },
+ "fib|OBEROIRLTY.NS|1d|1|1792953000|2002.300048828125|2@1797912556": {
+  "L1": {
+   "alert_ts": 1796355899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796960700,
+   "entry": 1854.9780322265624,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797824699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1807.3150268554687,
+   "fill_ts": 1797824700,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1716.3220166015626,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|OBEROIRLTY.NS|1w|-1|1783276200|1569.0|2@1793850487": {
   "L1": {
    "alert_ts": 1793730599,
@@ -44762,11 +47350,19 @@
    "sl": false
   },
   "L2": {
-   "alert_ts": null,
+   "alert_ts": 1797791399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
    "entry": 1807.3150268554687,
-   "filled": false,
+   "fill_ts": 1797791400,
+   "filled": true,
+   "half": false,
    "outcome": "open",
-   "resolved": false
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
   },
   "L4": {
    "alert_ts": null,
@@ -44868,6 +47464,45 @@
    "r2": false,
    "resolved": true,
    "sl": true
+  }
+ },
+ "fib|OBEROIRLTY.NS|4h|1|1792986300|2001.0|2@1797912556": {
+  "L1": {
+   "alert_ts": 1796355899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796723100,
+   "entry": 1854.12,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797824699,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1806.6,
+   "fill_ts": 1797824700,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1715.88,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|OGNUSD|1d|1|1782864000|0.05356|2@1791980830": {
@@ -45059,9 +47694,9 @@
    "entry": 425.34000610351563,
    "fill_ts": 1797565500,
    "filled": true,
-   "half": false,
-   "outcome": "open",
-   "r1": false,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
    "r2": false,
    "resolved": false,
    "sl": false
@@ -45075,8 +47710,8 @@
    "fill_ts": 1797583500,
    "filled": true,
    "half": true,
-   "outcome": "open",
-   "r1": false,
+   "outcome": "1R",
+   "r1": true,
    "r2": false,
    "resolved": false,
    "sl": false
@@ -45223,9 +47858,9 @@
    "entry": 425.34000610351563,
    "fill_ts": 1797565500,
    "filled": true,
-   "half": false,
-   "outcome": "open",
-   "r1": false,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
    "r2": false,
    "resolved": false,
    "sl": false
@@ -45239,8 +47874,8 @@
    "fill_ts": 1797583500,
    "filled": true,
    "half": true,
-   "outcome": "open",
-   "r1": false,
+   "outcome": "1R",
+   "r1": true,
    "r2": false,
    "resolved": false,
    "sl": false
@@ -47342,6 +49977,84 @@
    "sl": false
   }
  },
+ "fib|PFC.NS|1M|1|1654021800|580.0|2@1797911983": {
+  "L1": {
+   "alert_ts": 1736447399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1790101800,
+   "entry": 409.2112001037598,
+   "fill_ts": 1736447400,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1764613799,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1787769000,
+   "entry": 353.9560001373291,
+   "fill_ts": 1764700200,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 248.468800201416,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
+ "fib|PFC.NS|1w|1|1665945000|580.0|2@1797911351": {
+  "L1": {
+   "alert_ts": 1736447399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1749493800,
+   "entry": 410.23120010375976,
+   "fill_ts": 1736447400,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1739730599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1742927400,
+   "entry": 355.30600013732914,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 250.44880020141602,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
+  }
+ },
  "fib|PFIZER.NS|4h|-1|1791877500|3589.5|2@1793954423": {
   "L1": {
    "alert_ts": 1793159099,
@@ -47692,6 +50405,53 @@
    "filled": false,
    "outcome": "not reached",
    "resolved": true
+  }
+ },
+ "fib|PIDILITIND.NS|4h|1|1796615100|1652.9000244140625|2@1797911351": {
+  "L1": {
+   "alert_ts": 1797479099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797929100,
+   "entry": 1612.1680078125,
+   "fill_ts": 1797479100,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
+  },
+  "L2": {
+   "alert_ts": 1797479099,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1797565500,
+   "entry": 1598.9900024414062,
+   "fill_ts": 1797479100,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797565499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797929100,
+   "entry": 1573.8319921875,
+   "fill_ts": 1797918300,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|PINELABS.NS|1d|-1|1776796200|134.72999572753906|2@1791345579": {
@@ -48091,6 +50851,45 @@
    "r2": false,
    "resolved": true,
    "sl": true
+  }
+ },
+ "fib|PNB.NS|1M|-1|1506796200|26.299999237060547|2@1797911351": {
+  "L1": {
+   "alert_ts": 1703701799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1757529000,
+   "entry": 96.0509984588623,
+   "fill_ts": 1703701800,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1706725799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1760466600,
+   "entry": 118.61749820709228,
+   "fill_ts": 1706725800,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 161.69899772644044,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
   }
  },
  "fib|PNBHOUSING.NS|1d|-1|1793212200|1052.699951171875|2@1794204475": {
@@ -48615,6 +51414,45 @@
    "r2": false,
    "resolved": true,
    "sl": true
+  }
+ },
+ "fib|POLYCAB.NS|1M|1|1738348200|10126.0|2@1797912556": {
+  "L1": {
+   "alert_ts": 1788460199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 8231.86,
+   "fill_ts": 1788719400,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1792607399,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1794940200,
+   "entry": 7619.05,
+   "fill_ts": 1792607400,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 6449.139999999999,
+   "filled": false,
+   "outcome": "no fill",
+   "resolved": true
   }
  },
  "fib|POLYMED.NS|1d|-1|1788287400|1401.5|2@1793855422": {
@@ -49540,6 +52378,45 @@
    "resolved": true
   }
  },
+ "fib|PRESTIGE.NS|1d|1|1792693800|1891.9000244140625|2@1797912556": {
+  "L1": {
+   "alert_ts": 1796355899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796960700,
+   "entry": 1712.2780078125,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797576299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1654.1650024414062,
+   "fill_ts": 1797583500,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1543.2219921875,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|PRESTIGE.NS|1w|1|1774809000|1741.5|2@1792640596": {
   "L1": {
    "alert_ts": 1788287399,
@@ -49757,6 +52634,45 @@
    "r2": true,
    "resolved": true,
    "sl": false
+  }
+ },
+ "fib|PRESTIGE.NS|4h|1|1792727100|1891.9000244140625|2@1797912556": {
+  "L1": {
+   "alert_ts": 1796355899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796723100,
+   "entry": 1712.8219995117188,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797576299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1654.884991455078,
+   "fill_ts": 1797583500,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1544.2779760742187,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|PTCIL.NS|1d|-1|1796581800|22380.0|2@1797306467": {
@@ -51448,11 +54364,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797877799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
    "entry": 1578.7920166015624,
-   "filled": false,
+   "fill_ts": 1797877800,
+   "filled": true,
+   "half": false,
    "outcome": "open",
-   "resolved": false
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
   }
  },
  "fib|RRKABEL.NS|1d|1|1789497000|2806.800048828125|2@1792050183": {
@@ -51871,9 +54795,9 @@
    "entry": 184.1466033935547,
    "fill_ts": 1797489900,
    "filled": true,
-   "half": false,
-   "outcome": "open",
-   "r1": false,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
    "r2": false,
    "resolved": false,
    "sl": false
@@ -51897,16 +54821,94 @@
    "alert_ts": 1797565499,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797932700,
    "entry": 189.26340026855468,
    "fill_ts": null,
    "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  }
+ },
+ "fib|SBILIFE.NS|1d|1|1792693800|1915.5|2@1797914162": {
+  "L1": {
+   "alert_ts": 1796269499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 1810.8479833984375,
+   "fill_ts": 1796618700,
+   "filled": true,
    "half": false,
    "outcome": "open",
    "r1": false,
    "r2": false,
    "resolved": false,
    "sl": false
+  },
+  "L2": {
+   "alert_ts": 1796787899,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1796960700,
+   "entry": 1776.9899780273438,
+   "fill_ts": 1796787900,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1712.3519677734375,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
+ "fib|SBILIFE.NS|4h|1|1792741500|1915.5|2@1797913579": {
+  "L1": {
+   "alert_ts": 1796269499,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797929100,
+   "entry": 1811.29,
+   "fill_ts": 1796618700,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1796787899,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1796960700,
+   "entry": 1777.575,
+   "fill_ts": 1796787900,
+   "filled": true,
+   "half": true,
+   "outcome": "BE",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 1713.21,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|SLVONUSD|4h|-1|1791187200|53.06|2@1791513200": {
@@ -54437,6 +57439,45 @@
    "resolved": true
   }
  },
+ "fib|TRXUSD|4h|-1|1795449600|0.25368|2@1797986499": {
+  "L1": {
+   "alert_ts": 1796828399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1796900400,
+   "entry": 0.2736652,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797238799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797310800,
+   "entry": 0.280131,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 0.29247480000000003,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|TSLAXUSD|1d|-1|1782950400|294.35|2@1790949898": {
   "L1": {
    "alert_ts": 1786636799,
@@ -55373,15 +58414,15 @@
    "alert_ts": 1797620399,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1797912000,
    "entry": 4.2421,
    "fill_ts": 1797620400,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "timeout",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L4": {
@@ -57748,6 +60789,53 @@
    "sl": false
   }
  },
+ "fib|ZECUSD|1d|-1|1796342400|593.24|2@1797977085": {
+  "L1": {
+   "alert_ts": 1797969599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 725.6122,
+   "fill_ts": 1797969600,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797969599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 768.4385,
+   "fill_ts": 1797969600,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1797969599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 850.1978,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  }
+ },
  "fib|ZECUSD|1w|1|1769990400|1698.46|2@1794545005": {
   "L1": {
    "alert_ts": 1791417599,
@@ -58779,6 +61867,45 @@
    "r2": false,
    "resolved": true,
    "sl": true
+  }
+ },
+ "fib|ZROUSD|4h|-1|1797667200|0.6104|2@1797978428": {
+  "L1": {
+   "alert_ts": 1797973199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 0.6593600000000001,
+   "fill_ts": 1797973200,
+   "filled": true,
+   "half": true,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797976799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 0.6752,
+   "fill_ts": 1797976800,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 0.70544,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|ZROUSD|4h|1|1797292800|0.7544|2@1797841493": {
