@@ -300,8 +300,10 @@ jobs:
           cache: pip
       - run: pip install --prefer-binary -r requirements.txt
       - name: Restore runtime state
+        id: restore
         run: bash .github/scripts/restore_runtime_state.sh fib_trendline_alert_records.jsonl fib_trendline_results.json fib_trendline_state.json
       - name: Clean
+        id: clean
         run: |
           set -o pipefail
           if [ "$APPLY" = "true" ]; then
@@ -310,7 +312,7 @@ jobs:
             python research/split_scale_check.py --state .
           fi
       - name: Persist runtime state
-        if: ${{ env.APPLY == 'true' }}
+        if: ${{ always() && steps.restore.outcome == 'success' && steps.clean.outcome == 'success' && env.APPLY == 'true' }}
         run: |
           bash .github/scripts/persist_runtime_state.sh \
             fib_trendline_alert_records.jsonl fib_trendline_results.json fib_trendline_state.json
