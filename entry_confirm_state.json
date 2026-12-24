@@ -136,8 +136,8 @@
     "stopped_out": false
   },
   "AIIL.NS|1M|long|500.57|314.115": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "AIIL.NS|1w|long|499.926|495.1": {
@@ -533,12 +533,13 @@
   },
   "CAPLIPOINT.NS|1d|long|1967.56|1950": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "CARBORUNIV.NS|1M|long|1187.12|1023.61": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "CARBORUNIV.NS|1M|short|1111.22|1178.2": {
     "reached_entry": false,
@@ -902,7 +903,7 @@
   },
   "EMMVEE.NS|1d|long|234.48|231.95": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "ENDURANCE.NS|1M|long|2152.67|2114.03": {
@@ -1215,6 +1216,7 @@
   },
   "GRSE.NS|1d|long|2164.2|2141.2": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "GRSE.NS|1d|short|2243.02|2304": {
@@ -1263,6 +1265,7 @@
   },
   "HCLTECH.NS|1d|long|1409.84|1369.22": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "HCLTECH.NS|1d|long|1418.91|1392.3": {
@@ -1984,7 +1987,7 @@
   },
   "MPHASIS.NS|1d|long|2355.52|2323.5": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "MRF.NS|1M|short|136974|140985": {
@@ -2275,7 +2278,7 @@
   },
   "PERSISTENT.NS|1d|long|6177.94|6120": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "PERSISTENT.NS|1w|short|6419.85|6551": {
@@ -2608,8 +2611,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1798084952.769505,
-  "_last_check|nse": 1798084952.769505,
+  "_last_check|crypto": 1798085249.160524,
+  "_last_check|nse": 1798085249.160524,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3248,7 +3251,7 @@
   "_level_ready|CAMS.NS|1w|short|765.089|778.18": 1797306412.456764,
   "_level_ready|CAPLIPOINT.NS|1M|long|2006.8|1801.96": 1797911254.793713,
   "_level_ready|CAPLIPOINT.NS|1M|long|2170.67|1965.83": 1792641104.661578,
-  "_level_ready|CAPLIPOINT.NS|1d|long|1967.56|1950": 1797997645.278105,
+  "_level_ready|CAPLIPOINT.NS|1d|long|1967.56|1950": 1798085249.160524,
   "_level_ready|CAPLIPOINT.NS|1d|long|2558|2519.63": 1791517599.357562,
   "_level_ready|CAPLIPOINT.NS|1d|short|2452.89|2564.79": 1793852212.98242,
   "_level_ready|CAPLIPOINT.NS|1d|short|2542.41|2646.17": 1794455172.242815,
@@ -3885,7 +3888,7 @@
   "_level_ready|GRASIM.NS|1d|long|3054.14|3001.76": 1797920798.358608,
   "_level_ready|GRASIM.NS|1d|long|3071.47|3014.7": 1798084358.361825,
   "_level_ready|GRSE.NS|1d|long|2138.76|2042.5": 1797580955.062112,
-  "_level_ready|GRSE.NS|1d|long|2164.2|2141.2": 1797997645.278105,
+  "_level_ready|GRSE.NS|1d|long|2164.2|2141.2": 1798085249.160524,
   "_level_ready|GRSE.NS|1d|short|2188.97|2209.9": 1796011336.016967,
   "_level_ready|GRSE.NS|1d|short|2287.65|2316": 1796875327.268494,
   "_level_ready|GRSE.NS|1w|long|2017.26|1966.83": 1791517890.620179,
@@ -5580,7 +5583,7 @@
   "_ready|CAMS.NS|1w": 1797306412.456764,
   "_ready|CAP/USDT|30m": 1789361459.428611,
   "_ready|CAPLIPOINT.NS|1M": 1797911254.793713,
-  "_ready|CAPLIPOINT.NS|1d": 1797997645.278105,
+  "_ready|CAPLIPOINT.NS|1d": 1798085249.160524,
   "_ready|CAPLIPOINT.NS|1w": 1797911254.793713,
   "_ready|CAPUSD|1d": 1791990399.414519,
   "_ready|CARBORUNIV.NS|1M": 1797314229.277313,
@@ -5740,7 +5743,7 @@
   "_ready|GODREJPROP.NS|1w": 1792734683.84565,
   "_ready|GRANULES.NS|1d": 1797914247.37367,
   "_ready|GRASIM.NS|1d": 1798084358.361825,
-  "_ready|GRSE.NS|1d": 1797997645.278105,
+  "_ready|GRSE.NS|1d": 1798085249.160524,
   "_ready|GRSE.NS|1w": 1795578414.769854,
   "_ready|GWEI/USDT|30m": 1789391158.458368,
   "_ready|HAVELLS.NS|1d": 1797824836.876796,
