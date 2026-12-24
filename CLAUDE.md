@@ -793,7 +793,7 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   months later, some open for good. Now `fib_trendline_data.fill_eval_gaps` lets the chart's own candle stand in for a hole
   (a holiday row Yahoo repeats the last close on does not), used by `tl_broken_alert_backtest.breaks`. Fib / TL touches need
   a fine candle to alert at all, so theirs are unchanged. `on_daily_scale` (in `nse_data`) brings 1h candles Yahoo did not
-  adjust for a split to the daily price: BAJFINANCE was 5x until 13 Jun 2025. The live scanner uses none of these. `nse_data`
+  adjust for a split to the daily price: BAJFINANCE was 5x until 13 Jun 2025. The live scanner uses only `on_daily_scale` of these (since 2026-12-24). `nse_data`
   also fills the previous session's daily row like the live scan (`fill_daily_gaps`: Yahoo leaves it out while NSE trades,
   so a rebuild can run at any hour) and asks once more for a stock yfinance lost (the 21 Dec rebuild had no LICI 4H).
   The 1h download starts "700 days back" to the minute: `from_whole_session` leaves out a first session it cut, or a
@@ -808,6 +808,12 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   `nse-rank`): 65 of the 300 scanned stocks changed. `load_watchlist` names unranked index stocks in the run log and
   `tests/test_nse_watchlist.py` fails on a short list. After a re-rank copy the order into the journal's `NSE_CAP_RANK`,
   then run `fibtl-rebuild-apply` + `fibtl-rebuild-2025-apply` and trading-journal's "NSE candles".
+- **A split does not alert (2026-12-24, lakky: fix the Bosch alerts).** BOSCHLTD split on 23 Dec 2026: Yahoo's older 1h
+  candles stayed at 4x the new price, so the live 4H chart fell through every line (8 alerts, entry 10,594 at 2,795).
+  `fib_trendline_data.nse_charts` (live) now puts the 1h candles on the daily chart's scale (`on_daily_scale`, as the
+  history does) and holds a stock on every timeframe while a chart still jumps 30%+ overnight in the last 7 days
+  (`split_gap`; the run log names it). The 8 alerts were taken out of the records (`research/split_scale_check.py`,
+  parts `split-clean` / `split-clean-apply`). `tests/test_live_split.py`.
 - **Research index (2026-12-22): `research/README.md`** lists the studies brought in from the open research PRs (question,
   result, workflow part) and the ones closed without files. Check it before testing an idea again. `zone_rebuild.py` runs
   again too (it stopped on `KeyError: 'band'`; its hook and its part `zone-rebuild` had stayed on PR #67). The research

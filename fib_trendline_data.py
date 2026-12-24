@@ -250,7 +250,7 @@ def from_whole_session(hourly, daily):
 
 
 def on_daily_scale(hourly, daily):
-    """The 1h candles on the daily chart's price scale (history only).
+    """The 1h candles on the daily chart's price scale.
 
     lakky, 2026-12-22: Yahoo adjusts its daily candles for every split and bonus,
     its 1h ones not always. BAJFINANCE's 1h candles were 5x its daily price until
@@ -297,20 +297,50 @@ def fill_eval_gaps(base, evalc, seconds):
     return out + evalc[k:]
 
 
+SPLIT_GAP = 0.30          # an overnight move this big is a split Yahoo has not adjusted yet (a 1:2 bonus is -33%)
+SPLIT_GAP_DAYS = 7        # only a fresh one holds the chart: an older one is the stock's own history (a demerger)
+
+
+def split_gap(candles, now):
+    """The (open_ts, close before, open after) of a price jump that looks like an unadjusted split, else None."""
+    for before, after in zip(candles, candles[1:]):
+        if after[0] < now - SPLIT_GAP_DAYS * 86400:
+            continue
+        ratio = after[1] / before[4] if before[4] > 0 else 1
+        if min(ratio, 1 / ratio if ratio > 0 else 0) < 1 - SPLIT_GAP:
+            return after[0], before[4], after[1]
+    return None
+
+
 def nse_charts(symbols, timeframes):
     """Live charts for the NSE watchlist: {symbol: {tf: candles}}.
 
-    One 1h download feeds both 4H (resampled) and the 1D gap fill."""
-    hourly = nse_download(symbols, "1h") if {"4h", "1d"} & set(timeframes) else {}
+    One 1h download feeds both 4H (resampled) and the 1D gap fill.
+    BOSCHLTD, 23 Dec 2026 (lakky): it split, Yahoo's older 1h candles stayed at 4x the new price, and the 4H chart
+    "fell" through every line it had: 8 alerts like entry 10,594 with price at 2,795. So the 1h candles go on the
+    daily chart's scale, as in the history, and a stock that still jumps overnight waits until Yahoo has adjusted it.
+    """
+    intraday = {"4h", "1d"} & set(timeframes)
+    hourly = nse_download(symbols, "1h") if intraday else {}
+    daily = nse_download(symbols, "1d") if intraday else {}
+    hourly = {s: on_daily_scale(c, daily.get(s, [])) for s, c in hourly.items()}
     by_tf = {}
     for tf in timeframes:
         if tf == "4h":
             by_tf[tf] = {s: _resample_4h(c) for s, c in hourly.items()}
         elif tf == "1d":
-            by_tf[tf] = {s: fill_daily_gaps(c, hourly.get(s, [])) for s, c in nse_download(symbols, tf).items()}
+            by_tf[tf] = {s: fill_daily_gaps(c, hourly.get(s, [])) for s, c in daily.items()}
         else:
             by_tf[tf] = nse_download(symbols, tf)
-    return {s: {tf: by_tf[tf].get(s, []) for tf in timeframes} for s in symbols}
+    out, now = {}, time.time()
+    for s in symbols:
+        out[s] = {tf: by_tf[tf].get(s, []) for tf in timeframes}
+        gaps = [gap for gap in (split_gap(c, now) for c in out[s].values()) if gap]
+        if gaps:
+            print(f"{s}: price jumps {gaps[0][1]:g} -> {gaps[0][2]:g} overnight, looks like a split "
+                  "Yahoo has not adjusted: no alerts from it for now")
+            out[s] = {tf: [] for tf in timeframes}
+    return out
 
 
 # ----------------------------------------------------------------- closed or forming
