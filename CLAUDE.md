@@ -802,6 +802,12 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   still forming is not replayed, so on 1M that is the 1st of this month. The journal (v.361) swaps live alerts for the
   rebuilt ones only up to there; before, up to `cutoff`, which hid live 1M alerts for weeks after a rebuild. Keep writing it.
   `tests/test_history_entry_prices.py`. The journal's own NSE candles get the same rule (`tools/nse-candles.mjs` there).
+- **The NSE ranking holds the whole Nifty 500 (2026-12-24, lakky: "fix that indian market bug").** `NSE_MARKET_CAP_RANK`
+  of 10 Sep stopped at SBI Life (the index file is alphabetical and the fetch gave out), so TCS, SBIN, SUNPHARMA, TITAN,
+  WIPRO ... had no rank, sorted last and were never scanned. Re-ranked by `research/nse_market_cap_rank.py` (part
+  `nse-rank`): 65 of the 300 scanned stocks changed. `load_watchlist` names unranked index stocks in the run log and
+  `tests/test_nse_watchlist.py` fails on a short list. After a re-rank copy the order into the journal's `NSE_CAP_RANK`,
+  then run `fibtl-rebuild-apply` + `fibtl-rebuild-2025-apply` and trading-journal's "NSE candles".
 - **Research index (2026-12-22): `research/README.md`** lists the studies brought in from the open research PRs (question,
   result, workflow part) and the ones closed without files. Check it before testing an idea again. `zone_rebuild.py` runs
   again too (it stopped on `KeyError: 'band'`; its hook and its part `zone-rebuild` had stayed on PR #67). The research
