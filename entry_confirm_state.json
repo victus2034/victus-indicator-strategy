@@ -142,8 +142,8 @@
     "stopped_out": false
   },
   "AIIL.NS|1w|long|499.926|495.1": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "AIIL.NS|1w|long|514.235|505.5": {
@@ -324,7 +324,7 @@
   },
   "BAJAJHLDNG.NS|1d|long|11608.4|11242.7": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "BAJFINANCE.NS|1w|long|1036.02|1004.29": {
@@ -664,11 +664,6 @@
     "stopped_out": false
   },
   "CHENNPETRO.NS|1w|long|1267.1|1230": {
-    "reached_entry": true,
-    "stage": 3,
-    "stopped_out": true
-  },
-  "CHOICEIN.NS|1d|long|779.7|773.375": {
     "reached_entry": true,
     "stage": 3,
     "stopped_out": true
@@ -1454,11 +1449,6 @@
     "stage": 3,
     "stopped_out": false
   },
-  "IIFL.NS|1d|long|524.202|520": {
-    "reached_entry": true,
-    "stage": 3,
-    "stopped_out": true
-  },
   "IIFL.NS|1w|long|482.37|470.2": {
     "reached_entry": true,
     "stage": 3,
@@ -1645,7 +1635,8 @@
     "stopped_out": false
   },
   "JSWINFRA.NS|1M|long|322.018|267.356": {
-    "reached_entry": false,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "JSWINFRA.NS|1d|short|338.85|345.607": {
@@ -2044,13 +2035,13 @@
     "stopped_out": false
   },
   "MSUMI.NS|1d|long|41.4085|40.9406": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "MSUMI.NS|1d|long|41.414|40.9448": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "MSUMI.NS|1d|short|42.9418|43.44": {
@@ -2234,7 +2225,7 @@
   },
   "ONESOURCE.NS|1d|long|1345.84|1334.1": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "ONESOURCE.NS|1w|long|1444.36|1415.5": {
@@ -2270,17 +2261,18 @@
   },
   "PERSISTENT.NS|1d|long|6099.65|5998.31": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "PERSISTENT.NS|1d|long|6173.35|6079.38": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "PERSISTENT.NS|1d|long|6177.94|6120": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "PERSISTENT.NS|1w|short|6419.85|6551": {
     "reached_entry": false,
@@ -2616,8 +2608,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1798086430.593759,
-  "_last_check|nse": 1798086430.593759,
+  "_last_check|crypto": 1798086761.13877,
+  "_last_check|nse": 1798086761.13877,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -4249,7 +4241,7 @@
   "_level_ready|JSL.NS|1w|long|709.67|617.663": 1794800793.028569,
   "_level_ready|JSL.NS|1w|long|721.3|703.268": 1791517599.357562,
   "_level_ready|JSL.NS|1w|long|721.3|715": 1792556798.737244,
-  "_level_ready|JSWINFRA.NS|1M|long|322.018|267.356": 1797998853.198362,
+  "_level_ready|JSWINFRA.NS|1M|long|322.018|267.356": 1798086761.13877,
   "_level_ready|JSWINFRA.NS|1d|long|315.786|312.4": 1797307029.03056,
   "_level_ready|JSWINFRA.NS|1d|long|323.336|317.9": 1792558293.591918,
   "_level_ready|JSWINFRA.NS|1d|long|324.77|315.764": 1797220008.402165,
@@ -4867,6 +4859,7 @@
   "_level_ready|PERSISTENT.NS|1d|long|5754.9|5617.45": 1795064525.210023,
   "_level_ready|PERSISTENT.NS|1d|long|5766.56|5448.25": 1793072802.908836,
   "_level_ready|PERSISTENT.NS|1d|long|5873.48|5725.25": 1794455172.242815,
+  "_level_ready|PERSISTENT.NS|1d|long|6099.65|5998.31": 1798086761.13877,
   "_level_ready|PERSISTENT.NS|1d|long|6120.82|6039.03": 1796204217.513592,
   "_level_ready|PERSISTENT.NS|1d|long|6138.43|6052.55": 1796359004.86666,
   "_level_ready|PERSISTENT.NS|1d|long|6177.94|6120": 1798084358.361825,
@@ -5836,7 +5829,7 @@
   "_ready|JSL.NS|1M": 1797911254.793713,
   "_ready|JSL.NS|1d": 1795405599.683569,
   "_ready|JSL.NS|1w": 1795593409.332841,
-  "_ready|JSWINFRA.NS|1M": 1797998853.198362,
+  "_ready|JSWINFRA.NS|1M": 1798086761.13877,
   "_ready|JSWINFRA.NS|1d": 1797307029.03056,
   "_ready|JSWINFRA.NS|1w": 1797220008.402165,
   "_ready|JUBLFOOD.NS|1M": 1791776795.761218,
@@ -5989,7 +5982,7 @@
   "_ready|PATANJALI.NS|1d": 1796979993.513761,
   "_ready|PATANJALI.NS|1w": 1797313924.303453,
   "_ready|PERSISTENT.NS|1M": 1797824836.876796,
-  "_ready|PERSISTENT.NS|1d": 1798084358.361825,
+  "_ready|PERSISTENT.NS|1d": 1798086761.13877,
   "_ready|PERSISTENT.NS|1w": 1797824836.876796,
   "_ready|PETRONET.NS|1M": 1797911254.793713,
   "_ready|PETRONET.NS|1d": 1797220610.507972,
