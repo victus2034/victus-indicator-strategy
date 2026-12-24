@@ -22,7 +22,11 @@ from nse_config import NSE_INDEX_CSV_URL  # noqa: E402
 # niftyindices.com refuses some GitHub runners (403); NSE's archive serves the same file.
 SOURCES = [NSE_INDEX_CSV_URL, "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv"]
 OUT = Path(__file__).resolve().parent / "out" / "nse_rank" / "rank.csv"
-ROUNDS = 5
+ROUNDS = 3
+# Yahoo has no share count for these two (listed 2026): shares from their listing, x its price. Both are far under rank 300.
+SHARES = {"BHARATCOAL.NS": 4_657_000_000, "CMPDI.NS": 714_000_000}
+# Not on Yahoo at all, so it could not be scanned either: ranked last.
+NOT_ON_YAHOO = {"BAGMANE.NS"}
 QUOTE_URL = "https://query1.finance.yahoo.com/v7/finance/quote"
 
 
@@ -64,7 +68,8 @@ def main():
     names = {f"{str(r['Symbol']).strip().upper()}.NS": str(r["Company Name"]).strip() for _, r in rows.iterrows()}
     names = {s: n for s, n in names.items() if not s.startswith("DUMMY")}      # index placeholders for demergers
     got = quotes(list(names))
-    cap = {s: got.get(s, {}).get("marketCap") or 0 for s in names}
+    cap = {s: got.get(s, {}).get("marketCap")
+           or round(SHARES.get(s, 0) * (got.get(s, {}).get("regularMarketPrice") or 0)) for s in names}
     order = sorted(names, key=lambda s: -cap[s])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", newline="") as handle:
@@ -73,7 +78,7 @@ def main():
         for s in order:
             q = got.get(s, {})
             writer.writerow([s, names[s], cap[s], q.get("regularMarketPrice"), q.get("sharesOutstanding")])
-    missing = [s for s in names if not cap[s]]
+    missing = [s for s in names if not cap[s] and s not in NOT_ON_YAHOO]
     print(f"{len(names)} companies, missing: {missing}")
     if len(names) < 490 or missing:
         sys.exit("the ranking is not complete - do not use it")

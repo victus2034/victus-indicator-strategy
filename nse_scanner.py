@@ -280,18 +280,18 @@ def load_watchlist():
         # otherwise the cut is "first N alphabetically", not "rank N-M by market cap".
         # A symbol not in the ranking (listed since it was captured) sorts last.
         rank_index = {symbol: i for i, symbol in enumerate(NSE_MARKET_CAP_RANK)}
+        unranked = [symbol for symbol in symbols if symbol not in rank_index and not symbol.startswith("DUMMY")]
+        if unranked:
+            # Said out loud: a ranking cut short left TCS, SBIN, TITAN ... unscanned for months (2026-12-24).
+            print(f"NSE: {len(unranked)} index stocks have no market-cap rank and sort last: "
+                  f"{', '.join(unranked[:10])} - re-run research part nse-rank")
         symbols.sort(key=lambda symbol: rank_index.get(symbol, len(NSE_MARKET_CAP_RANK)))
         return symbols[NSE_RANK_START:NSE_RANK_END]
     except Exception as error:
         print(f"Using fallback NSE watchlist because index CSV failed: {error}")
-        # FALLBACK_WATCHLIST only covers rank ~1-100 - returning it directly
-        # here used to be fine when the live path also took the top of the
-        # list, but now the live path deliberately SKIPS rank 1-100 for
-        # rank 101-300 (now 1-300). Returning FALLBACK_WATCHLIST unsliced on a CSV outage
-        # would silently scan exactly the top-100 names the live path exists
-        # to exclude. NSE_MARKET_CAP_RANK already runs to rank 399, so slice
-        # it the same way the live path does instead of falling back to a
-        # differently-scoped list.
+        # The same window of the same ranking the live path cuts, so an index-site outage
+        # (it refuses some GitHub runners) scans the same stocks. FALLBACK_WATCHLIST covers
+        # only the first 100.
         symbols = NSE_MARKET_CAP_RANK[NSE_RANK_START:NSE_RANK_END]
         NSE_SECTOR_MAP = {symbol: "Unclassified" for symbol in symbols}
         return symbols
