@@ -891,8 +891,8 @@
     "stopped_out": false
   },
   "DMART.NS|1d|long|3403.48|3333.66": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "DRREDDY.NS|1d|long|1294.22|1249.42": {
@@ -1288,7 +1288,7 @@
   },
   "HCLTECH.NS|1d|long|1409.84|1369.22": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "HCLTECH.NS|1d|long|1418.91|1392.3": {
@@ -2234,9 +2234,9 @@
     "stopped_out": false
   },
   "OLAELEC.NS|1d|long|29.1788|28.84": {
-    "reached_entry": false,
-    "stage": 1,
-    "stopped_out": false
+    "reached_entry": true,
+    "stage": 3,
+    "stopped_out": true
   },
   "OLAELEC.NS|1w|short|34.065|34.66": {
     "reached_entry": false,
@@ -2293,6 +2293,15 @@
   },
   "PERSISTENT.NS|1M|short|6424.93|6552.5": {
     "reached_entry": false,
+    "stopped_out": false
+  },
+  "PERSISTENT.NS|1d|long|5993.48|5851.5": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
+  "PERSISTENT.NS|1d|long|6018.58|5917.24": {
+    "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "PERSISTENT.NS|1d|long|6099.65|5998.31": {
@@ -2490,7 +2499,7 @@
   "RADICO.NS|1d|long|4268.08|4225": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "RBLBANK.NS|1M|short|363.163|395": {
     "reached_entry": true,
@@ -2645,8 +2654,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1798093660.133081,
-  "_last_check|nse": 1798093660.133081,
+  "_last_check|crypto": 1798093985.766784,
+  "_last_check|nse": 1798093985.766784,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -4911,6 +4920,7 @@
   "_level_ready|PERSISTENT.NS|1d|long|5754.9|5617.45": 1795064525.210023,
   "_level_ready|PERSISTENT.NS|1d|long|5766.56|5448.25": 1793072802.908836,
   "_level_ready|PERSISTENT.NS|1d|long|5873.48|5725.25": 1794455172.242815,
+  "_level_ready|PERSISTENT.NS|1d|long|6018.58|5917.24": 1798093985.766784,
   "_level_ready|PERSISTENT.NS|1d|long|6099.65|5998.31": 1798086761.13877,
   "_level_ready|PERSISTENT.NS|1d|long|6120.82|6039.03": 1796204217.513592,
   "_level_ready|PERSISTENT.NS|1d|long|6138.43|6052.55": 1796359004.86666,
@@ -6042,7 +6052,7 @@
   "_ready|PATANJALI.NS|1d": 1796979993.513761,
   "_ready|PATANJALI.NS|1w": 1797313924.303453,
   "_ready|PERSISTENT.NS|1M": 1797824836.876796,
-  "_ready|PERSISTENT.NS|1d": 1798086761.13877,
+  "_ready|PERSISTENT.NS|1d": 1798093985.766784,
   "_ready|PERSISTENT.NS|1w": 1797824836.876796,
   "_ready|PETRONET.NS|1M": 1797911254.793713,
   "_ready|PETRONET.NS|1d": 1797220610.507972,
