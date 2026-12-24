@@ -268,7 +268,7 @@ jobs:
             live-filters) git fetch --depth 1 origin scanner-runtime-state; mkdir -p /tmp/rt
                        git archive FETCH_HEAD | tar -x -C /tmp/rt
                        python research/live_filters_check.py picks /tmp/rt ;;
-            nse-rank) python research/nse_market_cap_rank.py ;;
+            nse-rank) python -u research/nse_market_cap_rank.py ;;
           esac 2>&1 | tee research/out/bitunix/run_${{ matrix.part }}.log
       - name: Commit results to this branch
         if: always()
