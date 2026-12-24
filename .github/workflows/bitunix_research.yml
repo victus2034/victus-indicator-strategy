@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: "Which parts to run (any of zones-30m zones-4h fib tl-trace tl-nse tl-length tl-crypto tl-anchor tl-quality chart-vs-bot bitunix-window zone-pref-30m zone-pref-4h fzp fpri fsr xstock xstock-zones-30m xstock-zones-4h xstock-fib live-audit uni-trace bitunix-page trend-all tl-confirm tl-break-audit tl-sl fib-sl tl-ex tl-sl-long tl-mkt-trend fib-start bitunix-depth bnb-fib fib-touched fib-entry tl-entry doge-fib fib-kill coindcx magic-fib zone-htf volume qnt-late band-wick risk-warn scores-audit realert trail-fibtl fib-levels fib-levels-apply fib-rearm fib-l3l4 fib-levels-all ec-audit ec-replay early-band discord-audit discord-trace fib-level-sl fib-sl-trace tl-broken tl-broken-long fibtl-rebuild fibtl-rebuild-apply fibtl-rebuild-2025 fibtl-rebuild-2025-apply fibtl-rebuild-2023 fibtl-rebuild-2023-apply demo-sl demo-sl-dcx coindcx-demo coindcx-strategy journal-verify coin-list top30 top50 fill50 dcx-list journal-setup journal-tl journal-tl-1pct tl-touch tl-lower-tf bot-misses first-reach miss-check signals-parity journal-v210 vol-consistency candle-quality more-trades bot-health tl-with-trend btc-trend history-4y fib-candle-sl news-window news-window-long tl-break tl-close nifty daily-fib daily-fib-break daily-fib-trace swing-fib chart-pattern fib-l1-void fib-broken fib-inner-sl fib-inner-sl-journal fib-nested-dump journal-sl journal-screen journal-tl-05 journal-fib-05 xstock-delta sideways-tl sideways-fib tl-breaks-only tl-verify tl-break-ideas trend-flip candle-compare funding tl-trail ema9-switch ema9-switch-long loss-fix fib-kill-buffer live-filters nse-rank signals-parity-2025 signals-parity-bitunix zone-rebuild zone-rebuild-apply)"
+        description: "Which parts to run (any of zones-30m zones-4h fib tl-trace tl-nse tl-length tl-crypto tl-anchor tl-quality chart-vs-bot bitunix-window zone-pref-30m zone-pref-4h fzp fpri fsr xstock xstock-zones-30m xstock-zones-4h xstock-fib live-audit uni-trace bitunix-page trend-all tl-confirm tl-break-audit tl-sl fib-sl tl-ex tl-sl-long tl-mkt-trend fib-start bitunix-depth bnb-fib fib-touched fib-entry tl-entry doge-fib fib-kill coindcx magic-fib zone-htf volume qnt-late band-wick risk-warn scores-audit realert trail-fibtl fib-levels fib-levels-apply fib-rearm fib-l3l4 fib-levels-all ec-audit ec-replay early-band discord-audit discord-trace fib-level-sl fib-sl-trace tl-broken tl-broken-long fibtl-rebuild fibtl-rebuild-apply fibtl-rebuild-2025 fibtl-rebuild-2025-apply fibtl-rebuild-2023 fibtl-rebuild-2023-apply demo-sl demo-sl-dcx coindcx-demo coindcx-strategy journal-verify coin-list top30 top50 fill50 dcx-list journal-setup journal-tl journal-tl-1pct tl-touch tl-lower-tf bot-misses first-reach miss-check signals-parity journal-v210 vol-consistency candle-quality more-trades bot-health tl-with-trend btc-trend history-4y fib-candle-sl news-window news-window-long tl-break tl-close nifty daily-fib daily-fib-break daily-fib-trace swing-fib chart-pattern fib-l1-void fib-broken fib-inner-sl fib-inner-sl-journal fib-nested-dump journal-sl journal-screen journal-tl-05 journal-fib-05 xstock-delta sideways-tl sideways-fib tl-breaks-only tl-verify tl-break-ideas trend-flip candle-compare funding tl-trail ema9-switch ema9-switch-long loss-fix fib-kill-buffer live-filters nse-rank split-clean split-clean-apply signals-parity-2025 signals-parity-bitunix zone-rebuild zone-rebuild-apply)"
         default: "zones-30m zones-4h fib"
 
 permissions:
@@ -278,6 +278,44 @@ jobs:
           git add -A research/out
           git commit -m "Bitunix research results (${{ matrix.part }}) [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*5)); done
+
+  # BOSCHLTD's split of 23 Dec 2026 (research/split_scale_check.py). "split-clean" only looks; "split-clean-apply" takes
+  # the 8 impossible alerts out of the records, in the fib/trendline scan's group so the two never write at once.
+  split-clean:
+    if: contains(format(' {0} ', inputs.parts), ' split-clean ') || contains(format(' {0} ', inputs.parts), ' split-clean-apply ')
+    concurrency:
+      group: ${{ contains(format(' {0} ', inputs.parts), ' split-clean-apply ') && 'victus-fib-trendline' || 'split-clean-look' }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APPLY: ${{ contains(format(' {0} ', inputs.parts), ' split-clean-apply ') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install --prefer-binary -r requirements.txt
+      - name: Restore runtime state
+        id: restore
+        run: bash .github/scripts/restore_runtime_state.sh fib_trendline_alert_records.jsonl fib_trendline_results.json fib_trendline_state.json
+      - name: Clean
+        id: clean
+        run: |
+          set -o pipefail
+          if [ "$APPLY" = "true" ]; then
+            python research/split_scale_check.py --state . --apply --no-feed
+          else
+            python research/split_scale_check.py --state .
+          fi
+      - name: Persist runtime state
+        if: ${{ always() && steps.restore.outcome == 'success' && steps.clean.outcome == 'success' && env.APPLY == 'true' }}
+        run: |
+          bash .github/scripts/persist_runtime_state.sh \
+            fib_trendline_alert_records.jsonl fib_trendline_results.json fib_trendline_state.json
 
   # Fib alerts since Oct 1 get their L1-L4 labels and L1/L2/L4 what-ifs (lakky,
   # 2026-10-19; research/fib_level_backfill.py). "fib-levels" is a dry run;
