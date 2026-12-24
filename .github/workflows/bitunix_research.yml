@@ -284,7 +284,7 @@ jobs:
   split-clean:
     if: contains(format(' {0} ', inputs.parts), ' split-clean ') || contains(format(' {0} ', inputs.parts), ' split-clean-apply ')
     concurrency:
-      group: victus-fib-trendline
+      group: ${{ contains(format(' {0} ', inputs.parts), ' split-clean-apply ') && 'victus-fib-trendline' || 'split-clean-look' }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
