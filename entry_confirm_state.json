@@ -903,6 +903,7 @@
   },
   "EIHOTEL.NS|1w|long|343.868|334.15": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "EMCURE.NS|1M|long|1688.72|1267.66": {
@@ -1198,6 +1199,7 @@
   },
   "GODREJPROP.NS|1d|long|1785.53|1712.01": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "GODREJPROP.NS|1w|short|2105.03|2125": {
@@ -2222,7 +2224,8 @@
     "stopped_out": false
   },
   "OLAELEC.NS|1d|long|29.1056|28.84": {
-    "reached_entry": false,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "OLAELEC.NS|1w|short|34.065|34.66": {
@@ -2283,14 +2286,14 @@
     "stopped_out": false
   },
   "PERSISTENT.NS|1d|long|6099.65|5998.31": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "PERSISTENT.NS|1d|long|6173.35|6079.38": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "PERSISTENT.NS|1d|long|6177.94|6120": {
     "reached_entry": true,
@@ -2632,8 +2635,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1798092459.348283,
-  "_last_check|nse": 1798092459.348283,
+  "_last_check|crypto": 1798092743.207991,
+  "_last_check|nse": 1798092743.207991,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3628,7 +3631,7 @@
   "_level_ready|EIHOTEL.NS|1w|long|288.81|286.45": 1791952313.055178,
   "_level_ready|EIHOTEL.NS|1w|long|290.315|286.45": 1793331989.35983,
   "_level_ready|EIHOTEL.NS|1w|long|308.683|297.85": 1795146417.323549,
-  "_level_ready|EIHOTEL.NS|1w|long|343.868|334.15": 1796789527.158927,
+  "_level_ready|EIHOTEL.NS|1w|long|343.868|334.15": 1798092743.207991,
   "_level_ready|EIHOTEL.NS|1w|short|320.312|327.55": 1795162010.708327,
   "_level_ready|ELGIEQUIP.NS|1d|long|566.104|560.15": 1792122403.256656,
   "_level_ready|ELGIEQUIP.NS|1d|long|566.161|560.15": 1792381599.217228,
@@ -3885,7 +3888,7 @@
   "_level_ready|GODREJIND.NS|1M|long|1058.66|962.575": 1798084035.865902,
   "_level_ready|GODREJIND.NS|1w|long|1058.66|962.575": 1791776795.761218,
   "_level_ready|GODREJIND.NS|1w|long|981.792|962.575": 1793853400.175844,
-  "_level_ready|GODREJPROP.NS|1d|long|1785.53|1712.01": 1797997645.278105,
+  "_level_ready|GODREJPROP.NS|1d|long|1785.53|1712.01": 1798092743.207991,
   "_level_ready|GODREJPROP.NS|1d|short|1668.42|1749.31": 1793764008.797417,
   "_level_ready|GODREJPROP.NS|1d|short|1733.13|1808.14": 1793769711.735714,
   "_level_ready|GODREJPROP.NS|1d|short|1856.68|1937.57": 1794887522.533935,
@@ -4840,7 +4843,7 @@
   "_level_ready|OIL.NS|1d|short|447.885|452.931": 1794800793.028569,
   "_level_ready|OIL.NS|1w|long|411.386|407": 1797488538.740331,
   "_level_ready|OIL.NS|1w|long|411.689|407": 1798088854.490885,
-  "_level_ready|OLAELEC.NS|1d|long|29.1056|28.84": 1797997645.278105,
+  "_level_ready|OLAELEC.NS|1d|long|29.1056|28.84": 1798092743.207991,
   "_level_ready|OLAELEC.NS|1d|long|30.9114|29.9888": 1797241009.572564,
   "_level_ready|OLAELEC.NS|1d|long|31.6495|30.7269": 1797230228.588534,
   "_level_ready|OLAELEC.NS|1d|long|32.3205|31.465": 1797221812.696,
@@ -5698,7 +5701,7 @@
   "_ready|DOSUSD|1d": 1792120004.566349,
   "_ready|DRREDDY.NS|1w": 1797997645.278105,
   "_ready|EIHOTEL.NS|1d": 1797394007.478702,
-  "_ready|EIHOTEL.NS|1w": 1796789527.158927,
+  "_ready|EIHOTEL.NS|1w": 1798092743.207991,
   "_ready|ELGIEQUIP.NS|1d": 1794973902.387805,
   "_ready|ELGIEQUIP.NS|1w": 1794973600.547603,
   "_ready|EMCURE.NS|1d": 1793678202.474602,
@@ -5771,7 +5774,7 @@
   "_ready|GODREJCP.NS|1d": 1795595178.525765,
   "_ready|GODREJIND.NS|1M": 1798084035.865902,
   "_ready|GODREJIND.NS|1w": 1793853400.175844,
-  "_ready|GODREJPROP.NS|1d": 1797997645.278105,
+  "_ready|GODREJPROP.NS|1d": 1798092743.207991,
   "_ready|GODREJPROP.NS|1w": 1792734683.84565,
   "_ready|GRANULES.NS|1d": 1797914247.37367,
   "_ready|GRASIM.NS|1d": 1798084358.361825,
@@ -6006,7 +6009,7 @@
   "_ready|OGNUSD|1d": 1791981396.099046,
   "_ready|OIL.NS|1d": 1798088854.490885,
   "_ready|OIL.NS|1w": 1798088854.490885,
-  "_ready|OLAELEC.NS|1d": 1797997645.278105,
+  "_ready|OLAELEC.NS|1d": 1798092743.207991,
   "_ready|OLAELEC.NS|1w": 1794457311.601108,
   "_ready|ONDOUSD|1d": 1794105105.774527,
   "_ready|ONESOURCE.NS|1M": 1796874739.711172,
