@@ -5,6 +5,7 @@ comes from Delta India (the book Shiva charts); NSE from yfinance, the same sour
 nse_scanner.py uses, with 4h candles anchored to the 09:15 open the same way.
 """
 import bisect
+import math
 import time
 from datetime import datetime, timedelta, timezone
 from itertools import groupby
@@ -301,6 +302,19 @@ SPLIT_GAP = 0.30          # an overnight move this big is a split Yahoo has not 
 SPLIT_GAP_DAYS = 7        # only a fresh one holds the chart: an older one is the stock's own history (a demerger)
 
 
+def live_scale(hourly, daily):
+    """The 1h candles on the daily chart's scale, unless the daily chart is the one with the hole in it.
+
+    TRENT: Yahoo adjusted its 1h candles for the 1:2 bonus but not its daily ones before 1 Jan 2026. Scaled to those,
+    a sound 4H chart would fall 33% in one night. So the scaled candles are used only when they jump less overnight.
+    """
+    def worst(candles):
+        return max((abs(math.log(b[1] / a[4])) for a, b in zip(candles, candles[1:]) if a[4] > 0 and b[1] > 0), default=0)
+
+    scaled = on_daily_scale(hourly, daily)
+    return scaled if worst(scaled) < worst(hourly) else hourly
+
+
 def split_gap(candles, now):
     """The (open_ts, close before, open after) of a price jump that looks like an unadjusted split, else None."""
     for before, after in zip(candles, candles[1:]):
@@ -323,7 +337,7 @@ def nse_charts(symbols, timeframes):
     intraday = {"4h", "1d"} & set(timeframes)
     hourly = nse_download(symbols, "1h") if intraday else {}
     daily = nse_download(symbols, "1d") if intraday else {}
-    hourly = {s: on_daily_scale(c, daily.get(s, [])) for s, c in hourly.items()}
+    hourly = {s: live_scale(c, daily.get(s, [])) for s, c in hourly.items()}
     by_tf = {}
     for tf in timeframes:
         if tf == "4h":

@@ -82,6 +82,10 @@ def feed():
     print("stocks with no 4H chart after the check:", [s for s in symbols if not charts[s]["4h"]])
     for c in charts[SYMBOL]["4h"][-8:]:
         print(" ", SYMBOL, ist(c[0]).strftime("%d %b %H:%M"), c[1:])
+    for s in symbols:                                                    # every overnight jump left in the 4H charts
+        for a, b in zip(charts[s]["4h"], charts[s]["4h"][1:]):
+            if not 0.75 < b[1] / a[4] < 1.33:
+                print("  jump left:", s, ist(b[0]).strftime("%d %b %Y"), a[4], "->", b[1])
 
 
 if __name__ == "__main__":

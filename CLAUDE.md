@@ -811,7 +811,7 @@ significant figures (`price_text`); nothing parses the text - records carry the 
 - **A split does not alert (2026-12-24, lakky: fix the Bosch alerts).** BOSCHLTD split on 23 Dec 2026: Yahoo's older 1h
   candles stayed at 4x the new price, so the live 4H chart fell through every line (8 alerts, entry 10,594 at 2,795).
   `fib_trendline_data.nse_charts` (live) now puts the 1h candles on the daily chart's scale (`on_daily_scale`, as the
-  history does) and holds a stock on every timeframe while a chart still jumps 30%+ overnight in the last 7 days
+  history does; `live_scale` keeps the 1h ones when it is the daily chart that jumps, TRENT) and holds a stock on every timeframe while a chart still jumps 30%+ overnight in the last 7 days
   (`split_gap`; the run log names it). The 8 alerts were taken out of the records (`research/split_scale_check.py`,
   parts `split-clean` / `split-clean-apply`). `tests/test_live_split.py`.
 - **Research index (2026-12-22): `research/README.md`** lists the studies brought in from the open research PRs (question,

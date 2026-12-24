@@ -50,6 +50,13 @@ class LiveSplitTests(unittest.TestCase):
     def test_adjusted_1h_candles_on_an_old_daily_chart(self):
         self.assertEqual(charts(daily_x=4)["1d"], [])
 
+    def test_good_1h_candles_are_not_bent_to_an_unadjusted_daily_chart(self):
+        # TRENT: the daily candles before 1 Jan 2026 are 1.5x its (adjusted) 1h ones
+        rows = [[day(i) + 33300, 100.0, 101.0, 99.0, 100.0] for i in range(30, -1, -1)]
+        daily = [[r[0] - 33300, *(v * (1.5 if n < 15 else 1) for v in r[1:])] for n, r in enumerate(rows)]
+        self.assertNotEqual(ftd.on_daily_scale(rows, daily), rows)
+        self.assertEqual(ftd.live_scale(rows, daily), rows)
+
     def test_ordinary_and_real_moves_are_not_held(self):
         self.assertTrue(all(charts().values()))
         self.assertTrue(all(charts(jump=0.75).values()))                    # a real 25% overnight fall
