@@ -10,6 +10,7 @@ Writes research/out/nse_rank/rank.csv: symbol, company, cap (INR), cap2 (second 
 import csv
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from io import StringIO
 from pathlib import Path
 
@@ -20,8 +21,23 @@ import yfinance as yf
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from nse_config import NSE_INDEX_CSV_URL  # noqa: E402
 
+# niftyindices.com refuses some GitHub runners (403); NSE's archive serves the same file.
+SOURCES = [NSE_INDEX_CSV_URL, "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv"]
 OUT = Path(__file__).resolve().parent / "out" / "nse_rank" / "rank.csv"
 ROUNDS = 5
+
+
+def constituents():
+    for url in SOURCES:
+        try:
+            response = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+            response.raise_for_status()
+            rows = pd.read_csv(StringIO(response.text)).dropna(subset=["Symbol"])
+            print(f"{len(rows)} companies from {url}")
+            return rows
+        except Exception as error:     # noqa: BLE001 - the next source is asked
+            print(f"{url}: {str(error)[:120]}")
+    sys.exit("no source gave the Nifty 500 list")
 
 
 def number(value):
@@ -33,6 +49,13 @@ def number(value):
 
 
 def ask(symbols, read, what):
+    def one(symbol):
+        try:
+            return number(read(yf.Ticker(symbol)))
+        except Exception as error:     # noqa: BLE001 - asked again next round
+            print(f"{what} {symbol}: {str(error)[:80]}")
+            return None
+
     got = {}
     for turn in range(ROUNDS):
         left = [s for s in symbols if s not in got]
@@ -41,22 +64,13 @@ def ask(symbols, read, what):
         if turn:
             print(f"{what}: {len(left)} missing, asking again")
             time.sleep(30 * turn)
-        for symbol in left:
-            try:
-                cap = number(read(yf.Ticker(symbol)))
-            except Exception as error:     # noqa: BLE001 - asked again next round
-                print(f"{what} {symbol}: {str(error)[:80]}")
-                continue
-            if cap:
-                got[symbol] = cap
-            time.sleep(0.1)
+        with ThreadPoolExecutor(4) as pool:
+            got.update((s, cap) for s, cap in zip(left, pool.map(one, left)) if cap)
     return got
 
 
 def main():
-    response = requests.get(NSE_INDEX_CSV_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
-    response.raise_for_status()
-    rows = pd.read_csv(StringIO(response.text)).dropna(subset=["Symbol"])
+    rows = constituents()
     names = {f"{str(r['Symbol']).strip().upper()}.NS": str(r["Company Name"]).strip() for _, r in rows.iterrows()}
     names = {s: n for s, n in names.items() if not s.startswith("DUMMY")}      # index placeholders for demergers
     caps = ask(names, lambda t: t.fast_info["marketCap"], "shares x price")
