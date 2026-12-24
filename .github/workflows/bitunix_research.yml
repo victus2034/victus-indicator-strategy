@@ -38,7 +38,7 @@ jobs:
             tl-close nifty daily-fib daily-fib-break daily-fib-trace swing-fib chart-pattern fib-l1-void fib-broken fib-inner-sl
             fib-inner-sl-journal fib-nested-dump journal-sl journal-screen journal-tl-05 journal-fib-05 xstock-delta sideways-tl
             sideways-fib tl-breaks-only tl-verify tl-break-ideas trend-flip candle-compare funding tl-trail ema9-switch
-            ema9-switch-long loss-fix fib-kill-buffer live-filters
+            ema9-switch-long loss-fix fib-kill-buffer live-filters trail-1m
         run: |
           picked=""
           for p in $PARTS; do
@@ -260,6 +260,7 @@ jobs:
             trend-flip) PYTHONPATH=research python research/trend_flip_backtest.py ;;
             candle-compare) PYTHONPATH=research python research/candle_source_compare.py ;;
             funding) python research/funding_dump.py ;;
+            trail-1m) python research/trail_1m_fetch.py ;;
             tl-trail) PYTHONPATH=research python research/tl_trail_exit_backtest.py --since 2025-01-01 ;;
             ema9-switch) PYTHONPATH=research python research/tl_ema9_switch_backtest.py --since 2026-06-20 ;;
             ema9-switch-long) PYTHONPATH=research python research/tl_ema9_switch_backtest.py --since 2025-01-01 ;;
