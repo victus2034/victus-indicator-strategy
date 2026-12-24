@@ -891,6 +891,7 @@
   },
   "DMART.NS|1d|long|3403.48|3333.66": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "DRREDDY.NS|1d|long|1294.22|1249.42": {
@@ -1650,7 +1651,7 @@
   "JSL.NS|1M|long|721.3|700.5": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "JSWINFRA.NS|1M|long|304.715|267.356": {
     "reached_entry": false,
@@ -1872,11 +1873,12 @@
   },
   "LTM.NS|1M|long|4080.46|3903": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "LTM.NS|1d|long|4119.8|4079.9": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "LTM.NS|1d|long|4142.89|4046.92": {
@@ -1886,6 +1888,7 @@
   },
   "LTM.NS|1w|long|4080.46|3903": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "LTTS.NS|1M|short|4355.5|4440.4": {
@@ -1916,7 +1919,7 @@
   "M&MFIN.NS|1d|long|253.448|250.85": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "M&MFIN.NS|1w|long|252.155|246.35": {
     "reached_entry": true,
@@ -2635,8 +2638,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1798092743.207991,
-  "_last_check|nse": 1798092743.207991,
+  "_last_check|crypto": 1798093040.854728,
+  "_last_check|nse": 1798093040.854728,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3596,6 +3599,7 @@
   "_level_ready|DIXON.NS|1d|short|12802.4|13192.1": 1794368805.895201,
   "_level_ready|DIXON.NS|1w|long|10903.4|10773": 1793334082.028738,
   "_level_ready|DIXON.NS|1w|long|11680.7|7739.22": 1792727171.150355,
+  "_level_ready|DMART.NS|1d|long|3403.48|3333.66": 1798093040.854728,
   "_level_ready|DOGEUSD|1d|long|0.0806352|0.0795825": 1792636308.608434,
   "_level_ready|DOGEUSD|1d|long|0.084846|0.0795825": 1791946917.920565,
   "_level_ready|DOGEUSD|1d|long|0.0849193|0.08169": 1791815196.102546,
@@ -4488,8 +4492,10 @@
   "_level_ready|LTF.NS|1w|short|266.396|281.439": 1796701890.266193,
   "_level_ready|LTF.NS|1w|short|278.43|282.75": 1796097384.913321,
   "_level_ready|LTF.NS|1w|short|289.37|304.413": 1795578414.769854,
+  "_level_ready|LTM.NS|1M|long|4080.46|3903": 1798093040.854728,
   "_level_ready|LTM.NS|1d|long|4119.8|4079.9": 1798003977.564639,
   "_level_ready|LTM.NS|1d|long|4142.89|4046.92": 1798084035.865902,
+  "_level_ready|LTM.NS|1w|long|4080.46|3903": 1798093040.854728,
   "_level_ready|LTTS.NS|1M|short|4355.5|4440.4": 1796010726.779546,
   "_level_ready|LTTS.NS|1M|short|4654.5|4737.4": 1798084035.865902,
   "_level_ready|LTTS.NS|1d|short|3604.29|3652.7": 1792468002.381626,
@@ -5695,6 +5701,7 @@
   "_ready|DIXON.NS|1M": 1792727171.150355,
   "_ready|DIXON.NS|1d": 1796798513.820345,
   "_ready|DIXON.NS|1w": 1793334082.028738,
+  "_ready|DMART.NS|1d": 1798093040.854728,
   "_ready|DOGEUSD|1d": 1792636308.608434,
   "_ready|DOGEUSD|30m": 1791378118.591583,
   "_ready|DOGEUSD|4h": 1790607384.010239,
@@ -5919,7 +5926,9 @@
   "_ready|LTF.NS|1M": 1793338312.714362,
   "_ready|LTF.NS|1d": 1794456103.339681,
   "_ready|LTF.NS|1w": 1796701890.266193,
+  "_ready|LTM.NS|1M": 1798093040.854728,
   "_ready|LTM.NS|1d": 1798084035.865902,
+  "_ready|LTM.NS|1w": 1798093040.854728,
   "_ready|LTTS.NS|1M": 1798084035.865902,
   "_ready|LTTS.NS|1d": 1797916607.386364,
   "_ready|LTTS.NS|1w": 1795751498.352544,
