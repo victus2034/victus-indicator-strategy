@@ -82,6 +82,7 @@ import coindcx_demo as demo
 import config
 import daily_filters
 import delta_live
+import losing_phase
 import news_calendar
 import scanner
 
@@ -403,7 +404,8 @@ DOWS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")  # the journal's Weekda
 # Everything a strategy can say. One with a key not named here comes from a newer journal: it is refused, since the bot
 # would trade it without that rule (until 2026-12-23 an unknown key was passed over without a word).
 SPEC_KEYS = {"id", "name", "kind", "tf", "levels", "tl", "coins", "asset", "btc", "btcTf", "mv", "grade", "dow", "ema", "vol",
-             "adx", "cap", "capWin", "sl", "slGap", "slPct", "early", "target", "step", "gap", "shAt", "shTo", "hold", "risk"}
+             "adx", "cap", "capWin", "sl", "slGap", "slPct", "early", "target", "step", "gap", "shAt", "shTo", "hold", "risk",
+             "partQ", "partAt", "lp"}
 
 
 def custom_spec(b):
@@ -468,6 +470,12 @@ def custom_spec(b):
     spec["shAt"], spec["shTo"] = num("shAt", 0.0, 10.0), num("shTo", -0.9, 10.0)
     if spec["shAt"] > 0 and not spec["shTo"] < spec["shAt"] < spec["target"]:
         raise ValueError("SL shift does not fit the target")
+    # Partial: partQ % of the position closed once the trade is partAt R up (lakky, 2026-12-25)
+    spec["partQ"] = num("partQ", 0.0, 90.0)
+    spec["partAt"] = num("partAt", 0.1, 10.0) if spec["partQ"] > 0 else 0.0
+    if spec["partQ"] and spec["step"] == 0 and spec["partAt"] >= spec["target"]:
+        raise ValueError("partial at or past the target")
+    spec["lp"] = losing_phase.parse(b.get("lp"), spec["kind"])
     spec["hold"] = int(num("hold", 0, 60))
     if spec["hold"] != (b.get("hold") or 0):
         raise ValueError("hold: whole days")             # 2.5 used to be taken as 2 without a word
@@ -658,8 +666,39 @@ def custom_capped(state, spec, sent):
 
 
 def custom_rules(spec):
-    return {"target": spec["target"], "step": spec["step"], "gap": spec["gap"], "shift_at": spec["shAt"],
-            "shift_to": spec["shTo"], "hold_days": spec["hold"], "risk": spec["risk"]}
+    rules = {"target": spec["target"], "step": spec["step"], "gap": spec["gap"], "shift_at": spec["shAt"],
+             "shift_to": spec["shTo"], "hold_days": spec["hold"], "risk": spec["risk"]}
+    if spec.get("partQ"):
+        rules.update(part_share=spec["partQ"] / 100, part_at=spec["partAt"])
+    return rules
+
+
+def tl_name(record):
+    """A trendline alert's one Type of the journal's four (botLpType): support / resistance touch, SP / RS break."""
+    short = (record.get("plan") or {}).get("side") == "short"
+    return ("spbr" if short else "support") if tl_line(record) == 0 else ("resistance" if short else "rsbr")
+
+
+def custom_phase(state, spec, record, order, now, history):
+    """The strategy's Losing phase at an alert: (True, "", what the order keeps of it) = goes in, (False, why, None) = the
+    phase leaves it out, (None, why, None) = a daily candle its filters need is not in yet."""
+    lp = spec["lp"]
+    if not lp:
+        return True, "", None
+    sent, done = order["sent_ts"], losing_phase.closed_trades(state["orders"].values(), spec["id"])
+    clocks = state.setdefault("phases", {})
+    clock = clocks[spec["id"]] = losing_phase.at(lp, clocks.get(spec["id"]) or {}, done, sent)
+    on = clock["on"]
+    if on:
+        kind = record.get("level") if spec["kind"] == "fib" else tl_name(record)
+        if lp["keep"] is not None and kind not in lp["keep"]:
+            return False, f"losing phase ({on['why']}), it trades " + (" / ".join(lp["keep"]) or "nothing"), None
+        for row, value in lp["tests"]:
+            ok, why, _ = custom_daily_ok({row: value}, order["symbol"], order["side"], sent, now, history)
+            if not ok:
+                return ok, f"losing phase ({on['why']}), {why}", None
+    own_stop = losing_phase.stop_rule_on(lp, clock, done, sent)
+    return True, "", {"on": bool(on), "stop": own_stop, "why": on["why"] if on else ""} if on or own_stop else None
 
 
 def custom_stop(order, daily, side):
@@ -1112,6 +1151,8 @@ def apply_best(order, ts):
         order["tgt_r"] = round(order["tgt_r"] + rules["step"], 6)
     if rules["shift_at"] and rules["shift_at"] < first and best >= rules["shift_at"] - 1e-9:
         demo.raise_stop(sink, order, rules["shift_to"], "SL shift", ts)
+    if rules.get("follow_at") and rules["follow_at"] < first and best >= rules["follow_at"] - 1e-9:
+        demo.raise_stop(sink, order, best - rules["follow_gap"], "Trail SL", ts)      # the Losing phase's own stop
 
 
 def minute_candles(symbol, start, end):
@@ -1173,6 +1214,13 @@ def place(state, ex, record, now, daily=daily_candles, price_now=last_price, btc
             if custom_capped(state, spec, order["sent_ts"]):
                 why.append(f"{spec['name']}: max {spec['cap']} trades a {spec['capWin']}")
                 continue
+            ok, said, phase = custom_phase(state, spec, record, order, now, history)
+            if not ok:
+                unknown = unknown or ok is None
+                why.append(f"{spec['name']}: {said}")
+                continue
+            if phase:
+                order["phase"] = phase
             if spec["mv"]:
                 order["btc_24h"] = None if moves.get("mv") is None else round(moves["mv"], 3)
             if readings:
@@ -1268,6 +1316,8 @@ def place_custom(state, ex, record, order, spec, bias, now, daily, price_now, bt
     plan, fib = record["plan"], spec["kind"] == "fib"
     order.update(setup="custom", custom_id=spec["id"], setup_name=spec["name"], spec=dict(spec, coins=()),
                  plan_entry=float(plan["entry"]), rules=custom_rules(spec))
+    if order.get("phase"):
+        order["rules"] = losing_phase.play(spec["lp"], order["rules"], order["phase"]["on"], order["phase"]["stop"])
     if fib:
         order.update(kind="fib", level=record.get("level"))
     if spec["btc"] or spec.get("grade"):
@@ -1676,18 +1726,113 @@ REBOOK_TRIES = 5
 
 def closing_price(order, fills, until):
     """The price the exchange closed this trade at: the average of the closing-side fills of its pair from
-    its fill to `until`, oldest first, up to its size. None when they cover less than half of it."""
+    its fill to `until`, oldest first, up to its size. None when they cover less than half of it.
+    After a Partial: the price the rest closed at. The first fills are the Partial's, and its own price is taken from
+    them."""
     side = "buy" if order["side"] == "short" else "sell"
     start = int(order.get("fill_ts") or order.get("placed_ts") or 0) - 120
-    want, got, value = float(order.get("qty") or 0), 0.0, 0.0
-    if not want:
+    part = order["part"] if part_booked(order) else None
+    skip = float(part["qty"]) if part else 0.0
+    want, got, value, early, early_value = float(order.get("qty") or 0) - skip, 0.0, 0.0, 0.0, 0.0
+    if want <= 0:
         return None
     for f in sorted((f for f in fills if f["pair"] == order["pair"] and f["side"] == side and start <= f["ts"] <= until),
                     key=lambda f: f["ts"]):
-        got, value = got + f["qty"], value + f["qty"] * f["price"]
+        first = min(f["qty"], max(0.0, skip - early))
+        early, early_value = early + first, early_value + first * f["price"]
+        got, value = got + f["qty"] - first, value + (f["qty"] - first) * f["price"]
         if got >= want * 0.999:
             break
-    return round(value / got, 10) if got >= want * 0.5 else None
+    # A Partial sent but never seen to come off: its own fills must not pass for the whole close.
+    if got < want * (0.95 if not part and (order.get("part") or {}).get("sent") else 0.5):
+        return None
+    if part and early >= skip * 0.999:
+        part["price"] = round(early_value / early, 10)
+    return round(value / got, 10)
+
+
+# ---- Partial (lakky, 2026-12-25): part of a position closed at a level, the rest runs on under the same rules.
+# CoinDCX has one position a coin: an order on the other side takes its quantity off it, and the position's stop closes
+# whatever is left, so the stop stays as it is. It has no "reduce only": an order that lands after the stop closed the
+# position would open one the other way. So the position is read again right before the order, the order is sized from
+# what is really there (never sent twice for the same part), and a position found the other way round is closed at once.
+
+PART_RETRY_SECONDS = 300
+
+
+def part_booked(order):
+    """Whether a Partial really came off the position."""
+    return bool((order.get("part") or {}).get("done"))
+
+
+def whole_r(order, rest):
+    """The trade's R when what was left closed at `rest` R: with the share its Partial booked."""
+    if not part_booked(order):
+        return rest
+    part, share = order["part"], float(order["part"]["qty"]) / float(order["qty"])
+    booked = demo.move_r(order, part["price"]) - config.COINDCX_DEMO_ROUND_TRIP_COST_PCT / order["stop_pct"]
+    return share * booked + (1 - share) * rest
+
+
+def part_size(order, ins, price):
+    """(quantity a Partial takes off, "") or (0, why none can be)."""
+    qty, step = float(order["qty"]), float(ins.get("quantity_increment") or 0)
+    least = float(ins.get("min_quantity") or 0)
+    off = step_round(qty * order["rules"]["part_share"], step)
+    left = round(qty - off, 10)
+    if off <= 0 or off < least - 1e-12 or left <= 0 or left < least - 1e-12:
+        return 0, "the position is too small to split"
+    if off * price < float(ins.get("min_notional") or 0) * MIN_NOTIONAL_SPARE:
+        return 0, f"{off:g} is under the smallest order"
+    return off, ""
+
+
+def turned(order, pos):
+    """A position found the other way round from how it was before the Partial."""
+    part = order.get("part") or {}
+    return bool(part.get("from")) and float(pos.get("active_pos") or 0) * part["from"] < 0
+
+
+def take_part(state, ex, order, pos, head, price, now):
+    """Close the Partial's share at market once its level traded, and check on the next ticks that it came off."""
+    rules, part = order.get("rules") or {}, order.get("part")
+    if not rules.get("part_share") or (part and (part.get("done") or part.get("none"))):
+        return
+    if not part:
+        if order["best_r"] < rules["part_at"] - 1e-9 or price is None:
+            return
+        if on_delta(order):
+            off, why = 0, "no Partial on Delta"
+        else:
+            off, why = part_size(order, ex.instrument(order["pair"]), price)
+        if not off:
+            order["part"] = {"none": why}
+            note(state, f"⏭️ {head} no Partial at {rules['part_at']:+g}R: {why}", now)
+            return
+        part = {"qty": off, "price": price}
+    left = float(order["qty"]) - part["qty"]
+    if part.get("sent") and abs(float(pos.get("active_pos") or 0)) <= left * 1.0001:
+        part.update(done=True, ts=part["sent"])
+        order["part"] = part
+        note(state, f"✂️ {head} Partial: {part['qty']:g} of {order['qty']:g} closed at {rules['part_at']:+g}R ≈ "
+                    f"{scanner.price_text(part['price'])}", now, "exit")
+        return
+    if part.get("sent") and now - part["sent"] < PART_RETRY_SECONDS:
+        return
+    fresh = ex.positions().get(order["pair"]) or {}
+    size = float(fresh.get("active_pos") or 0)
+    if not size or size * float(pos.get("active_pos") or 0) < 0:
+        return                                  # closed or turned a moment ago: the next tick deals with it
+    off = round(abs(size) - left, 10)
+    if off <= float(order["qty"]) * 1e-6:
+        part["sent"] = part.get("sent") or int(now)      # it is off already (an answer that never came)
+        order["part"] = part
+        return
+    # Noted before it goes out: with no answer, or refused, it is checked against the position and only what is still
+    # missing is sent again, a few minutes later.
+    order["part"] = dict(part, sent=int(now), price=part["price"] if price is None else price, **{"from": size})
+    ex.create_order(order["pair"], "sell" if order["side"] == "long" else "buy", "market_order", off,
+                    int(order.get("leverage") or 1))
 
 
 def why_closed(order, price):
@@ -1700,7 +1845,7 @@ def why_closed(order, price):
 
 def book_at(order, price):
     """R and money of a closed trade at `price`, fees off (as every exit the bot books)."""
-    r = demo.move_r(order, price) - config.COINDCX_DEMO_ROUND_TRIP_COST_PCT / order["stop_pct"]
+    r = whole_r(order, demo.move_r(order, price) - config.COINDCX_DEMO_ROUND_TRIP_COST_PCT / order["stop_pct"])
     return round(r, 3), round(order["risk"] * r, 4)
 
 
@@ -1860,6 +2005,7 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                     o.update(exit_price=outside, stop_why="closed outside the bot")
                 else:
                     r = demo.full_stop_r(o) if o.get("stop_r") is None else demo.moved_stop_r(o, o["stop_r"])
+                r = whole_r(o, r)
                 money = o["risk"] * r
                 state["realized"] = round(state["realized"] + money, 4)
                 o.update(status="closed", exit_ts=int(now), r=round(r, 3), pnl=round(money, 4),
@@ -1869,6 +2015,12 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                 continue
             if o.get("exit_sent") and now - o["exit_sent"] < EXIT_RETRY_SECONDS:
                 continue                    # closed at market a moment ago: the position list lags
+            if turned(o, pos):
+                # its stop closed the position just before the Partial landed, which then opened one the other way
+                ex.exit(o.get("position_id") or pos.get("id"))
+                o.update(exit_sent=int(now), part=dict(o["part"], done=False, none="its stop closed the trade first"))
+                note(state, f"⚠️ **{head}** Partial landed after the stop: what it opened the other way is closed at market", now, "warn")
+                continue
             before, last = o.get("stop_r"), None
             for c in candles(o["symbol"], o["checked_until"], now):
                 if c[0] + 60 > now:
@@ -1926,6 +2078,7 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                           else f"🔒 **{head}** stop set at {p(want)}", now)
                 else:
                     note(state, f"🔁 **{head}** stop re-placed at {p(want)}", now)
+            take_part(state, ex, o, pos, head, last, now)
         except Exception as error:  # noqa: BLE001
             text = str(error)[:160]
             if o.get("last_error") != text:                # once per error, not every tick
@@ -2123,7 +2276,7 @@ def run_tick(now=None, dry_run=False, remote=False):
 def self_test(symbol, ex=None, wait=5, price=None):
     """One real round trip on CoinDCX at the smallest size, the calls the bot makes (lakky, 2026-11-29:
     "make sure it works fine and to test it do a quick test"): market buy, stop 5% below, stop moved
-    to 3% below, market exit, nothing left open. Costs only fees and spread."""
+    to 3% below, half of it sold (a Partial, 2026-12-25), market exit, nothing left open. Costs only fees and spread."""
     ex = ex or CoinDCX(os.environ["COINDCX_API_KEY"], os.environ["COINDCX_API_SECRET"])
     pair = demo.coindcx_pair(symbol)
     ok = True
@@ -2164,8 +2317,9 @@ def self_test(symbol, ex=None, wait=5, price=None):
         return False
     pos = None
     try:
-        got = ex.create_order(pair, "buy", "market_order", least, 2)
-        step(f"market buy {least:g} at 2x", got.get("id"), got.get("id"))
+        whole = step_round(least * 2, qstep, up=True)
+        got = ex.create_order(pair, "buy", "market_order", whole, 2)
+        step(f"market buy {whole:g} at 2x", got.get("id"), got.get("id"))
         pos = wait_for(True)
         step("position shows up", pos, pos and {k: pos.get(k) for k in ("id", "active_pos", "avg_price")})
         if not pos:
@@ -2178,6 +2332,11 @@ def self_test(symbol, ex=None, wait=5, price=None):
             left = stops()
             step(name, len(left) == 1 and abs(float(left[0].get("stop_price") or 0) - want) <= tick,
                  f"wanted {want:g}, position reads {held()}")
+        ex.create_order(pair, "sell", "market_order", least, 2)
+        time.sleep(wait)
+        pos = held() or {}
+        step("partial: half sold, the rest and its stop stay", abs(abs(float(pos.get("active_pos") or 0)) - (whole - least)) < qstep / 2
+             and pos.get("stop_loss_trigger"), {k: pos.get(k) for k in ("active_pos", "stop_loss_trigger")})
     finally:
         pos = held()
         if pos:

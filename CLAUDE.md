@@ -769,6 +769,14 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   trendline alert, the bot on Bitunix candles and the journal on CoinDCX's take the same side on 99.7% of the last 12
   months (2,056 alerts; `research/live_filters_check.py`, part `live-filters`).
   `tests/test_live_daily_filters.py`.
+- **Partial and the Losing phase in added strategies (2026-12-25, lakky: "yes make live bot to do it").** Spec `partQ` /
+  `partAt`: that % of the position closes at market once the trade is `partAt` R up (`take_part`), the rest keeps its stop and
+  exits; `r` / `pnl` are the whole trade's (`whole_r`), `exit_price` the rest's, `order["part"]` what came off. CoinDCX has one
+  position a coin and no reduce-only: the order is sized from the position read right before it, never sent twice within
+  `PART_RETRY_SECONDS`, and one that lands after the stop (position found the other way round, `turned`) is closed at once.
+  Too small to split = the whole trade runs on. Not on Delta. Spec `lp` = `losing_phase.py`, the journal's lpNorm / botLpClock /
+  lpAltPatch: change both together. It counts only trades the bot took with that strategy (`state["phases"]`), so it starts
+  clean. `coindcx_live.py --self-test` also closes half of a position now. `tests/test_live_losing_phase.py`.
 - **Live bot audit (weekly audit, 2026-12-13).** `coindcx_live.py`: a limit that filled and closed between two ticks
   (the order gone, no position) was booked `r=None`, so its loss reached neither `realized` nor the kill switch
   (leftover since 15 Nov). Now `round_trip` reads the exchange's fills: a fill of half its size or more = it opened
