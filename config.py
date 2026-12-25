@@ -822,6 +822,15 @@ COINDCX_LIVE_TL_SHIFT_TO_R = COINDCX_DEMO_SHIFT_TO_R
 COINDCX_LIVE_TL_RISK = env_float("VICTUS_COINDCX_LIVE_TL_RISK", 0.0)
 COINDCX_LIVE_FIB_RISK = env_float("VICTUS_COINDCX_LIVE_FIB_RISK", 0.0)
 COINDCX_LIVE_TREND_RISK = env_float("VICTUS_COINDCX_LIVE_TREND_RISK", 0.0)
+# Step up risk (lakky, 2026-12-25: "also add setup risk in live bot"): the journal's Demo account rule. Capital = START + what
+# the trades closed since FROM made. Each STEP it grows over START, COINDCX_LIVE_RISK goes up by ADD ("add") or to PCT % of the
+# step reached ("pct"); back under a step it goes down again, never under COINDCX_LIVE_RISK. All in USDT. "off" = one risk.
+COINDCX_LIVE_UP_MODE = "off"
+COINDCX_LIVE_UP_START = 0.0
+COINDCX_LIVE_UP_STEP = 0.0
+COINDCX_LIVE_UP_ADD = 0.0
+COINDCX_LIVE_UP_PCT = 0.0
+COINDCX_LIVE_UP_FROM = 0
 # Delta-listed coins trade on Delta India (lakky, 2026-11-15: lower fees) once DELTA_API_KEY /
 # DELTA_API_SECRET reach the bot; VICTUS_LIVE_DELTA=0 keeps everything on CoinDCX.
 # Off by default since 2026-12-10 (lakky: "for now only coindcx", Delta API issue): new trades go to CoinDCX,

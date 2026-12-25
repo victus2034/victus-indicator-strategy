@@ -14,7 +14,10 @@ class FakeDcx:
         return {"min_quantity": 1, "quantity_increment": 1, "price_increment": 0.0001, "min_notional": 6}
 
     def create_order(self, pair, side, kind, qty, lev, price=None):
-        self.calls.append(("buy", pair, qty, lev))
+        self.calls.append((side, pair, qty, lev))
+        if side == "sell":                   # one position a coin: the other side takes its quantity off
+            self.pos["active_pos"] -= qty
+            return {"id": "o2"}
         self.pos = {"id": "p1", "pair": pair, "active_pos": qty, "avg_price": 2.0}
         return {"id": "o1"}
 
@@ -42,7 +45,8 @@ class SelfTest(unittest.TestCase):
     def test_round_trip_passes(self):
         ex = FakeDcx()
         self.assertTrue(live.self_test("XRPUSD", ex, wait=0, price=2.0))
-        self.assertEqual(ex.calls[0], ("buy", "B-XRP_USDT", 4, 2))         # 6 x 1.2 / 2 = 3.6 -> 4 above min notional
+        self.assertEqual(ex.calls[0], ("buy", "B-XRP_USDT", 8, 2))         # 6 x 1.2 / 2 = 3.6 -> 4 above min notional, twice
+        self.assertEqual(ex.calls[3], ("sell", "B-XRP_USDT", 4, 2))        # the Partial: half of it
         self.assertEqual([c[1] for c in ex.calls if c[0] == "stop"], [1.9, 1.94])
         self.assertEqual(ex.calls[-1], ("exit", "p1"))
         self.assertIsNone(ex.pos)

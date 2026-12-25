@@ -61,7 +61,9 @@ def days_needed(specs):
     """Days of candles that settle every row of these strategies: 8 lengths of the longest EMA (what is left of the first
     candle is then under a millionth). A coin costs a request for every 200 days, in the minute the daily close is
     traded, so slot 1's EMA50 reads 400 days and not the most an EMA can need."""
-    longest = max([0] + [max(parse_ema(spec["ema"])[2]) for spec in specs if spec.get("ema")])
+    keys = [spec["ema"] for spec in specs if spec.get("ema")]
+    keys += [value for spec in specs for row, value in (spec.get("lp") or {}).get("tests", ()) if row == "ema"]
+    longest = max([0] + [max(parse_ema(key)[2]) for key in keys])
     return max(HISTORY_DAYS[0], min(HISTORY_DAYS[1], 8 * longest))
 
 
