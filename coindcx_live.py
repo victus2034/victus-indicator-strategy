@@ -315,6 +315,13 @@ SETTINGS = {
     "tlRisk": ("COINDCX_LIVE_TL_RISK", NUM, 0.0, 25.0),
     "fibRisk": ("COINDCX_LIVE_FIB_RISK", NUM, 0.0, 25.0),
     "trendRisk": ("COINDCX_LIVE_TREND_RISK", NUM, 0.0, 25.0),
+    # Step up risk (2026-12-25): the risk grows with the capital, coindcx_live.stepped
+    "upMode": ("COINDCX_LIVE_UP_MODE", ("off", "add", "pct")),
+    "upStart": ("COINDCX_LIVE_UP_START", NUM, 0.0, 1e6),            # capital when it was turned on, USDT
+    "upStep": ("COINDCX_LIVE_UP_STEP", NUM, 0.0, 1e6),
+    "upAdd": ("COINDCX_LIVE_UP_ADD", NUM, 0.0, 25.0),
+    "upPct": ("COINDCX_LIVE_UP_PCT", NUM, 0.0, 100.0),
+    "upFrom": ("COINDCX_LIVE_UP_FROM", TS, 0, 0),                   # trades closed since then count
     # setups
     "breaks": ("COINDCX_LIVE_BREAKS", BOOL),
     "touches": ("COINDCX_LIVE_TOUCHES", BOOL),
@@ -790,12 +797,12 @@ def apply_settings(state, now, path=None):
 
 def fmt_value(v):
     if isinstance(v, tuple) and v and isinstance(v[0], dict):
-        return [{k: list(x) if isinstance(x, tuple) else x for k, x in spec.items()} for spec in v]
+        return json.loads(json.dumps(v))        # lists all the way down, as the state file gives them back
     return list(v) if isinstance(v, tuple) else v
 
 
 def fmt_setting(v, name=""):
-    if name == "COINDCX_LIVE_KILL_FROM":
+    if name in ("COINDCX_LIVE_KILL_FROM", "COINDCX_LIVE_UP_FROM"):
         return f"{datetime.fromtimestamp(v, scanner.IST):%d %b %H:%M IST}" if v else "the start"
     if isinstance(v, tuple) and (not v or isinstance(v[0], dict)) and name == "COINDCX_LIVE_CUSTOM":
         return " + ".join(spec["name"] for spec in v) or "none"
@@ -1358,6 +1365,40 @@ def setup_risk(order):
     return own if own > 0 else config.COINDCX_LIVE_RISK
 
 
+RISK_MOST = SETTINGS["risk"][3]     # USDT: a stepped-up risk stops here too, as the setting does
+
+
+def stepped(state):
+    """(risk now, steps up, capital) under Step up risk: the journal's demoUpRisk on START + the money of the trades closed
+    since FROM. Off, or a number missing: (COINDCX_LIVE_RISK, 0, None)."""
+    base, mode = config.COINDCX_LIVE_RISK, config.COINDCX_LIVE_UP_MODE
+    start, step = config.COINDCX_LIVE_UP_START, config.COINDCX_LIVE_UP_STEP
+    if mode not in ("add", "pct") or not (start > 0 and step > 0):
+        return base, 0, None
+    capital = start + sum(o["pnl"] for o in state["orders"].values() if isinstance(o.get("pnl"), (int, float))
+                          and o.get("exit_ts") and o["exit_ts"] >= (config.COINDCX_LIVE_UP_FROM or 0))
+    k = max(0, math.floor((capital - start) / step + 1e-9))
+    risk = base
+    if k > 0:
+        risk = base + k * config.COINDCX_LIVE_UP_ADD if mode == "add" else (start + k * step) * config.COINDCX_LIVE_UP_PCT / 100
+    return max(base, min(risk, RISK_MOST)), k, round(capital, 4)
+
+
+def risk_now(state, order):
+    """USDT this order may lose at its stop: its strategy's risk, up by the same share as the account's."""
+    return min(setup_risk(order) * stepped(state)[0] / config.COINDCX_LIVE_RISK, max(RISK_MOST, setup_risk(order)))
+
+
+def note_step(state, now):
+    """The step as the journal shows it (state["step"]), and a line in the run log when the risk moves."""
+    risk, k, capital = stepped(state)
+    was, step = state.get("step"), None if capital is None else {"risk": round(risk, 4), "up": k, "capital": round(capital, 2)}
+    if step != was:
+        state["step"] = step
+    if step and was and step["risk"] != was["risk"]:
+        note(state, f"📶 risk a trade {was['risk']:g} → {step['risk']:g} USDT (capital {step['capital']:g})", now)
+
+
 def alert_sl(plan):
     """The alert's own stop as a float, or None when the record has no usable one."""
     try:
@@ -1430,7 +1471,7 @@ def break_stop(order, entry, side):
 def note_kill(state):
     """The kill switch as the journal shows it: how far the closed trades sit under their best point, the limit
     (0 = off) and the restart time, in money. Changes only when a trade closes or a setting moves."""
-    limit = config.COINDCX_LIVE_MAX_DRAWDOWN_R * config.COINDCX_LIVE_RISK if config.COINDCX_LIVE_MAX_DRAWDOWN_R > 0 else 0
+    limit = config.COINDCX_LIVE_MAX_DRAWDOWN_R * stepped(state)[0] if config.COINDCX_LIVE_MAX_DRAWDOWN_R > 0 else 0
     kill = {"down": round(drawdown(state), 2), "limit": round(limit, 2), "from": int(config.COINDCX_LIVE_KILL_FROM or 0)}
     kill["tripped"] = bool(limit) and kill["down"] >= limit - 1e-9
     if state.get("kill") != kill:
@@ -1442,9 +1483,10 @@ def blocked(state, order, now, btc_move=btc_move_today):
     """Why a new order may not go in now, or None."""
     active = [o for o in state["orders"].values() if o["status"] in ACTIVE and o is not order]
     dd = drawdown(state)
-    if config.COINDCX_LIVE_MAX_DRAWDOWN_R > 0 and dd >= config.COINDCX_LIVE_MAX_DRAWDOWN_R * config.COINDCX_LIVE_RISK - 1e-9:
+    risk = stepped(state)[0]
+    if config.COINDCX_LIVE_MAX_DRAWDOWN_R > 0 and dd >= config.COINDCX_LIVE_MAX_DRAWDOWN_R * risk - 1e-9:
         return (f"kill switch: {dd:.2f} down from the best point "
-                f"(limit {config.COINDCX_LIVE_MAX_DRAWDOWN_R:g}R = {config.COINDCX_LIVE_MAX_DRAWDOWN_R * config.COINDCX_LIVE_RISK:g})")
+                f"(limit {config.COINDCX_LIVE_MAX_DRAWDOWN_R:g}R = {config.COINDCX_LIVE_MAX_DRAWDOWN_R * risk:g})")
     if config.COINDCX_LIVE_MAX_LOSS > 0 and state["realized"] <= -config.COINDCX_LIVE_MAX_LOSS:
         return f"kill switch: loss so far {state['realized']:.2f}"
     if config.COINDCX_LIVE_MAX_OPEN > 0 and len(active) >= config.COINDCX_LIVE_MAX_OPEN:
@@ -1521,7 +1563,7 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
             note(state, f"⏭️ {head} skipped: {order['reason']}", now)
             return order
         ins = ex.instrument(pair)
-        qty, risk = quantity(entry, sl, ins, setup_risk(order))
+        qty, risk = quantity(entry, sl, ins, risk_now(state, order))
         if not qty:
             order.update(status="skipped", reason=risk)
             note(state, f"⏭️ {head} skipped: {risk}", now)
@@ -2267,6 +2309,7 @@ def run_tick(now=None, dry_run=False, remote=False):
     tick(state, ex, remote_records() if remote else demo.load_records(), now)
     rebook_closed(state, ex, now)       # past trades at the exchange's own closing price (2026-12-06)
     note_kill(state)
+    note_step(state, now)
     if not dry_run:
         post(state)
         save_state(state)

@@ -777,6 +777,12 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   Too small to split = the whole trade runs on. Not on Delta. Spec `lp` = `losing_phase.py`, the journal's lpNorm / botLpClock /
   lpAltPatch: change both together. It counts only trades the bot took with that strategy (`state["phases"]`), so it starts
   clean. `coindcx_live.py --self-test` also closes half of a position now. `tests/test_live_losing_phase.py`.
+- **Step up risk (2026-12-25, lakky: "also add setup risk in live bot").** The journal's Demo account rule on real trades: settings
+  `upMode` (off / add / pct), `upStart`, `upStep`, `upAdd`, `upPct`, `upFrom` (`COINDCX_LIVE_UP_*`, off by default). Capital = START +
+  the pnl of the trades closed since FROM (not the wallet: a deposit does not raise the risk). Each STEP over START the risk goes up by ADD
+  or to PCT % of the step reached, down again under it, never under `COINDCX_LIVE_RISK` nor over 25 USDT (`stepped`). A strategy with its
+  own risk moves by the same share (`risk_now`); the kill switch counts in the risk of the moment. `state["step"]` shows it to the journal
+  (`demoUpRisk` there: change both together). `tests/test_live_step_up_risk.py`.
 - **Live bot audit (weekly audit, 2026-12-13).** `coindcx_live.py`: a limit that filled and closed between two ticks
   (the order gone, no position) was booked `r=None`, so its loss reached neither `realized` nor the kill switch
   (leftover since 15 Nov). Now `round_trip` reads the exchange's fills: a fill of half its size or more = it opened
