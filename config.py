@@ -113,8 +113,14 @@ CRYPTO_WATCHLIST = [
     "ONDOUSD",
     "ARBUSD",
     "ETCUSD",
-    # 2026-12-26 (lakky: "yes remove it i dont want to compromise on quality"): BONK ATOM JUP CRV (volume not steady
-    # at 10M a day any more) and TIA (17x volume day 16 Oct) out, by that day's fill50 audit.
+    # 2026-12-26: BONK ATOM JUP CRV (volume not steady at 10M a day any more) and TIA (17x volume day 16 Oct) went out
+    # by that day's fill50 audit and came back an hour later (lakky: "add those again which we removed"): taking them
+    # out had also erased their past trades from the journal's backtest.
+    "ATOMUSD",
+    "CRVUSD",
+    "JUPUSD",
+    "1000BONKUSD",
+    "TIAUSD",
     # 2026-12-26 (lakky: "if you find PUMP and LIT anywhere then take its data"): both pass the fill50 checks but have
     # no Bitunix perp, so their candles are CoinDCX's own (COINDCX_CANDLE_STARTS, coindcx_data.py).
     "PUMPUSD",
@@ -134,7 +140,7 @@ COMMODITY_SYMBOLS = {"XAUUSD", "XAGUSD"}
 # MAGIC, BAT, CT) all left in the 2026-10-16 volume cut, so it is empty.
 # 2026-12-09 (lakky): FET ICP CRV AERO ATOM (the 2026-11-29 no-Delta five) dropped.
 # 2026-12-10 (lakky, CoinDCX only): FET ICP CRV ATOM back (fill50 audit).
-NOT_DELTA_LISTED_CRYPTO: set[str] = {"FETUSD", "ICPUSD", "PUMPUSD", "LITUSD", "XAUUSD", "XAGUSD"}   # Delta has XAUT, not XAU / XAG
+NOT_DELTA_LISTED_CRYPTO: set[str] = {"FETUSD", "ICPUSD", "CRVUSD", "ATOMUSD", "PUMPUSD", "LITUSD", "XAUUSD", "XAGUSD"}   # Delta has XAUT, not XAU / XAG
 
 # Non-crypto contracts, kept apart from the crypto list.
 # XAUT replaced PAXG here: both are gold, and XAUT traded $3.0B over seven days
@@ -169,14 +175,14 @@ DELTA_LISTED_SYMBOLS = {
     "AVAXUSD", "INJUSD", "AAVEUSD", "TAOUSD",
     # 2026-11-29 consistency additions that are live Delta perps (part vol-consistency).
     "ASTERUSD", "BCHUSD", "VVVUSD",
-    "DOTUSD", "FILUSD",
+    "DOTUSD", "FILUSD", "JUPUSD",
     "TRUMPUSD",
     "XMRUSD",
     "TRXUSD",
     "XLMUSD",
     # 2026-12-10 fill50 additions that are Delta perps (top50 audit's Delta list; 1000SHIB / 1000BONK as before).
-    "1000SHIBUSD", "ZROUSD", "APTUSD", "ETHFIUSD", "OPUSD",
-    "LTCUSD", "ONDOUSD", "ARBUSD", "ETCUSD",
+    "1000SHIBUSD", "ZROUSD", "APTUSD", "ETHFIUSD", "OPUSD", "1000BONKUSD",
+    "LTCUSD", "ONDOUSD", "ARBUSD", "ETCUSD", "TIAUSD",
 }
 
 DELTA_API_BASE_URL = "https://api.india.delta.exchange"
