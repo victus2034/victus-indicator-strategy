@@ -115,6 +115,10 @@ CRYPTO_WATCHLIST = [
     "ETCUSD",
     # 2026-12-26 (lakky: "yes remove it i dont want to compromise on quality"): BONK ATOM JUP CRV (volume not steady
     # at 10M a day any more) and TIA (17x volume day 16 Oct) out, by that day's fill50 audit.
+    # 2026-12-26 (lakky: "if you find PUMP and LIT anywhere then take its data"): both pass the fill50 checks but have
+    # no Bitunix perp, so their candles are CoinDCX's own (COINDCX_CANDLE_STARTS, coindcx_data.py).
+    "PUMPUSD",
+    "LITUSD",
     # 2026-12-10 (lakky, card "Add gold + silver (XAU, XAG)"): CoinDCX lists gold B-XAU_USDT and silver
     # B-XAG_USDT (research/coindcx_instruments.py, part dcx-list); the CoinDCX self-test on XAUUSD passed every
     # step (buy, stop, stop move, exit). Here so the bot trades them and their candles come from Bitunix
@@ -130,7 +134,7 @@ COMMODITY_SYMBOLS = {"XAUUSD", "XAGUSD"}
 # MAGIC, BAT, CT) all left in the 2026-10-16 volume cut, so it is empty.
 # 2026-12-09 (lakky): FET ICP CRV AERO ATOM (the 2026-11-29 no-Delta five) dropped.
 # 2026-12-10 (lakky, CoinDCX only): FET ICP CRV ATOM back (fill50 audit).
-NOT_DELTA_LISTED_CRYPTO: set[str] = {"FETUSD", "ICPUSD", "XAUUSD", "XAGUSD"}   # Delta has XAUT, not XAU / XAG
+NOT_DELTA_LISTED_CRYPTO: set[str] = {"FETUSD", "ICPUSD", "PUMPUSD", "LITUSD", "XAUUSD", "XAGUSD"}   # Delta has XAUT, not XAU / XAG
 
 # Non-crypto contracts, kept apart from the crypto list.
 # XAUT replaced PAXG here: both are gold, and XAUT traded $3.0B over seven days
@@ -205,6 +209,12 @@ BITUNIX_XSTOCK_PAIRS = {
     "TSLAXUSD": "TSLAUSDT",
     "SNDKBUSD": "SNDKUSDT",
     "QQQXUSD": "QQQUSDT",       # listed, 230 days of 1d candles (2026-11-08)
+}
+# Coins Bitunix does not list: their candles come from CoinDCX, from this day on (its first candle of the coin as it is
+# now; LIT was another coin, Litentry, until Jan 2025 and those candles are still served under the name).
+COINDCX_CANDLE_STARTS = {
+    "PUMPUSDT": 1762300800,    # 2025-11-05
+    "LITUSDT": 1773705600,     # 2026-03-17
 }
 BITUNIX_SYMBOLS = set(CRYPTO_WATCHLIST) | set(BITUNIX_XSTOCK_PAIRS)
 USE_LIVE_TICKER = env_flag("VICTUS_USE_LIVE_TICKER")

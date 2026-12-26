@@ -17,6 +17,7 @@ import pandas as pd
 import requests
 
 import bitunix_data
+import coindcx_data
 import config
 from config import (
     ALERT_COOLDOWN_SECONDS,
@@ -1019,6 +1020,8 @@ def fetch_symbol_ohlcv(symbol):
             ohlcv = require_fresh_ohlcv(fetch_bitunix_ohlcv(symbol), "bitunix")
             exchange_name = "bitunix"
         except Exception as error:
+            if coindcx_data.uses_coindcx(bitunix_data.pair_for(symbol, symbol)):
+                raise    # LIT is another coin on some venues below: skip the pass rather than chart that one
             print(f"{symbol} Bitunix candles unavailable, using Delta: {str(error)[:80]}")
             last_error = error
             ohlcv = None

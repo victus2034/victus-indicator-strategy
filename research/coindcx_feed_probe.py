@@ -47,6 +47,29 @@ def day(ts):
     return time.strftime("%Y-%m-%d %H:%M", time.gmtime(ts))
 
 
+def through_the_scanner():
+    """The scanner's own code on the coins CoinDCX feeds: charts, price, zones and what a pass would alert."""
+    import config
+    import fib_trendline_data as data
+    import fib_trendline_scanner as fib
+    import scanner
+    lines = ["## Through the scanner's own code", ""]
+    coins = [s for s in config.CRYPTO_WATCHLIST if s[:-3] + "USDT" in config.COINDCX_CANDLE_STARTS]
+    for symbol in coins:
+        pair, now = symbol[:-3] + "USDT", time.time()
+        charts = data.crypto_charts(symbol, ("4h", "1d", "1w", "1M"), now, source="bitunix")
+        lines.append(f"- {symbol} charts: " + ", ".join(f"{tf} {len(c)} from {day(c[0][0])} to {day(c[-1][0])}" for tf, c in charts.items()))
+        lines.append(f"- {symbol} price {bitunix_data.last_price(pair)}, forming 4h {bitunix_data.forming_candle(pair, '4h')}, "
+                     f"daily trend {scanner.daily_trend(symbol)}")
+        candles, venue = scanner.fetch_symbol_ohlcv(symbol)[:2]
+        lines.append(f"- {symbol} zone chart: {len(candles)} candles from {venue}, newest {day(candles[-1][0] // 1000)}")
+    fib.CRYPTO_WATCHLIST[:] = [s for s in fib.CRYPTO_WATCHLIST if s in coins]
+    fib.scanner.active_watchlist = lambda: list(coins)
+    found = fib.scan_crypto(fib.FIB_TL_TIMEFRAMES, time.time())
+    lines.append(f"- one fib / trendline pass over {', '.join(coins)}: {str(found)[:900]}")
+    return lines
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     lines = [f"# CoinDCX candles as an alert feed ({time.strftime('%d %b %Y %H:%M', time.gmtime())} UTC)", ""]
@@ -94,6 +117,7 @@ def main():
             lines.append(f"- 90 days: median {med / 1e6:.1f}M a day, biggest volume day {vals[top] / med:.1f}x ({day(last[top][0])}), "
                          f"biggest day move {move:.0f}%, days >= 10M {sum(v >= 1e7 for v in vals)}/{len(vals)}")
         lines.append("")
+    lines += through_the_scanner() + [""]
     (OUT / "FEED.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

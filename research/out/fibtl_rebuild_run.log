@@ -16,85 +16,82 @@
 
 1 Failed download:
 ['EMBASSY.NS']: KeyError('tradingPeriods')
-crypto ZECUSD: 475 alerts (36s)
-crypto ETHUSD: 511 alerts (47s)
-crypto BTCUSD: 499 alerts (47s)
-crypto SOLUSD: 459 alerts (47s)
-crypto HYPEUSD: 408 alerts (73s)
-crypto XRPUSD: 518 alerts (81s)
-crypto NEARUSD: 483 alerts (82s)
-crypto DOGEUSD: 545 alerts (92s)
-crypto SUIUSD: 490 alerts (109s)
-crypto ENAUSD: 360 alerts (124s)
-crypto UNIUSD: 572 alerts (126s)
+crypto ZECUSD: 478 alerts (36s)
+crypto ETHUSD: 514 alerts (45s)
+crypto BTCUSD: 499 alerts (46s)
+crypto SOLUSD: 466 alerts (46s)
+crypto HYPEUSD: 410 alerts (71s)
+crypto XRPUSD: 521 alerts (81s)
+crypto NEARUSD: 483 alerts (81s)
+crypto DOGEUSD: 549 alerts (91s)
+crypto SUIUSD: 491 alerts (107s)
+crypto ENAUSD: 361 alerts (122s)
 crypto BNBUSD: 598 alerts (127s)
-crypto 1000PEPEUSD: 445 alerts (142s)
-crypto WLDUSD: 452 alerts (158s)
+crypto UNIUSD: 581 alerts (127s)
+crypto 1000PEPEUSD: 447 alerts (141s)
+crypto WLDUSD: 459 alerts (157s)
 crypto ADAUSD: 482 alerts (163s)
-crypto LINKUSD: 488 alerts (164s)
-crypto AVAXUSD: 526 alerts (187s)
-crypto INJUSD: 449 alerts (192s)
-crypto TAOUSD: 491 alerts (195s)
-crypto AAVEUSD: 493 alerts (199s)
-crypto TRUMPUSD: 303 alerts (214s)
-crypto ASTERUSD: 376 alerts (214s)
-crypto VVVUSD: 379 alerts (225s)
-crypto BCHUSD: 449 alerts (231s)
-crypto JUPUSD: 398 alerts (259s)
-crypto DOTUSD: 540 alerts (259s)
-crypto FILUSD: 567 alerts (260s)
-crypto XMRUSD: 377 alerts (265s)
-crypto 1000SHIBUSD: 420 alerts (294s)
-crypto ZROUSD: 426 alerts (295s)
-crypto TRXUSD: 652 alerts (304s)
-crypto XLMUSD: 590 alerts (305s)
-crypto ICPUSD: 509 alerts (328s)
-crypto APTUSD: 552 alerts (336s)
-crypto ETHFIUSD: 402 alerts (336s)
-crypto FETUSD: 346 alerts (337s)
-crypto ATOMUSD: 434 alerts (364s)
-crypto 1000BONKUSD: 338 alerts (370s)
-crypto OPUSD: 486 alerts (373s)
-crypto CRVUSD: 493 alerts (381s)
-crypto ONDOUSD: 464 alerts (403s)
-crypto LTCUSD: 529 alerts (409s)
-crypto ARBUSD: 444 alerts (411s)
-crypto ETCUSD: 514 alerts (425s)
-crypto XAUUSD: 401 alerts (428s)
-crypto XAGUSD: 300 alerts (429s)
-crypto TIAUSD: 324 alerts (431s)
-replay done: 137865 alerts (652s)
-# Fib + trendline backtest rebuilt under today's rules (2026-06-01 to 2026-12-24 15:37 IST)
+crypto LINKUSD: 494 alerts (164s)
+crypto AVAXUSD: 530 alerts (186s)
+crypto INJUSD: 450 alerts (191s)
+crypto TAOUSD: 492 alerts (195s)
+crypto AAVEUSD: 495 alerts (199s)
+crypto TRUMPUSD: 304 alerts (212s)
+crypto ASTERUSD: 378 alerts (214s)
+crypto VVVUSD: 380 alerts (226s)
+crypto BCHUSD: 457 alerts (231s)
+crypto DOTUSD: 542 alerts (257s)
+crypto XMRUSD: 391 alerts (259s)
+crypto FILUSD: 573 alerts (259s)
+crypto TRXUSD: 653 alerts (276s)
+crypto ZROUSD: 429 alerts (290s)
+crypto 1000SHIBUSD: 422 alerts (293s)
+crypto XLMUSD: 590 alerts (302s)
+crypto ICPUSD: 509 alerts (310s)
+crypto FETUSD: 346 alerts (326s)
+crypto APTUSD: 554 alerts (331s)
+crypto ETHFIUSD: 405 alerts (334s)
+crypto OPUSD: 486 alerts (347s)
+crypto ONDOUSD: 464 alerts (364s)
+crypto PUMPUSD: 338 alerts (368s)
+crypto LTCUSD: 535 alerts (369s)
+crypto ARBUSD: 444 alerts (370s)
+crypto LITUSD: 371 alerts (371s)
+crypto XAUUSD: 403 alerts (384s)
+crypto ETCUSD: 520 alerts (385s)
+crypto XAGUSD: 305 alerts (385s)
+replay done: 136734 alerts (572s)
+# Fib + trendline backtest rebuilt under today's rules (2026-06-01 to 2026-12-26 12:03 IST)
 
-Fibs at every live level (4H L2-L4, 1D+ L1-L4, 2R + BE, hold 20), trendlines lakky's stop + 1R; 0.75% band, 3% on 1W/1M. Crypto on Bitunix (as live), NSE on Yahoo. Net after fees; % = R x the trade's stop distance. 239 fills within 15 min of US CPI/PPI/FOMC left out. Open trades are not counted.
+Fibs at every live level (4H L2-L4, 1D+ L1-L4, 2R + BE, hold 20), trendlines lakky's stop + 1R; 0.75% band, 3% on 1W/1M. Crypto on Bitunix (as live), NSE on Yahoo. Net after fees; % = R x the trade's stop distance. 229 fills within 15 min of US CPI/PPI/FOMC left out. Open trades are not counted.
 
 | market | kind | tf | alerts | closed trades | win % | total R | R/trade | %/trade |
 |---|---|---|---|---|---|---|---|---|
-| CRYPTO | TL broken | 4H | 2578 | 2528 | 50% | -107.5 | -0.04 | -0.01% |
-| CRYPTO | TL broken | 1D | 441 | 412 | 59% | +71.7 | +0.17 | +2.10% |
-| CRYPTO | TL broken | 1W | 61 | 46 | 43% | -6.3 | -0.14 | -6.57% |
-| CRYPTO | fib | 4H | 3806 | 2782 | 15% | -427.6 | -0.15 | -0.30% |
-| CRYPTO | fib | 1D | 564 | 478 | 15% | -74.5 | -0.16 | -0.67% |
-| CRYPTO | fib | 1W | 49 | 45 | 13% | -11.7 | -0.26 | -1.88% |
+| CRYPTO | TL broken | 4H | 2466 | 2417 | 50% | -118.0 | -0.05 | -0.01% |
+| CRYPTO | TL broken | 1D | 408 | 383 | 60% | +71.0 | +0.19 | +2.15% |
+| CRYPTO | TL broken | 1W | 54 | 42 | 43% | -6.3 | -0.15 | -6.99% |
+| CRYPTO | fib | 4H | 3719 | 2746 | 16% | -402.8 | -0.15 | -0.27% |
+| CRYPTO | fib | 1D | 564 | 484 | 15% | -67.7 | -0.14 | -0.58% |
+| CRYPTO | fib | 1W | 59 | 54 | 13% | -15.9 | -0.29 | -2.19% |
 | CRYPTO | fib | 1M | 10 | 9 | 0% | -2.0 | -0.23 | -3.62% |
-| CRYPTO | trendline | 4H | 5663 | 4198 | 40% | -1255.5 | -0.30 | -0.33% |
-| CRYPTO | trendline | 1D | 747 | 650 | 27% | -350.9 | -0.54 | -0.86% |
-| CRYPTO | trendline | 1W | 85 | 74 | 32% | -29.9 | -0.40 | +0.52% |
+| CRYPTO | trendline | 4H | 5432 | 4032 | 40% | -1220.4 | -0.30 | -0.34% |
+| CRYPTO | trendline | 1D | 700 | 605 | 28% | -316.5 | -0.52 | -0.82% |
+| CRYPTO | trendline | 1W | 76 | 67 | 33% | -26.6 | -0.40 | +0.69% |
 | NSE | TL broken | 4H | 3600 | 3453 | 51% | -157.4 | -0.05 | +0.06% |
 | NSE | TL broken | 1D | 1798 | 1678 | 50% | -74.1 | -0.04 | -0.07% |
 | NSE | TL broken | 1W | 309 | 237 | 40% | -52.0 | -0.22 | -2.45% |
 | NSE | TL broken | 1M | 39 | 13 | 23% | -7.2 | -0.55 | -8.63% |
 | NSE | fib | 4H | 5748 | 4292 | 18% | -697.9 | -0.16 | -0.17% |
 | NSE | fib | 1D | 2942 | 2297 | 16% | -326.4 | -0.14 | -0.26% |
-| NSE | fib | 1W | 768 | 477 | 21% | -68.0 | -0.14 | -0.21% |
+| NSE | fib | 1W | 786 | 480 | 20% | -70.2 | -0.15 | -0.22% |
 | NSE | fib | 1M | 166 | 104 | 12% | -28.0 | -0.27 | -0.57% |
 | NSE | trendline | 4H | 7417 | 5646 | 39% | -1967.1 | -0.35 | -0.38% |
 | NSE | trendline | 1D | 3452 | 2747 | 40% | -855.2 | -0.31 | -0.39% |
-| NSE | trendline | 1W | 725 | 436 | 36% | -166.9 | -0.38 | -0.47% |
+| NSE | trendline | 1W | 734 | 437 | 36% | -167.9 | -0.38 | -0.48% |
 | NSE | trendline | 1M | 60 | 48 | 48% | -5.6 | -0.12 | -0.15% |
 
-Check: live fib / TL alerts since 2026-10-21 the replay also sends (same level key, within 3 days): fib 1D+ 573/1547, fib 4H 1280/1954, trendline 1D+ 686/1599, trendline 4H 2004/3972
+Check: live fib / TL alerts since 2026-10-21 the replay also sends (same level key, within 3 days): fib 1D+ 586/1548, fib 4H 1277/1967, trendline 1D+ 692/1601, trendline 4H 2039/4100
 
 
-Alerts by level: L2 5784, L3 4568, L4 3701, TL 26975
+Alerts by level: L2 5768, L3 4550, L4 3676, TL 26545
 
