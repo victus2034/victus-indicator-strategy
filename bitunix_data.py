@@ -26,6 +26,7 @@ import time
 
 import requests
 
+import coindcx_data
 from config import (
     BITUNIX_API_BASE_URL,
     BITUNIX_MIN_REQUEST_GAP_SECONDS,
@@ -108,7 +109,10 @@ def klines(pair, interval, start, end):
     Pages backwards from end: each page is the newest 200 opening before its
     endTime, a candle open, and the next page ends at the oldest candle seen.
     A short page means the listing (or start) was reached.
+    A coin Bitunix does not list is read from CoinDCX (coindcx_data), same shape.
     """
+    if coindcx_data.uses_coindcx(pair):
+        return coindcx_data.klines(pair, interval, start, end)
     if interval not in INTERVALS:
         raise ValueError(f"Bitunix has no {interval} interval")
     step = _PAGE_STEP.get(interval)
@@ -172,6 +176,8 @@ def forming_candle(pair, interval, now=None):
 
 def last_price(pair):
     """The latest trade price: the close of the newest 1m candle."""
+    if coindcx_data.uses_coindcx(pair):
+        return coindcx_data.last_price(pair)
     now_ms = int(time.time() * 1000)
     rows = _request(pair, "1m", now_ms - 10 * 60_000, now_ms, 5)
     if not rows:

@@ -17,7 +17,7 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            self.assertEqual(len(config.CRYPTO_WATCHLIST), 42)
+            self.assertEqual(len(config.CRYPTO_WATCHLIST), 44)
             self.assertLessEqual(len(config.CRYPTO_WATCHLIST), 100)
             self.assertEqual(
                 config.WATCHLIST,
@@ -59,7 +59,7 @@ class CryptoConfigTests(unittest.TestCase):
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.DELTA_LISTED_SYMBOLS)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
-            for symbol in ("JCTUSD", "AKEUSD", "IRYSUSD", "BTWUSD", "AINUSD", "INITUSD", "PUMPUSD"):
+            for symbol in ("JCTUSD", "AKEUSD", "IRYSUSD", "BTWUSD", "AINUSD", "INITUSD"):
                 self.assertNotIn(symbol, config.WATCHLIST)
 
     def test_consistency_additions_2026_11_29(self):
@@ -75,9 +75,9 @@ class CryptoConfigTests(unittest.TestCase):
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
             # 2026-12-10 (lakky, CoinDCX only): FET ICP CRV ATOM back, not on Delta.
-            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, {"FETUSD", "ICPUSD", "XAUUSD", "XAGUSD"})
+            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, {"FETUSD", "ICPUSD", "PUMPUSD", "LITUSD", "XAUUSD", "XAGUSD"})
             for symbol in ("PENGUUSD", "FARTCOINUSD", "AEROUSD", "AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD",
-                           "USELESSUSD", "WLFIUSD", "XPLUSD", "HBARUSD", "DASHUSD", "PUMPUSD", "LITUSD"):
+                           "USELESSUSD", "WLFIUSD", "XPLUSD", "HBARUSD", "DASHUSD"):
                 self.assertNotIn(symbol, config.WATCHLIST)
 
     def test_fill50_additions_2026_12_10(self):
