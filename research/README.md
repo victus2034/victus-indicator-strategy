@@ -39,3 +39,8 @@ Closed without bringing files in (the script and report stay on the PR):
 - [#118](https://github.com/victus2034/victus-indicator-strategy/pull/118) Coin list against CoinDCX volume, 4 Dec: all 44 still passed. Replaced by the top 50 audits of 9-10 Dec.
 
 `zone-rebuild` / `zone-rebuild-apply` ([#67](https://github.com/victus2034/victus-indicator-strategy/pull/67)) redo the S/R zone history for the journal.
+
+`fill50`, 26 Dec 2026: BONK ATOM JUP CRV TIA failed and left the scanner. Good coins at each year end since 2020 (same
+rules, Binance futures): 18, 70, 44, 90, 104, 39, and 43 in Nov 2026; about 41 of the 70 of 2021 later lost 90%.
+`dcx-feed`: CoinDCX's own candles are as clean as Bitunix's (0.02-0.06% apart on the median candle), so they feed PUMP and
+LIT, which Bitunix does not list.
