@@ -17,7 +17,7 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            self.assertEqual(len(config.CRYPTO_WATCHLIST), 47)
+            self.assertEqual(len(config.CRYPTO_WATCHLIST), 42)
             self.assertLessEqual(len(config.CRYPTO_WATCHLIST), 100)
             self.assertEqual(
                 config.WATCHLIST,
@@ -70,12 +70,12 @@ class CryptoConfigTests(unittest.TestCase):
             import config
 
             # 2026-12-09 (lakky): only these six stay; the other 15 were trimmed.
-            added = ["TRUMPUSD", "XMRUSD", "TRXUSD", "XLMUSD", "DOTUSD", "FILUSD", "JUPUSD"]
+            added = ["TRUMPUSD", "XMRUSD", "TRXUSD", "XLMUSD", "DOTUSD", "FILUSD"]
             for symbol in added:
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
             # 2026-12-10 (lakky, CoinDCX only): FET ICP CRV ATOM back, not on Delta.
-            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, {"FETUSD", "ICPUSD", "CRVUSD", "ATOMUSD", "XAUUSD", "XAGUSD"})
+            self.assertEqual(config.NOT_DELTA_LISTED_CRYPTO, {"FETUSD", "ICPUSD", "XAUUSD", "XAGUSD"})
             for symbol in ("PENGUUSD", "FARTCOINUSD", "AEROUSD", "AKEUSD", "QNTUSD", "BTWUSD", "PONSUSD", "STRKUSD",
                            "USELESSUSD", "WLFIUSD", "XPLUSD", "HBARUSD", "DASHUSD", "PUMPUSD", "LITUSD"):
                 self.assertNotIn(symbol, config.WATCHLIST)
@@ -85,10 +85,20 @@ class CryptoConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             import config
 
-            for symbol in ("1000SHIBUSD", "ZROUSD", "ICPUSD", "APTUSD", "FETUSD", "ETHFIUSD", "ATOMUSD", "CRVUSD",
-                           "OPUSD", "1000BONKUSD", "LTCUSD", "ONDOUSD", "ARBUSD", "ETCUSD", "TIAUSD"):
+            for symbol in ("1000SHIBUSD", "ZROUSD", "ICPUSD", "APTUSD", "FETUSD", "ETHFIUSD",
+                           "OPUSD", "LTCUSD", "ONDOUSD", "ARBUSD", "ETCUSD"):
                 self.assertIn(symbol, config.CRYPTO_WATCHLIST)
                 self.assertIn(symbol, config.BITUNIX_SYMBOLS)
+
+    def test_quality_removals_2026_12_26(self):
+        # lakky, 2026-12-26: "yes remove it i dont want to compromise on quality" - failed that day's fill50 audit.
+        with patch.dict(os.environ, {}, clear=True):
+            import config
+
+            for symbol in ("1000BONKUSD", "ATOMUSD", "JUPUSD", "CRVUSD", "TIAUSD"):
+                self.assertNotIn(symbol, config.WATCHLIST)
+                self.assertNotIn(symbol, config.DELTA_LISTED_SYMBOLS)
+                self.assertNotIn(symbol, config.NOT_DELTA_LISTED_CRYPTO)
 
     def test_gold_silver_on_coindcx_2026_12_10(self):
         # lakky, 2026-12-10 card "Add gold + silver (XAU, XAG)": in the bot's list, not crypto anywhere else.
