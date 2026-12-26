@@ -828,6 +828,11 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   history does; `live_scale` keeps the 1h ones when it is the daily chart that jumps, TRENT) and holds a stock on every timeframe while a chart still jumps 30%+ overnight in the last 7 days
   (`split_gap`; the run log names it). The 8 alerts were taken out of the records (`research/split_scale_check.py`,
   parts `split-clean` / `split-clean-apply`). `tests/test_live_split.py`.
+- **Test years, Jan 2020 - Mar 2023 (2026-12-26, lakky: "start from 2020 jan").** `research/fibtl_rebuild_2020.py` (parts
+  `fibtl-rebuild-2020`, `-apply` to publish, `-faded`) replays today's 1D crypto rules on Binance's spot archive (S3 bucket;
+  Bitunix starts Apr 2022) and writes `fibtl_rebuild_2020_*` for the journal's Signals > Realistic. **Never pick a setting on
+  those dates**: they are the only ones no setting has seen. Jan 2020 - Mar 2023 R/trade: breaks +0.04, fibs -0.05, touches -0.48.
+  75 faded coins (much traded in 2020-23, not on today's list) did no worse under the live strategy: +0.31R vs +0.27R.
 - **Research index (2026-12-22): `research/README.md`** lists the studies brought in from the open research PRs (question,
   result, workflow part) and the ones closed without files. Check it before testing an idea again. `zone_rebuild.py` runs
   again too (it stopped on `KeyError: 'band'`; its hook and its part `zone-rebuild` had stayed on PR #67). The research

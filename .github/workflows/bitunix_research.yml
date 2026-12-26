@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: "Which parts to run (any of zones-30m zones-4h fib tl-trace tl-nse tl-length tl-crypto tl-anchor tl-quality chart-vs-bot bitunix-window zone-pref-30m zone-pref-4h fzp fpri fsr xstock xstock-zones-30m xstock-zones-4h xstock-fib live-audit uni-trace bitunix-page trend-all tl-confirm tl-break-audit tl-sl fib-sl tl-ex tl-sl-long tl-mkt-trend fib-start bitunix-depth bnb-fib fib-touched fib-entry tl-entry doge-fib fib-kill coindcx magic-fib zone-htf volume qnt-late band-wick risk-warn scores-audit realert trail-fibtl fib-levels fib-levels-apply fib-rearm fib-l3l4 fib-levels-all ec-audit ec-replay early-band discord-audit discord-trace fib-level-sl fib-sl-trace tl-broken tl-broken-long fibtl-rebuild fibtl-rebuild-apply fibtl-rebuild-2025 fibtl-rebuild-2025-apply fibtl-rebuild-2023 fibtl-rebuild-2023-apply demo-sl demo-sl-dcx coindcx-demo coindcx-strategy journal-verify coin-list top30 top50 fill50 dcx-list journal-setup journal-tl journal-tl-1pct tl-touch tl-lower-tf bot-misses first-reach miss-check signals-parity journal-v210 vol-consistency candle-quality more-trades bot-health tl-with-trend btc-trend history-4y fib-candle-sl news-window news-window-long tl-break tl-close nifty daily-fib daily-fib-break daily-fib-trace swing-fib chart-pattern fib-l1-void fib-broken fib-inner-sl fib-inner-sl-journal fib-nested-dump journal-sl journal-screen journal-tl-05 journal-fib-05 xstock-delta sideways-tl sideways-fib tl-breaks-only tl-verify tl-break-ideas trend-flip candle-compare funding tl-trail ema9-switch ema9-switch-long loss-fix fib-kill-buffer live-filters nse-rank split-clean split-clean-apply signals-parity-2025 signals-parity-bitunix zone-rebuild zone-rebuild-apply)"
+        description: "Which parts to run (any of zones-30m zones-4h fib tl-trace tl-nse tl-length tl-crypto tl-anchor tl-quality chart-vs-bot bitunix-window zone-pref-30m zone-pref-4h fzp fpri fsr xstock xstock-zones-30m xstock-zones-4h xstock-fib live-audit uni-trace bitunix-page trend-all tl-confirm tl-break-audit tl-sl fib-sl tl-ex tl-sl-long tl-mkt-trend fib-start bitunix-depth bnb-fib fib-touched fib-entry tl-entry doge-fib fib-kill coindcx magic-fib zone-htf volume qnt-late band-wick risk-warn scores-audit realert trail-fibtl fib-levels fib-levels-apply fib-rearm fib-l3l4 fib-levels-all ec-audit ec-replay early-band discord-audit discord-trace fib-level-sl fib-sl-trace tl-broken tl-broken-long fibtl-rebuild fibtl-rebuild-apply fibtl-rebuild-2025 fibtl-rebuild-2025-apply fibtl-rebuild-2023 fibtl-rebuild-2023-apply fibtl-rebuild-2020 fibtl-rebuild-2020-apply fibtl-rebuild-2020-faded demo-sl demo-sl-dcx coindcx-demo coindcx-strategy journal-verify coin-list top30 top50 fill50 dcx-list journal-setup journal-tl journal-tl-1pct tl-touch tl-lower-tf bot-misses first-reach miss-check signals-parity journal-v210 vol-consistency candle-quality more-trades bot-health tl-with-trend btc-trend history-4y fib-candle-sl news-window news-window-long tl-break tl-close nifty daily-fib daily-fib-break daily-fib-trace swing-fib chart-pattern fib-l1-void fib-broken fib-inner-sl fib-inner-sl-journal fib-nested-dump journal-sl journal-screen journal-tl-05 journal-fib-05 xstock-delta sideways-tl sideways-fib tl-breaks-only tl-verify tl-break-ideas trend-flip candle-compare funding tl-trail ema9-switch ema9-switch-long loss-fix fib-kill-buffer live-filters nse-rank split-clean split-clean-apply signals-parity-2025 signals-parity-bitunix zone-rebuild zone-rebuild-apply)"
         default: "zones-30m zones-4h fib"
 
 permissions:
@@ -495,6 +495,38 @@ jobs:
           git add -f research/out/fibtl_rebuild research/out/fibtl_rebuild_2023_run.log
           git commit -m "Fib/TL 2023-24 rebuild report [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep $((i*5)); done
+
+  # 1 Jan 2020 to 31 Mar 2023, 1D crypto only, on Binance's archive (lakky, 2026-12-26: "start from 2020 jan"): the
+  # journal's test years. fibtl-rebuild-2020-faded = the same on 75 coins that faded since, report only.
+  fibtl-rebuild-2020:
+    if: contains(format(' {0} ', inputs.parts), ' fibtl-rebuild-2020 ') || contains(format(' {0} ', inputs.parts), ' fibtl-rebuild-2020-apply ') || contains(format(' {0} ', inputs.parts), ' fibtl-rebuild-2020-faded ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APPLY: ${{ contains(format(' {0} ', inputs.parts), ' fibtl-rebuild-2020-apply ') }}
+      FADED: ${{ contains(format(' {0} ', inputs.parts), ' fibtl-rebuild-2020-faded ') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install --prefer-binary -r requirements.txt
+      - name: Rebuild
+        run: |
+          PYTHONPATH=research python research/fibtl_rebuild_2020.py
+          if [ "$FADED" = "true" ]; then PYTHONPATH=research python research/fibtl_rebuild_2020.py --faded; fi
+          cat research/out/fibtl_rebuild/SUMMARY_fibtl_rebuild_2020*.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Persist runtime state
+        if: ${{ success() && env.APPLY == 'true' }}
+        run: |
+          cp research/out/fibtl_rebuild/fibtl_rebuild_2020_{records.jsonl,results.json,meta.json} .
+          bash .github/scripts/persist_runtime_state.sh \
+            fibtl_rebuild_2020_records.jsonl \
+            fibtl_rebuild_2020_results.json \
+            fibtl_rebuild_2020_meta.json
 
   signals-parity:
     if: contains(format(' {0} ', inputs.parts), ' signals-parity ')
