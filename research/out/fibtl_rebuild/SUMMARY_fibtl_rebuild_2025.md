@@ -1,19 +1,19 @@
-# Fib + trendline backtest rebuilt under today's rules (2025-01-01 to 2026-12-26 12:31 IST)
+# Fib + trendline backtest rebuilt under today's rules (2025-01-01 to 2026-12-26 13:12 IST)
 
-Fibs at every live level (4H L2-L4, 1D+ L1-L4, 2R + BE, hold 20), trendlines lakky's stop + 1R; 0.75% band, 3% on 1W/1M. Crypto on Bitunix (as live), NSE on Yahoo. Net after fees; % = R x the trade's stop distance. 736 fills within 15 min of US CPI/PPI/FOMC left out. Open trades are not counted.
+Fibs at every live level (4H L2-L4, 1D+ L1-L4, 2R + BE, hold 20), trendlines lakky's stop + 1R; 0.75% band, 3% on 1W/1M. Crypto on Bitunix (as live), NSE on Yahoo. Net after fees; % = R x the trade's stop distance. 768 fills within 15 min of US CPI/PPI/FOMC left out. Open trades are not counted.
 
 | market | kind | tf | alerts | closed trades | win % | total R | R/trade | %/trade |
 |---|---|---|---|---|---|---|---|---|
-| CRYPTO | TL broken | 4H | 8159 | 8055 | 52% | +33.4 | +0.00 | +0.22% |
-| CRYPTO | TL broken | 1D | 1362 | 1336 | 58% | +193.7 | +0.15 | +1.59% |
-| CRYPTO | TL broken | 1W | 116 | 103 | 53% | +6.4 | +0.06 | -1.14% |
-| CRYPTO | fib | 4H | 10347 | 7841 | 16% | -1110.9 | -0.14 | -0.28% |
-| CRYPTO | fib | 1D | 1663 | 1410 | 17% | -79.3 | -0.06 | -0.26% |
-| CRYPTO | fib | 1W | 247 | 203 | 17% | -28.1 | -0.14 | -1.26% |
+| CRYPTO | TL broken | 4H | 9119 | 9006 | 52% | +25.4 | +0.00 | +0.21% |
+| CRYPTO | TL broken | 1D | 1524 | 1494 | 57% | +197.9 | +0.13 | +1.66% |
+| CRYPTO | TL broken | 1W | 128 | 112 | 54% | +7.3 | +0.07 | -0.65% |
+| CRYPTO | fib | 4H | 11546 | 8797 | 16% | -1273.4 | -0.14 | -0.31% |
+| CRYPTO | fib | 1D | 1822 | 1544 | 17% | -100.0 | -0.06 | -0.33% |
+| CRYPTO | fib | 1W | 259 | 214 | 17% | -32.3 | -0.15 | -1.40% |
 | CRYPTO | fib | 1M | 112 | 104 | 12% | -10.9 | -0.10 | -1.99% |
-| CRYPTO | trendline | 4H | 17080 | 13228 | 40% | -3935.1 | -0.30 | -0.37% |
-| CRYPTO | trendline | 1D | 2427 | 2132 | 32% | -931.8 | -0.44 | -0.69% |
-| CRYPTO | trendline | 1W | 243 | 199 | 33% | -79.5 | -0.40 | -0.52% |
+| CRYPTO | trendline | 4H | 19048 | 14859 | 40% | -4437.2 | -0.30 | -0.37% |
+| CRYPTO | trendline | 1D | 2684 | 2373 | 32% | -1050.8 | -0.44 | -0.71% |
+| CRYPTO | trendline | 1W | 258 | 211 | 33% | -84.0 | -0.40 | -0.58% |
 | NSE | TL broken | 4H | 9808 | 9626 | 51% | -551.3 | -0.06 | -0.04% |
 | NSE | TL broken | 1D | 6388 | 6239 | 50% | -250.4 | -0.04 | -0.13% |
 | NSE | TL broken | 1W | 1036 | 948 | 43% | -143.3 | -0.15 | -2.11% |
@@ -27,8 +27,8 @@ Fibs at every live level (4H L2-L4, 1D+ L1-L4, 2R + BE, hold 20), trendlines lak
 | NSE | trendline | 1W | 2454 | 1581 | 37% | -563.2 | -0.36 | -0.45% |
 | NSE | trendline | 1M | 209 | 168 | 42% | -38.5 | -0.23 | -0.60% |
 
-Check: live fib / TL alerts since 2026-10-21 the replay also sends (same level key, within 3 days): fib 1D+ 586/1548, fib 4H 1277/1967, trendline 1D+ 692/1601, trendline 4H 2040/4101
+Check: live fib / TL alerts since 2026-10-21 the replay also sends (same level key, within 3 days): fib 1D+ 586/1548, fib 4H 1293/1967, trendline 1D+ 693/1601, trendline 4H 2109/4101
 
 
-Alerts by level: L2 18947, L3 14949, L4 12045, TL 81730
+Alerts by level: L2 19498, L3 15394, L4 12419, TL 85104
 
