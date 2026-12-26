@@ -2475,8 +2475,8 @@
    "alert_ts": null,
    "entry": 744.0339880371093,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|ABSLAMC.NS|1d|-1|1789065000|800.5|2@1795586393": {
@@ -3177,25 +3177,49 @@
  },
  "fib|ADANIGREEN.NS|4h|1|1774323900|1588.9000244140625|2@1797911351": {
   "L1": {
-   "alert_ts": null,
+   "alert_ts": 1786506299,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1787895900,
    "entry": 1321.2010119628908,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1786513500,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
   },
   "L2": {
-   "alert_ts": null,
+   "alert_ts": 1788165899,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1789638300,
    "entry": 1234.5925079345702,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1788169500,
+   "filled": true,
+   "half": true,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1797911099,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1798008300,
    "entry": 1069.2490002441405,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1797914700,
+   "filled": true,
+   "half": false,
+   "outcome": "SL",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": true
   }
  },
  "fib|ADANIPORTS.NS|4h|1|1791431100|1968.5|2@1797911351": {
@@ -23896,6 +23920,45 @@
    "sl": false
   }
  },
+ "fib|ETHFIUSD|4h|1|1797984000|0.3759|2@1798213812": {
+  "L1": {
+   "alert_ts": 1798178399,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 0.360226,
+   "fill_ts": 1798178400,
+   "filled": true,
+   "half": false,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1798207199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
+   "entry": 0.355155,
+   "fill_ts": 1798210800,
+   "filled": true,
+   "half": true,
+   "outcome": "open",
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 0.345474,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
+  }
+ },
  "fib|ETHUSD|1d|1|1780704000|2806.58|2@1794206892": {
   "L1": {
    "alert_ts": 1792022399,
@@ -29266,8 +29329,8 @@
    "alert_ts": null,
    "entry": 795.9080041503906,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|GRANULES.NS|4h|-1|1789443900|782.75|2@1793076331": {
@@ -31785,8 +31848,8 @@
    "alert_ts": null,
    "entry": 30085.9,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|HSCL.NS|1d|-1|1789929000|484.1499938964844|2@1796705969": {
@@ -40505,8 +40568,8 @@
    "alert_ts": null,
    "entry": 1893.0580322265625,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|LICHSGFIN.NS|1M|1|1654021800|826.75|2@1797997604": {
@@ -41891,23 +41954,23 @@
   "L1": {
    "alert_ts": 1798131599,
    "ambiguous": false,
-   "be": false,
-   "end_ts": null,
+   "be": true,
+   "end_ts": 1798203600,
    "entry": 7.90718,
    "fill_ts": 1798135200,
    "filled": true,
-   "half": false,
-   "outcome": "open",
+   "half": true,
+   "outcome": "BE",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L2": {
    "alert_ts": 1798135199,
    "ambiguous": false,
-   "be": false,
-   "end_ts": null,
+   "be": true,
+   "end_ts": 1798207200,
    "entry": 7.84415,
    "fill_ts": 1798135200,
    "filled": true,
@@ -41915,22 +41978,22 @@
    "outcome": "1R",
    "r1": true,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L4": {
    "alert_ts": 1798138799,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1798210800,
    "entry": 7.72382,
    "fill_ts": null,
    "filled": false,
    "half": false,
-   "outcome": "open",
+   "outcome": "no fill",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   }
  },
@@ -49565,8 +49628,8 @@
    "alert_ts": null,
    "entry": 436.8600061035156,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|OLAELEC.NS|1d|-1|1790188200|29.18000030517578|2@1793171987": {
@@ -50673,11 +50736,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1798050599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
    "entry": 29206.33453125,
-   "filled": false,
+   "fill_ts": 1798050600,
+   "filled": true,
+   "half": false,
    "outcome": "open",
-   "resolved": false
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
   }
  },
  "fib|PAGEIND.NS|1d|-1|1791225000|33155.0|2@1793766520": {
@@ -50759,11 +50830,19 @@
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1798050599,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": null,
    "entry": 29206.33453125,
-   "filled": false,
+   "fill_ts": 1798050600,
+   "filled": true,
+   "half": false,
    "outcome": "open",
-   "resolved": false
+   "r1": false,
+   "r2": false,
+   "resolved": false,
+   "sl": false
   }
  },
  "fib|PAGEIND.NS|4h|-1|1791258300|33190.0|2@1793766520": {
@@ -59370,6 +59449,53 @@
    "resolved": false
   }
  },
+ "fib|TRXUSD|4h|-1|1795766400|0.25368|2@1798214242": {
+  "L1": {
+   "alert_ts": 1796803199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797120000,
+   "entry": 0.2716116,
+   "fill_ts": 1796828400,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797145199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797217200,
+   "entry": 0.277413,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": 1798127999,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1798200000,
+   "entry": 0.28848840000000003,
+   "fill_ts": null,
+   "filled": false,
+   "half": false,
+   "outcome": "no fill",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  }
+ },
  "fib|TSLAXUSD|1d|-1|1782950400|294.35|2@1790949898": {
   "L1": {
    "alert_ts": 1786636799,
@@ -62388,8 +62514,8 @@
    "alert_ts": null,
    "entry": 0.1062954,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|XMRUSD|1w|1|1769990400|686.65|2@1795920850": {
@@ -62413,6 +62539,45 @@
    "filled": false,
    "outcome": "no fill",
    "resolved": true
+  }
+ },
+ "fib|XMRUSD|4h|-1|1795665600|238.16|2@1798178819": {
+  "L1": {
+   "alert_ts": 1796713199,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797004800,
+   "entry": 337.2224,
+   "fill_ts": 1796713200,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L2": {
+   "alert_ts": 1797508799,
+   "ambiguous": false,
+   "be": false,
+   "end_ts": 1797832800,
+   "entry": 369.27199999999993,
+   "fill_ts": 1797541200,
+   "filled": true,
+   "half": false,
+   "outcome": "timeout",
+   "r1": false,
+   "r2": false,
+   "resolved": true,
+   "sl": false
+  },
+  "L4": {
+   "alert_ts": null,
+   "entry": 430.4576,
+   "filled": false,
+   "outcome": "open",
+   "resolved": false
   }
  },
  "fib|XRPUSD|1d|1|1786665600|1.7|2@1792031978": {
