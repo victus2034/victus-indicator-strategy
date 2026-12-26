@@ -16,67 +16,72 @@
 
 1 Failed download:
 ['EMBASSY.NS']: KeyError('tradingPeriods')
-crypto ZECUSD: 478 alerts (36s)
-crypto ETHUSD: 514 alerts (47s)
-crypto SOLUSD: 466 alerts (47s)
-crypto BTCUSD: 499 alerts (47s)
-crypto HYPEUSD: 410 alerts (73s)
-crypto XRPUSD: 521 alerts (83s)
-crypto NEARUSD: 483 alerts (83s)
-crypto DOGEUSD: 549 alerts (93s)
-crypto SUIUSD: 491 alerts (109s)
-crypto ENAUSD: 361 alerts (124s)
-crypto UNIUSD: 581 alerts (128s)
-crypto BNBUSD: 598 alerts (128s)
-crypto 1000PEPEUSD: 447 alerts (143s)
-crypto WLDUSD: 459 alerts (159s)
-crypto ADAUSD: 482 alerts (164s)
-crypto LINKUSD: 494 alerts (165s)
+crypto ZECUSD: 478 alerts (37s)
+crypto ETHUSD: 514 alerts (44s)
+crypto BTCUSD: 499 alerts (46s)
+crypto SOLUSD: 466 alerts (46s)
+crypto HYPEUSD: 410 alerts (72s)
+crypto NEARUSD: 483 alerts (82s)
+crypto XRPUSD: 521 alerts (82s)
+crypto DOGEUSD: 549 alerts (91s)
+crypto SUIUSD: 491 alerts (108s)
+crypto ENAUSD: 361 alerts (123s)
+crypto UNIUSD: 581 alerts (127s)
+crypto BNBUSD: 598 alerts (127s)
+crypto 1000PEPEUSD: 447 alerts (142s)
+crypto WLDUSD: 459 alerts (158s)
+crypto ADAUSD: 482 alerts (163s)
+crypto LINKUSD: 494 alerts (164s)
 crypto AVAXUSD: 530 alerts (187s)
-crypto INJUSD: 450 alerts (193s)
-crypto TAOUSD: 492 alerts (196s)
-crypto AAVEUSD: 495 alerts (200s)
-crypto TRUMPUSD: 304 alerts (214s)
-crypto ASTERUSD: 378 alerts (215s)
-crypto VVVUSD: 380 alerts (227s)
-crypto BCHUSD: 457 alerts (233s)
+crypto INJUSD: 450 alerts (192s)
+crypto TAOUSD: 492 alerts (195s)
+crypto AAVEUSD: 495 alerts (199s)
+crypto TRUMPUSD: 304 alerts (213s)
+crypto ASTERUSD: 378 alerts (214s)
+crypto VVVUSD: 380 alerts (226s)
+crypto BCHUSD: 457 alerts (231s)
 crypto DOTUSD: 542 alerts (259s)
 crypto XMRUSD: 391 alerts (260s)
-crypto FILUSD: 573 alerts (261s)
-crypto TRXUSD: 653 alerts (278s)
-crypto ZROUSD: 429 alerts (291s)
-crypto 1000SHIBUSD: 422 alerts (294s)
+crypto FILUSD: 573 alerts (260s)
+crypto TRXUSD: 653 alerts (277s)
+crypto ZROUSD: 429 alerts (290s)
+crypto 1000SHIBUSD: 422 alerts (293s)
 crypto XLMUSD: 590 alerts (304s)
-crypto ICPUSD: 509 alerts (312s)
-crypto FETUSD: 346 alerts (327s)
-crypto APTUSD: 554 alerts (332s)
+crypto ICPUSD: 509 alerts (311s)
+crypto FETUSD: 346 alerts (326s)
+crypto APTUSD: 554 alerts (331s)
 crypto ETHFIUSD: 405 alerts (336s)
-crypto OPUSD: 486 alerts (349s)
+crypto OPUSD: 486 alerts (347s)
 crypto ONDOUSD: 464 alerts (365s)
-crypto PUMPUSD: 338 alerts (369s)
-crypto LTCUSD: 535 alerts (370s)
-crypto ARBUSD: 444 alerts (372s)
-crypto LITUSD: 371 alerts (373s)
-crypto XAUUSD: 403 alerts (385s)
-crypto ETCUSD: 520 alerts (387s)
-crypto XAGUSD: 305 alerts (387s)
-replay done: 136734 alerts (589s)
-# Fib + trendline backtest rebuilt under today's rules (2026-06-01 to 2026-12-26 12:31 IST)
+crypto LTCUSD: 535 alerts (371s)
+crypto ARBUSD: 444 alerts (374s)
+crypto ETCUSD: 520 alerts (392s)
+crypto ATOMUSD: 443 alerts (401s)
+crypto JUPUSD: 401 alerts (407s)
+crypto PUMPUSD: 338 alerts (410s)
+crypto CRVUSD: 494 alerts (414s)
+crypto LITUSD: 371 alerts (414s)
+crypto 1000BONKUSD: 343 alerts (422s)
+crypto TIAUSD: 324 alerts (430s)
+crypto XAUUSD: 403 alerts (431s)
+crypto XAGUSD: 305 alerts (431s)
+replay done: 138739 alerts (691s)
+# Fib + trendline backtest rebuilt under today's rules (2026-06-01 to 2026-12-26 13:12 IST)
 
-Fibs at every live level (4H L2-L4, 1D+ L1-L4, 2R + BE, hold 20), trendlines lakky's stop + 1R; 0.75% band, 3% on 1W/1M. Crypto on Bitunix (as live), NSE on Yahoo. Net after fees; % = R x the trade's stop distance. 229 fills within 15 min of US CPI/PPI/FOMC left out. Open trades are not counted.
+Fibs at every live level (4H L2-L4, 1D+ L1-L4, 2R + BE, hold 20), trendlines lakky's stop + 1R; 0.75% band, 3% on 1W/1M. Crypto on Bitunix (as live), NSE on Yahoo. Net after fees; % = R x the trade's stop distance. 242 fills within 15 min of US CPI/PPI/FOMC left out. Open trades are not counted.
 
 | market | kind | tf | alerts | closed trades | win % | total R | R/trade | %/trade |
 |---|---|---|---|---|---|---|---|---|
-| CRYPTO | TL broken | 4H | 2466 | 2417 | 50% | -118.0 | -0.05 | -0.01% |
-| CRYPTO | TL broken | 1D | 408 | 383 | 60% | +71.0 | +0.19 | +2.15% |
-| CRYPTO | TL broken | 1W | 54 | 42 | 43% | -6.3 | -0.15 | -6.99% |
-| CRYPTO | fib | 4H | 3719 | 2746 | 16% | -402.8 | -0.15 | -0.27% |
-| CRYPTO | fib | 1D | 564 | 484 | 15% | -67.7 | -0.14 | -0.58% |
+| CRYPTO | TL broken | 4H | 2723 | 2670 | 50% | -114.9 | -0.04 | +0.00% |
+| CRYPTO | TL broken | 1D | 455 | 426 | 59% | +73.6 | +0.17 | +1.91% |
+| CRYPTO | TL broken | 1W | 61 | 46 | 43% | -6.3 | -0.14 | -6.57% |
+| CRYPTO | fib | 4H | 4077 | 3012 | 15% | -447.1 | -0.15 | -0.29% |
+| CRYPTO | fib | 1D | 610 | 519 | 15% | -75.4 | -0.15 | -0.60% |
 | CRYPTO | fib | 1W | 59 | 54 | 13% | -15.9 | -0.29 | -2.19% |
 | CRYPTO | fib | 1M | 10 | 9 | 0% | -2.0 | -0.23 | -3.62% |
-| CRYPTO | trendline | 4H | 5432 | 4033 | 40% | -1219.5 | -0.30 | -0.34% |
-| CRYPTO | trendline | 1D | 700 | 605 | 28% | -316.5 | -0.52 | -0.82% |
-| CRYPTO | trendline | 1W | 76 | 67 | 33% | -26.6 | -0.40 | +0.69% |
+| CRYPTO | trendline | 4H | 5944 | 4440 | 40% | -1329.3 | -0.30 | -0.33% |
+| CRYPTO | trendline | 1D | 773 | 673 | 28% | -351.4 | -0.52 | -0.82% |
+| CRYPTO | trendline | 1W | 85 | 74 | 32% | -29.9 | -0.40 | +0.52% |
 | NSE | TL broken | 4H | 3600 | 3453 | 51% | -157.4 | -0.05 | +0.06% |
 | NSE | TL broken | 1D | 1798 | 1678 | 50% | -74.1 | -0.04 | -0.07% |
 | NSE | TL broken | 1W | 309 | 237 | 40% | -52.0 | -0.22 | -2.45% |
@@ -90,8 +95,8 @@ Fibs at every live level (4H L2-L4, 1D+ L1-L4, 2R + BE, hold 20), trendlines lak
 | NSE | trendline | 1W | 734 | 437 | 36% | -167.9 | -0.38 | -0.48% |
 | NSE | trendline | 1M | 60 | 48 | 48% | -5.6 | -0.12 | -0.15% |
 
-Check: live fib / TL alerts since 2026-10-21 the replay also sends (same level key, within 3 days): fib 1D+ 586/1548, fib 4H 1277/1967, trendline 1D+ 692/1601, trendline 4H 2040/4101
+Check: live fib / TL alerts since 2026-10-21 the replay also sends (same level key, within 3 days): fib 1D+ 586/1548, fib 4H 1293/1967, trendline 1D+ 693/1601, trendline 4H 2109/4101
 
 
-Alerts by level: L2 5768, L3 4550, L4 3676, TL 26545
+Alerts by level: L2 5935, L3 4680, L4 3783, TL 27450
 
