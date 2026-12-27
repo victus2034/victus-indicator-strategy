@@ -121,15 +121,15 @@
    "alert_ts": 1796558399,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1798300800,
    "entry": 0.00358599,
    "fill_ts": 1796558400,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "timeout",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L2": {
@@ -7301,8 +7301,8 @@
    "alert_ts": null,
    "entry": 15515.42,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|APARINDS.NS|4h|1|1789530300|19261.0|2@1790741090": {
@@ -12612,8 +12612,8 @@
    "alert_ts": null,
    "entry": 1803.5419677734376,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|BHARTIARTL.NS|1d|1|1790793000|2172.89990234375|2@1798087588": {
@@ -13042,8 +13042,8 @@
    "alert_ts": null,
    "entry": 434.75398986816407,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|BIOCON.NS|1d|-1|1784140200|318.3999938964844|2@1796714027": {
@@ -21647,8 +21647,8 @@
    "alert_ts": null,
    "entry": 0.054258200000000006,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|DOGEUSD|4h|-1|1796083200|0.05256|2@1796313661": {
@@ -23925,38 +23925,46 @@
    "alert_ts": 1798178399,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1798329600,
    "entry": 0.360226,
    "fill_ts": 1798178400,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "SL",
    "r1": false,
    "r2": false,
-   "resolved": false,
-   "sl": false
+   "resolved": true,
+   "sl": true
   },
   "L2": {
    "alert_ts": 1798207199,
    "ambiguous": false,
-   "be": false,
-   "end_ts": null,
+   "be": true,
+   "end_ts": 1798257600,
    "entry": 0.355155,
    "fill_ts": 1798210800,
    "filled": true,
    "half": true,
-   "outcome": "open",
+   "outcome": "BE",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L4": {
-   "alert_ts": null,
+   "alert_ts": 1798279199,
+   "ambiguous": false,
+   "be": true,
+   "end_ts": 1798326000,
    "entry": 0.345474,
-   "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "fill_ts": 1798304400,
+   "filled": true,
+   "half": true,
+   "outcome": "1R",
+   "r1": true,
+   "r2": false,
+   "resolved": true,
+   "sl": false
   }
  },
  "fib|ETHUSD|1d|1|1780704000|2806.58|2@1794206892": {
@@ -32020,8 +32028,8 @@
    "alert_ts": null,
    "entry": 537.7270123291015,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|HYPEUSD|1d|-1|1790121600|74.411|2@1793272693": {
@@ -33708,8 +33716,8 @@
    "alert_ts": null,
    "entry": 76.16940093994141,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|IFCI.NS|1w|1|1743964200|107.5|2@1790759378": {
@@ -36617,8 +36625,8 @@
    "alert_ts": null,
    "entry": 1060.4919995117189,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|JKCEMENT.NS|1d|-1|1784658600|4676.0|2@1793857879": {
@@ -43807,8 +43815,8 @@
    "alert_ts": null,
    "entry": 1480.9,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|METAXUSD|1d|1|1785283200|781.33|2@1792695199": {
@@ -46813,15 +46821,15 @@
    "alert_ts": 1797969599,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1798261200,
    "entry": 2.1775599999999997,
    "fill_ts": 1797969600,
    "filled": true,
    "half": false,
-   "outcome": "open",
+   "outcome": "timeout",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L2": {
@@ -49245,8 +49253,8 @@
    "alert_ts": null,
    "entry": 1715.88,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|OGNUSD|1d|1|1782864000|0.05356|2@1791980830": {
@@ -54564,8 +54572,8 @@
    "alert_ts": null,
    "entry": 1544.2779760742187,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|PTCIL.NS|1d|-1|1796581800|22380.0|2@1797306467": {
@@ -56878,8 +56886,8 @@
    "alert_ts": null,
    "entry": 1713.21,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|SLVONUSD|4h|-1|1791187200|53.06|2@1791513200": {
@@ -63931,22 +63939,22 @@
    "alert_ts": 1797983999,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1798275600,
    "entry": 757.564,
    "fill_ts": 1797984000,
    "filled": true,
    "half": true,
-   "outcome": "open",
+   "outcome": "timeout",
    "r1": false,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L2": {
    "alert_ts": 1797991199,
    "ambiguous": false,
    "be": false,
-   "end_ts": null,
+   "end_ts": 1798282800,
    "entry": 729.305,
    "fill_ts": 1797991200,
    "filled": true,
@@ -63954,7 +63962,7 @@
    "outcome": "1R",
    "r1": true,
    "r2": false,
-   "resolved": false,
+   "resolved": true,
    "sl": false
   },
   "L4": {
@@ -64141,8 +64149,8 @@
    "alert_ts": null,
    "entry": 0.70544,
    "filled": false,
-   "outcome": "open",
-   "resolved": false
+   "outcome": "not reached",
+   "resolved": true
   }
  },
  "fib|ZROUSD|4h|1|1797292800|0.7544|2@1797841493": {
