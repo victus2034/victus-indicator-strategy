@@ -21,6 +21,7 @@ page loses one candle and the next one carries the lost candle's open. Paging
 back by "oldest - 1ms" hit that once per 200 candles (7 bad candles in UNI's
 1500 30m, and a demand zone that did not rebuild).
 """
+import math
 import threading
 import time
 
@@ -103,6 +104,28 @@ def _request(pair, interval, start_ms, end_ms, limit, attempts=3):
 SHORT_PAGE_RECHECKS = 2
 
 
+def _time(row):
+    """A row's open time in ms, or None when it has none that reads (weekly audit 2026-12-27)."""
+    try:
+        return int(row["time"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _candle(row):
+    """[ts, o, h, l, c, volume] of a row, or None for one that does not read: a null or missing price used to raise for
+    the whole coin, so one torn row skipped its zone / fib / TL pass. Zero prices pass here; clean_candles drops them."""
+    try:
+        ts = int(row["time"]) // 1000
+        prices = [float(row[key]) for key in ("open", "high", "low", "close")]
+        volume = float(row.get("baseVol") or 0)
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+    if not all(math.isfinite(x) for x in prices):
+        return None
+    return [ts, *prices, volume if math.isfinite(volume) else 0.0]
+
+
 def klines(pair, interval, start, end):
     """Every candle opening in [start, end) (epoch seconds), oldest first.
 
@@ -129,7 +152,7 @@ def klines(pair, interval, start, end):
         rows = _request(pair, interval, start_ms, cursor, MAX_BARS_PER_REQUEST)
         for _ in range(SHORT_PAGE_RECHECKS):
             if len(rows) >= MAX_BARS_PER_REQUEST or (
-                    rows and min(int(row["time"]) for row in rows) < start_ms + (step or 1) * 1000):
+                    rows and min([t for t in map(_time, rows) if t is not None] or [cursor]) < start_ms + (step or 1) * 1000):
                 break           # full, or short only because it reached start
             # A short page is read as the listing reached, so a page that comes
             # back short by mistake cuts the history there - and a fib, run from
@@ -140,14 +163,15 @@ def klines(pair, interval, start, end):
             if len(again) <= len(rows):
                 break
             rows = again
-        for row in rows:
-            ts = int(row["time"]) // 1000
-            if start <= ts < end:
-                out[ts] = [ts, float(row["open"]), float(row["high"]), float(row["low"]),
-                           float(row["close"]), float(row.get("baseVol") or 0)]
-        if len(rows) < MAX_BARS_PER_REQUEST:
+        for candle in filter(None, map(_candle, rows)):
+            if start <= candle[0] < end:
+                out[candle[0]] = candle
+        if len(rows) < MAX_BARS_PER_REQUEST:      # the page's own length: a bad row dropped must not end the paging
             break
-        oldest = min(int(row["time"]) for row in rows)
+        times = [t for t in map(_time, rows) if t is not None]
+        if not times:
+            break
+        oldest = min(times)
         nxt = oldest if step else oldest - 1
         if nxt >= cursor:
             break
@@ -182,8 +206,10 @@ def last_price(pair):
     rows = _request(pair, "1m", now_ms - 10 * 60_000, now_ms, 5)
     if not rows:
         raise RuntimeError(f"Bitunix returned no 1m candle for {pair}")
-    newest = max(rows, key=lambda row: int(row["time"]))
-    price = float(newest["close"])
+    candles = [c for c in map(_candle, rows) if c]
+    if not candles:
+        raise RuntimeError(f"Bitunix returned no readable 1m candle for {pair}")
+    price = max(candles)[4]
     if price <= 0:
         raise RuntimeError(f"Bitunix 1m close for {pair} is {price}")
     return price

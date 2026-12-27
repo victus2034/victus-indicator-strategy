@@ -837,5 +837,10 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   result, workflow part) and the ones closed without files. Check it before testing an idea again. `zone_rebuild.py` runs
   again too (it stopped on `KeyError: 'band'`; its hook and its part `zone-rebuild` had stayed on PR #67). The research
   job's `run` block is 16,900 characters; GitHub refuses one with `${{ }}` in it past 21,000, so give a long part its own job.
+- **A torn candle row is dropped, not the coin (weekly audit, 2026-12-27).** One Bitunix or CoinDCX (PUMP, LIT) row
+  with a null / missing price or time raised in `klines` / `last_price`, so that coin's zone, fib / TL, sweep and
+  live-bot candles were skipped for the pass. Now `bitunix_data._candle` / `coindcx_data._row` drop such a row; paging
+  still reads the page's own length, so a full page with a bad row does not cut the history. Zero prices still go to
+  `clean_candles`. `tests/test_weekly_audit_2026_12_27.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

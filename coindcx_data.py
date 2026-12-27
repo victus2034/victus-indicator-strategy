@@ -10,6 +10,7 @@ still forming is in the answer (left out here, as Bitunix does), and SOL / ETHFI
 the median candle. LIT was another coin until Jan 2025 and its old candles are still served under the name, so each
 coin has the day it starts.
 """
+import math
 import time
 
 import requests
@@ -49,9 +50,17 @@ def _request(pair, resolution, start, end, attempts=3):
 
 
 def _row(raw):
-    ts = int(raw["time"])
-    return [ts // 1000 if ts > 1e11 else ts, float(raw["open"]), float(raw["high"]), float(raw["low"]),
-            float(raw["close"]), float(raw.get("volume") or 0)]
+    """[ts, o, h, l, c, volume], or None for a row that does not read (a null price used to raise for the whole coin,
+    weekly audit 2026-12-27). Zero prices pass; clean_candles drops them."""
+    try:
+        ts = int(raw["time"])
+        prices = [float(raw[key]) for key in ("open", "high", "low", "close")]
+        volume = float(raw.get("volume") or 0)
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+    if not all(math.isfinite(x) for x in prices):
+        return None
+    return [ts // 1000 if ts > 1e11 else ts, *prices, volume if math.isfinite(volume) else 0.0]
 
 
 def klines(pair, interval, start, end):
@@ -73,7 +82,7 @@ def klines(pair, interval, start, end):
     cursor = start // step * step
     while cursor < end:
         upto = min(cursor + PAGE * step, end)
-        for row in map(_row, _request(pair, resolution, cursor, upto)):
+        for row in filter(None, map(_row, _request(pair, resolution, cursor, upto))):
             if start <= row[0] < end and row[0] + step <= now:
                 out[row[0]] = row
         cursor += PAGE * step
@@ -83,7 +92,7 @@ def klines(pair, interval, start, end):
 def last_price(pair):
     """The latest trade price: the close of the newest 1m candle, the forming one included."""
     now = int(time.time())
-    rows = [_row(raw) for raw in _request(pair, "1", now - 600, now + 60)]
+    rows = [row for row in map(_row, _request(pair, "1", now - 600, now + 60)) if row]
     if not rows:
         raise RuntimeError(f"CoinDCX returned no 1m candle for {pair}")
     price = max(rows)[4]
