@@ -28,6 +28,7 @@ again. R = net of fees, per trade unless it says total. Reports are in `research
 | [#149](https://github.com/victus2034/victus-indicator-strategy/pull/149) | Trailing exits on trendlines: EMA20 close, EMA9 low, swing | None beats the bot's exits on breaks once the top 1% of wins is out; touches lose under every exit | `tl-trail`, `ema9-switch`, `ema9-switch-long` | `tl_trail_exit/`, `tl_ema9_switch/` |
 | [#150](https://github.com/victus2034/victus-indicator-strategy/pull/150) | The live bot's exits and Trendline slot 2 after the December losses | The bot's exits are the best of 8 (+0.130R, the others +0.05R to +0.11R). Slot 2: touches -0.108R (139), breaks +0.207R (637) | `loss-fix` | `loss_fix/` |
 | [#157](https://github.com/victus2034/victus-indicator-strategy/pull/157) | Does the live bot pick the alerts the journal's backtest picks (Trendline slot 1, with EMA, BTC volatility and ADX) | Yes: the same answer on 99.7% of 2,056 alerts in the last 12 months, 99.3% of 5,162 since May 2024. The rest sit on a limit, where Bitunix and CoinDCX candles differ a little | `live-filters` | `live_filters/` |
+| PRNUM | Five new filters on the live TL Grade A with trend 2.5R: volume, close strength, strength vs BTC, market breadth, squeeze (15 settings) | None helps: every one loses total R (best +340R, live +390R), no gain a trade beyond luck. All five could run live | `new-filters` | `new_filters/` |
 
 Closed without bringing files in (the script and report stay on the PR):
 
