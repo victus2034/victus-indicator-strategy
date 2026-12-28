@@ -323,6 +323,7 @@
   },
   "BALKRISIND.NS|1d|long|2236.23|2173.29": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "BALKRISIND.NS|1w|long|2186.86|2118.98": {
@@ -331,6 +332,7 @@
   },
   "BALKRISIND.NS|1w|long|2236.23|2173.29": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "BALKRISIND.NS|1w|short|2401.76|2458.4": {
@@ -711,7 +713,7 @@
   "COCHINSHIP.NS|1d|long|1065.82|1056.15": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "COFORGE.NS|1d|long|2169.67|2117.73": {
     "reached_entry": true,
@@ -1197,10 +1199,6 @@
     "stopped_out": false
   },
   "GRASIM.NS|1w|long|3002.23|2968.6": {
-    "reached_entry": false,
-    "stopped_out": false
-  },
-  "GRSE.NS|1d|short|2243.02|2304": {
     "reached_entry": false,
     "stopped_out": false
   },
@@ -2588,7 +2586,7 @@
   "SYRMA.NS|1d|long|1586.96|1543.59": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "TATACAP.NS|1d|long|332.908|324.665": {
     "reached_entry": false,
@@ -2612,8 +2610,8 @@
     "stopped_out": false
   },
   "TATASTEEL.NS|1d|long|156.963|155.5": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "TATATECH.NS|1w|long|637.824|620.45": {
@@ -2636,6 +2634,7 @@
   },
   "TIINDIA.NS|1d|long|1967.47|1831": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "TITAN.NS|1w|long|4675.18|4620": {
@@ -2737,8 +2736,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1798432042.849307,
-  "_last_check|nse": 1798432042.849307,
+  "_last_check|crypto": 1798432354.043301,
+  "_last_check|nse": 1798432354.043301,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3134,6 +3133,7 @@
   "_level_ready|BAJAJHLDNG.NS|1d|long|11321.6|10927.2": 1798429643.982463,
   "_level_ready|BAJAJHLDNG.NS|1d|long|11608.4|11242.7": 1797997645.278105,
   "_level_ready|BALKRISIND.NS|1M|short|2444.2|2554.8": 1797586367.572881,
+  "_level_ready|BALKRISIND.NS|1d|long|2236.23|2173.29": 1798432354.043301,
   "_level_ready|BALKRISIND.NS|1d|short|2166.42|2248": 1793678202.474602,
   "_level_ready|BALKRISIND.NS|1d|short|2231.68|2307.33": 1793764604.922956,
   "_level_ready|BALKRISIND.NS|1d|short|2390.82|2410": 1796183207.129793,
@@ -3141,6 +3141,7 @@
   "_level_ready|BALKRISIND.NS|1d|short|2441.74|2489": 1797586367.572881,
   "_level_ready|BALKRISIND.NS|1w|long|1976.22|1951.55": 1791863195.148749,
   "_level_ready|BALKRISIND.NS|1w|long|2037.74|1986.79": 1791517599.357562,
+  "_level_ready|BALKRISIND.NS|1w|long|2236.23|2173.29": 1798432354.043301,
   "_level_ready|BALKRISIND.NS|1w|long|2267.84|2204.68": 1794558702.218763,
   "_level_ready|BALKRISIND.NS|1w|long|2275.43|2210.69": 1796280714.593273,
   "_level_ready|BALKRISIND.NS|1w|short|2166.42|2372.59": 1793677896.558765,
@@ -5414,6 +5415,7 @@
   "_level_ready|TCS.NS|1d|long|2461.84|2403.27": 1798430236.750075,
   "_level_ready|THELEELA.NS|1d|long|642.32|625.545": 1793764604.922956,
   "_level_ready|THERMAX.NS|1d|long|2639.61|2559": 1798431443.430574,
+  "_level_ready|TIINDIA.NS|1d|long|1967.47|1831": 1798432354.043301,
   "_level_ready|TRUMP/USDT|30m|long|2.001|1.99225": 1791306383.632732,
   "_level_ready|TRUMP/USDT|30m|long|2.012|2.00075": 1790751391.074625,
   "_level_ready|TRUMP/USDT|30m|long|2.021|2.011": 1789798567.609192,
@@ -5712,8 +5714,8 @@
   "_ready|BAJAJHFL.NS|1w": 1795578682.490191,
   "_ready|BAJAJHLDNG.NS|1d": 1798429643.982463,
   "_ready|BALKRISIND.NS|1M": 1797586367.572881,
-  "_ready|BALKRISIND.NS|1d": 1797586367.572881,
-  "_ready|BALKRISIND.NS|1w": 1797566554.167522,
+  "_ready|BALKRISIND.NS|1d": 1798432354.043301,
+  "_ready|BALKRISIND.NS|1w": 1798432354.043301,
   "_ready|BANDHANBNK.NS|1d": 1796960829.963871,
   "_ready|BANDHANBNK.NS|1w": 1795405599.683569,
   "_ready|BANKINDIA.NS|1d": 1794282375.833969,
@@ -6276,6 +6278,7 @@
   "_ready|TCS.NS|1d": 1798430236.750075,
   "_ready|THELEELA.NS|1d": 1793764604.922956,
   "_ready|THERMAX.NS|1d": 1798431443.430574,
+  "_ready|TIINDIA.NS|1d": 1798432354.043301,
   "_ready|TRUMP/USDT|30m": 1791306383.632732,
   "_ready|TRUMP/USDT|4h": 1790607384.010239,
   "_ready|TRXUSD|1d": 1796371018.266964,
