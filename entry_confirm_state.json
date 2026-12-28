@@ -321,6 +321,10 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "BALKRISIND.NS|1d|long|2236.23|2173.29": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "BALKRISIND.NS|1w|long|2236.23|2173.29": {
     "reached_entry": false,
     "stopped_out": false
@@ -482,6 +486,7 @@
   },
   "BRITANNIA.NS|1M|long|4588.95|4475": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "BTCUSD|1M|long|53098|42560.6": {
@@ -822,12 +827,12 @@
   },
   "DEEPAKFERT.NS|1d|long|1343.29|1285.18": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "DEEPAKFERT.NS|1w|long|1343.29|1285.18": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "DEEPAKNTR.NS|1d|long|1564.32|1529": {
@@ -981,7 +986,7 @@
   "FINCABLES.NS|1M|long|1059.99|991": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "FINCABLES.NS|1M|long|1139.26|949.925": {
     "reached_entry": true,
@@ -2434,8 +2439,8 @@
     "stopped_out": false
   },
   "PTCIL.NS|1d|long|25102.5|24471.4": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "PTCIL.NS|1w|long|21770.5|20629": {
@@ -2570,6 +2575,11 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "SYRMA.NS|1d|long|1586.96|1543.59": {
+    "reached_entry": true,
+    "stage": 2,
+    "stopped_out": false
+  },
   "TATACAP.NS|1d|long|332.908|324.665": {
     "reached_entry": false,
     "stopped_out": false
@@ -2611,6 +2621,7 @@
   },
   "THERMAX.NS|1d|long|2639.61|2559": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "TIINDIA.NS|1d|long|1967.47|1831": {
@@ -2716,8 +2727,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1798431140.386045,
-  "_last_check|nse": 1798431140.386045,
+  "_last_check|crypto": 1798431443.430574,
+  "_last_check|nse": 1798431443.430574,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3317,6 +3328,7 @@
   "_level_ready|BRIGADE.NS|1d|short|581.6|598.237": 1795491997.102085,
   "_level_ready|BRIGADE.NS|1w|long|523.568|518.95": 1793764008.797417,
   "_level_ready|BRIGADE.NS|1w|long|545.414|536.05": 1798088582.202399,
+  "_level_ready|BRITANNIA.NS|1M|long|4588.95|4475": 1798431443.430574,
   "_level_ready|BTCUSD|1M|long|53098|42560.6": 1796291775.50232,
   "_level_ready|BTCUSD|1M|long|65280.4|61203.4": 1794669394.4963,
   "_level_ready|BTCUSD|1M|long|76355.4|71362.9": 1793368605.402768,
@@ -5388,6 +5400,7 @@
   "_level_ready|TATASTEEL.NS|1d|long|156.963|155.5": 1798430236.750075,
   "_level_ready|TCS.NS|1d|long|2461.84|2403.27": 1798430236.750075,
   "_level_ready|THELEELA.NS|1d|long|642.32|625.545": 1793764604.922956,
+  "_level_ready|THERMAX.NS|1d|long|2639.61|2559": 1798431443.430574,
   "_level_ready|TRUMP/USDT|30m|long|2.001|1.99225": 1791306383.632732,
   "_level_ready|TRUMP/USDT|30m|long|2.012|2.00075": 1790751391.074625,
   "_level_ready|TRUMP/USDT|30m|long|2.021|2.011": 1789798567.609192,
@@ -5729,6 +5742,7 @@
   "_ready|BRIGADE.NS|1M": 1793764008.797417,
   "_ready|BRIGADE.NS|1d": 1798084035.865902,
   "_ready|BRIGADE.NS|1w": 1798088582.202399,
+  "_ready|BRITANNIA.NS|1M": 1798431443.430574,
   "_ready|BTCUSD|1M": 1796291775.50232,
   "_ready|BTCUSD|1d": 1796290579.643545,
   "_ready|BTCUSD|1w": 1795189596.275423,
@@ -6245,6 +6259,7 @@
   "_ready|TATASTEEL.NS|1d": 1798430236.750075,
   "_ready|TCS.NS|1d": 1798430236.750075,
   "_ready|THELEELA.NS|1d": 1793764604.922956,
+  "_ready|THERMAX.NS|1d": 1798431443.430574,
   "_ready|TRUMP/USDT|30m": 1791306383.632732,
   "_ready|TRUMP/USDT|4h": 1790607384.010239,
   "_ready|TRXUSD|1d": 1796371018.266964,
