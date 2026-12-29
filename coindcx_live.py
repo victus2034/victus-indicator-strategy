@@ -134,16 +134,26 @@ class CoinDCX:
     def cancel(self, order_id):
         return self.post("/exchange/v1/derivatives/futures/orders/cancel", {"id": order_id})
 
+    def pages(self, path, body):
+        """Every row of a list, 100 a page. Audit 2026-12-29: an answer that is not a list (an error sent as HTTP
+        200) used to read as "no positions", and a minute later every open trade was booked as closed and left
+        without its trailing stop; it is a failed read now. Rows past the first 100 were never seen."""
+        rows = []
+        for page in range(1, 21):
+            got = self.post(path, dict(body, page=str(page), size="100",
+                                       margin_currency_short_name=[config.COINDCX_LIVE_MARGIN_CCY]))
+            if not isinstance(got, list):
+                raise RuntimeError(f"CoinDCX {path}: not a list ({str(got)[:120]})")
+            rows += [x for x in got if isinstance(x, dict)]
+            if len(got) < 100:
+                break
+        return rows
+
     def open_orders(self):
-        got = self.post("/exchange/v1/derivatives/futures/orders",
-                        {"status": "open", "side": "buy,sell", "page": "1", "size": "100",
-                         "margin_currency_short_name": [config.COINDCX_LIVE_MARGIN_CCY]})
-        return got if isinstance(got, list) else []
+        return self.pages("/exchange/v1/derivatives/futures/orders", {"status": "open", "side": "buy,sell"})
 
     def positions(self):
-        got = self.post("/exchange/v1/derivatives/futures/positions",
-                        {"page": "1", "size": "100", "margin_currency_short_name": [config.COINDCX_LIVE_MARGIN_CCY]})
-        return {p["pair"]: p for p in (got if isinstance(got, list) else []) if p.get("pair")}
+        return {p["pair"]: p for p in self.pages("/exchange/v1/derivatives/futures/positions", {}) if p.get("pair")}
 
     def exit(self, position_id):
         """Close the whole position at market."""
@@ -1481,7 +1491,7 @@ def note_kill(state):
 
 def blocked(state, order, now, btc_move=btc_move_today):
     """Why a new order may not go in now, or None."""
-    active = [o for o in state["orders"].values() if o["status"] in ACTIVE and o is not order]
+    active = [o for o in state["orders"].values() if (o["status"] in ACTIVE or o.get("unsure")) and o is not order]
     dd = drawdown(state)
     risk = stepped(state)[0]
     if config.COINDCX_LIVE_MAX_DRAWDOWN_R > 0 and dd >= config.COINDCX_LIVE_MAX_DRAWDOWN_R * risk - 1e-9:
@@ -1515,6 +1525,59 @@ def blocked(state, order, now, btc_move=btc_move_today):
         if move is None or abs(move) > 1.5:
             return "BTC not sideways today" + ("" if move is None else f" ({move:+.2f}% since 05:30 IST)")
     return None
+
+
+class AccountUnread(RuntimeError):
+    """The account could not be read right before an order: nothing was sent."""
+
+
+def position_of(ex, pair):
+    """The position held on `pair` right now, or None. AccountUnread when the exchange does not say."""
+    try:
+        pos = (ex.venue(pair) if isinstance(ex, Router) else ex).positions().get(pair)
+    except Exception as error:  # noqa: BLE001
+        raise AccountUnread(f"positions not read: {str(error)[:120]}") from error
+    return pos if pos and float(pos.get("active_pos") or 0) != 0 else None
+
+
+UNSURE_SECONDS = 1800       # an order that got no answer is looked for on the exchange this long
+
+
+def no_answer(error):
+    """Whether an order may have gone in although it raised: a timeout, a dropped connection, a server error."""
+    return isinstance(error, requests.RequestException) or bool(re.search(r"HTTP 5\d\d", str(error)))
+
+
+SENT_KEYS = ("unsure", "entry", "tick", "sl", "qty", "risk", "leverage", "stop_pct", "best_r", "stop_r", "tgt_r", "checked_until")
+
+
+def not_sent(order):
+    """The exchange does not have this order: drop what was filled in before it went out."""
+    for key in SENT_KEYS:
+        order.pop(key, None)
+
+
+def find_unsure(state, positions, open_orders, now):
+    """Orders that went out with no answer (audit 2026-12-29): one that did go in sat on the exchange with no stop
+    and no bot watching it. Its coin had no position when it was sent, so one there now on its side and of at
+    most its size, or a working order just like it, is this order: manage() takes it from there."""
+    for o in state["orders"].values():
+        if o.get("status") != "error" or not o.get("unsure"):
+            continue
+        sign, qty = 1 if o["side"] == "long" else -1, float(o["qty"])
+        size = float((positions.get(o["pair"]) or {}).get("active_pos") or 0) * sign
+        same = next((x for x in open_orders if x.get("id") and x.get("pair") == o["pair"]
+                     and x.get("side") == ("buy" if sign > 0 else "sell")
+                     and abs(float(x.get("total_quantity") or 0) - qty) <= qty * 1e-6), None)
+        if same or 0 < size <= qty * 1.0001:
+            o.update(status="pending", exchange_id=same["id"] if same else "found")
+            o.pop("unsure"), o.pop("reason", None)
+            note(state, f"🔎 {head_of(o)} order found on the exchange after no answer: the bot manages it", now, "warn")
+        elif now - o["placed_ts"] > UNSURE_SECONDS:
+            not_sent(o)
+
+
+SAVE = None     # run_tick: saves the state, so an order is on file before it goes out
 
 
 def submit(state, ex, order, head, entry, market, now, daily=daily_candles, price_now=last_price):
@@ -1577,11 +1640,33 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
         # a fib's early limit rounds toward the early side (up for a buy), so the step never takes it back
         early = order.get("kind") == "fib" or (order.get("setup") in ("trend", "custom") and not broken)
         price = step_round(entry, tick_size, up=early and side == "long") if tick_size else entry
+        # Audit 2026-12-29: CoinDCX keeps one position a coin, so an order on top of one opened by hand merged with
+        # it: the bot's stop then covered all of it and its exit closed all of it.
+        if position_of(ex, pair):
+            order.update(status="skipped", reason="this coin already has a position the bot did not open")
+            note(state, f"⏭️ {head} skipped: {order['reason']}", now)
+            return order
+        stop_pct = abs(price - sl) / price * 100        # from the price sent (on the step), not the unrounded one
+        order.update(status="error", unsure=True, reason="order sent, no answer yet", placed_ts=int(now),
+                     entry=price, tick=tick_size, sl=sl, qty=qty, risk=round(risk, 4),
+                     leverage=int(lev), stop_pct=stop_pct, best_r=0.0, stop_r=None,
+                     tgt_r=order["rules"]["target"] if order.get("rules") else config.COINDCX_DEMO_TARGET_R,
+                     checked_until=int(now) // 60 * 60)
+        if SAVE:
+            SAVE(state)
         sending = True
         got = ex.create_order(pair, "buy" if side == "long" else "sell",
                               "market_order" if broken else "limit_order", qty, int(lev), None if broken else price)
+    except AccountUnread as error:
+        if not order.get("line") and can_wait(order, now):
+            state["orders"].pop(order["id"], None)
+            print(f"coindcx live: {head} waits: {error}, asked again next tick")
+            return None
+        order.update(status="error", reason=str(error)[:200])
+        note(state, f"⚠️ {head} order not sent: {order['reason']}", now, "warn")
+        return order
     except Exception as error:  # noqa: BLE001 - one alert must not stop the rest
-        if sending and isinstance(error, requests.RequestException):
+        if sending and no_answer(error):
             # Weekly audit 2026-11-22: the order went out and no answer came back (timeout, dropped
             # connection), so it may be on the book. It used to be sent to CoinDCX as well when Delta
             # timed out: two positions, the Delta one with no stop and no bot watching it.
@@ -1589,6 +1674,7 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
             order.update(status="error", reason=f"no answer to the order ({str(error)[:120]}): check {venue}")
             note(state, f"⚠️ {head} order UNCONFIRMED: {order['reason']}", now, "warn")
             return order
+        not_sent(order)
         if pair.startswith(delta_live.PREFIX):
             # Delta refused (e.g. too little margin in the Delta wallet): the trade goes to CoinDCX instead
             order["pair"] = demo.coindcx_pair(symbol)
@@ -1602,11 +1688,10 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
         order.update(status="error", reason=f"no order id returned ({str(got)[:120]}): check CoinDCX")
         note(state, f"⚠️ {head} order UNCONFIRMED: {order['reason']}", now, "warn")
         return order
-    stop_pct = abs(price - sl) / price * 100        # from the price sent (on the step), not the unrounded one
-    order.update(status="pending", exchange_id=got.get("id"), entry=price, tick=tick_size, sl=sl, qty=qty, risk=round(risk, 4),
-                 leverage=int(lev), stop_pct=stop_pct, best_r=0.0, stop_r=None,
-                 tgt_r=order["rules"]["target"] if order.get("rules") else config.COINDCX_DEMO_TARGET_R,
-                 checked_until=int(now) // 60 * 60)
+    order.pop("unsure"), order.pop("reason")
+    order.update(status="pending", exchange_id=got.get("id"))
+    if SAVE:
+        SAVE(state)
     p = scanner.price_text
     note(state, f"📤 {head} order sent · {'market' if broken else 'limit ' + p(price)} · qty {qty:g} · SL {p(sl)} ({stop_pct:.2f}%) · "
                 f"risk {risk:.2f} USDT · {int(lev)}x", now)
@@ -1970,6 +2055,15 @@ def exchange_fills(ex, state, now):
     return _FILLS["rows"]
 
 
+def untouched(order, open_orders):
+    """Whether the exchange lists this working order with nothing of it filled."""
+    row = open_orders.get(order.get("exchange_id")) if isinstance(open_orders, dict) else None
+    try:
+        return bool(row) and float(row["total_quantity"]) > 0 and float(row["remaining_quantity"]) >= float(row["total_quantity"])
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def manage(state, ex, now, positions, open_ids, candles=minute_candles):
     p = scanner.price_text
     for o in [o for o in state["orders"].values() if o["status"] in ACTIVE]:
@@ -1980,6 +2074,12 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
             o.pop("gone_since", None)
         try:
             if o["status"] == "pending":
+                if held and untouched(o, open_ids):
+                    # Audit 2026-12-29: a position opened by hand while the bot's limit waited was taken for its fill
+                    ex.cancel(o["exchange_id"])
+                    o.update(status="cancelled", exit_ts=int(now), reason="you opened your own position on this coin")
+                    note(state, f"⏭️ **{head}** order cancelled: {o['reason']}", now)
+                    continue
                 if held:
                     o.update(status="open", fill_ts=int(now), fill_price=float(pos.get("avg_price") or o["entry"]),
                              position_id=pos.get("id"))
@@ -2138,7 +2238,8 @@ def tick(state, ex, records, now, **hooks):
     confirm_hooks = {k: v for k, v in hooks.items() if k in ("hourly", "daily", "price_now", "btc_move")}
     try:
         positions = ex.positions()
-        open_ids = {o.get("id") for o in ex.open_orders()}
+        open_orders = ex.open_orders()
+        open_ids = {o.get("id"): o for o in open_orders}
     except Exception as error:  # noqa: BLE001 - no view of the account: place nothing new either
         text = str(error)[:160]
         if state.get("account_error") != text:     # once per error, not every tick (weekly audit 2026-11-22)
@@ -2149,6 +2250,7 @@ def tick(state, ex, records, now, **hooks):
         return state
     if state.pop("account_error", None):
         note(state, "✅ account read working again", now, "warn")
+    find_unsure(state, positions, open_orders, now)
     manage(state, ex, now, positions, open_ids, **manage_hooks)
     confirm_waiting(state, ex, now, **confirm_hooks)
     fresh = {}
@@ -2306,7 +2408,12 @@ def run_tick(now=None, dry_run=False, remote=False):
         note(state, "trading on with no end date (kill switch still on, "
                     f"{state['realized']:+.2f} so far)", now)
     ex = drop_dead_delta(state, ex, now)
-    tick(state, ex, remote_records() if remote else demo.load_records(), now)
+    global SAVE
+    SAVE = None if dry_run else save_state
+    try:
+        tick(state, ex, remote_records() if remote else demo.load_records(), now)
+    finally:
+        SAVE = None
     rebook_closed(state, ex, now)       # past trades at the exchange's own closing price (2026-12-06)
     note_kill(state)
     note_step(state, now)
