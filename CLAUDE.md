@@ -822,6 +822,11 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   `nse-rank`): 65 of the 300 scanned stocks changed. `load_watchlist` names unranked index stocks in the run log and
   `tests/test_nse_watchlist.py` fails on a short list. After a re-rank copy the order into the journal's `NSE_CAP_RANK`,
   then run `fibtl-rebuild-apply` + `fibtl-rebuild-2025-apply` and trading-journal's "NSE candles".
+- **No history alerts across a demerger (2026-12-29, lakky: "make sure Indian market data ... no flaw in it").** Yahoo does not
+  adjust old prices for a demerger, so VEDL, TRENT, TMPV and STLTECH fell 25%+ overnight in the rebuilt history: false breaks and
+  full stops. `fibtl_rebuild.over_demerger` leaves out NSE alerts sent within 7 days after a jump over `DEMERGER_GAP` (25%) and
+  trades open across one: 21 of 85,915, all in the 2025 file. The live scan already holds such a stock (`split_gap`).
+  `tests/test_history_demergers.py`.
 - **A split does not alert (2026-12-24, lakky: fix the Bosch alerts).** BOSCHLTD split on 23 Dec 2026: Yahoo's older 1h
   candles stayed at 4x the new price, so the live 4H chart fell through every line (8 alerts, entry 10,594 at 2,795).
   `fib_trendline_data.nse_charts` (live) now puts the 1h candles on the daily chart's scale (`on_daily_scale`, as the
