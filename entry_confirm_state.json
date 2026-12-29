@@ -75,10 +75,11 @@
   "ADANIPOWER.NS|1d|long|187.451|185.7": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "ADANIPOWER.NS|1w|long|184.845|175.81": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "AEGISLOG.NS|1M|long|1100.03|978.573": {
@@ -228,6 +229,10 @@
     "stage": 2,
     "stopped_out": false
   },
+  "ASIANPAINT.NS|1d|long|2418.88|2357.23": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "ASIANPAINT.NS|1d|long|2463.72|2406.55": {
     "reached_entry": true,
     "stage": 2,
@@ -364,6 +369,11 @@
   },
   "BDL.NS|1w|short|1202.24|1217": {
     "reached_entry": false,
+    "stopped_out": false
+  },
+  "BEL.NS|1d|long|396.515|386.787": {
+    "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "BEL.NS|1w|short|433.024|438": {
@@ -607,8 +617,8 @@
     "stopped_out": false
   },
   "CHENNPETRO.NS|1w|long|1127.45|1106.3": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "CHENNPETRO.NS|1w|long|1175.9|1137.7": {
@@ -636,7 +646,7 @@
   },
   "COALINDIA.NS|1d|long|382.09|378.5": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "COALINDIA.NS|1d|short|386.056|389": {
@@ -1878,6 +1888,10 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "MSUMI.NS|1d|long|41.37|40.85": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "MUTHOOTFIN.NS|1M|long|2368.46|2260": {
     "reached_entry": false,
     "stopped_out": false
@@ -2535,9 +2549,8 @@
     "stage": 1,
     "stopped_out": false
   },
-  "XAUUSD|1d|short|3677.28|3718.89": {
+  "XAUUSD|1d|short|3657.24|3695.38": {
     "reached_entry": false,
-    "stage": 1,
     "stopped_out": false
   },
   "XMRUSD|1w|long|316.29|313.37": {
@@ -2580,8 +2593,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1798534368.110414,
-  "_last_check|nse": 1798534368.110414,
+  "_last_check|crypto": 1798534770.459181,
+  "_last_check|nse": 1798534770.459181,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -2715,7 +2728,7 @@
   "_level_ready|ADANIPOWER.NS|1d|long|186.604|184.59": 1797997645.278105,
   "_level_ready|ADANIPOWER.NS|1d|long|186.886|184.8": 1798004877.767535,
   "_level_ready|ADANIPOWER.NS|1d|long|187.451|185.7": 1798516064.63577,
-  "_level_ready|ADANIPOWER.NS|1w|long|184.845|175.81": 1797912427.394556,
+  "_level_ready|ADANIPOWER.NS|1w|long|184.845|175.81": 1798534770.459181,
   "_level_ready|ADAUSD|1d|long|0.20308|0.183225": 1792917105.941684,
   "_level_ready|ADAUSD|1d|long|0.213786|0.2109": 1792659719.464991,
   "_level_ready|ADAUSD|1d|long|0.21752|0.183225": 1792648310.386821,
@@ -3053,6 +3066,7 @@
   "_level_ready|BEAT/USDT|30m|short|0.0962|0.096575": 1790265961.502154,
   "_level_ready|BEAT/USDT|30m|short|0.0973|0.09805": 1790406377.751995,
   "_level_ready|BEAT/USDT|30m|short|0.10625|0.107313": 1790429172.274138,
+  "_level_ready|BEL.NS|1d|long|396.515|386.787": 1798534770.459181,
   "_level_ready|BELRISE.NS|1d|long|224.076|222.3": 1792558566.875195,
   "_level_ready|BELRISE.NS|1d|short|214.621|235.502": 1793160106.153194,
   "_level_ready|BELRISE.NS|1d|short|221.231|228.892": 1794196012.334544,
@@ -5538,7 +5552,7 @@
   "_ready|ADANIPORTS.NS|1d": 1798531639.242794,
   "_ready|ADANIPORTS.NS|1w": 1798429643.982463,
   "_ready|ADANIPOWER.NS|1d": 1798516064.63577,
-  "_ready|ADANIPOWER.NS|1w": 1797912427.394556,
+  "_ready|ADANIPOWER.NS|1w": 1798534770.459181,
   "_ready|ADAUSD|1d": 1792917105.941684,
   "_ready|AEGISLOG.NS|1M": 1795664811.011496,
   "_ready|AEGISLOG.NS|1d": 1797577310.306146,
@@ -5627,6 +5641,7 @@
   "_ready|BDL.NS|1d": 1796356021.58841,
   "_ready|BDL.NS|1w": 1797392792.553949,
   "_ready|BEAT/USDT|30m": 1791171365.432313,
+  "_ready|BEL.NS|1d": 1798534770.459181,
   "_ready|BELRISE.NS|1d": 1797393730.383232,
   "_ready|BELRISE.NS|1w": 1793591209.526473,
   "_ready|BEML.NS|1M": 1795754822.388895,
