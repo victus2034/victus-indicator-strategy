@@ -545,7 +545,7 @@
   },
   "CGCL.NS|1d|long|214.257|212.05": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "CGCL.NS|1d|short|229.713|239.472": {
@@ -988,13 +988,13 @@
     "stopped_out": true
   },
   "FORTIS.NS|1d|short|924.593|979.503": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "FORTIS.NS|1d|short|926.566|935.25": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "FORTIS.NS|1w|short|884.658|896.45": {
@@ -1003,12 +1003,13 @@
     "stopped_out": true
   },
   "FORTIS.NS|1w|short|924.593|937.7": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "FORTIS.NS|1w|short|930.427|941.9": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "FSL.NS|1M|long|274.115|264.8": {
@@ -1242,8 +1243,8 @@
     "stopped_out": false
   },
   "HSCL.NS|1M|long|550.118|274.794": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "HSCL.NS|1w|short|635.057|654.4": {
@@ -1346,6 +1347,11 @@
     "reached_entry": true,
     "stage": 3,
     "stopped_out": true
+  },
+  "INDIANB.NS|1d|long|847.234|822.814": {
+    "reached_entry": false,
+    "stage": 1,
+    "stopped_out": false
   },
   "INDIGO.NS|1w|long|5211.08|5037.99": {
     "reached_entry": false,
@@ -2021,10 +2027,6 @@
     "stage": 3,
     "stopped_out": true
   },
-  "ONESOURCE.NS|1d|long|1345.84|1334.1": {
-    "reached_entry": false,
-    "stopped_out": false
-  },
   "ONESOURCE.NS|1w|long|1444.36|1415.5": {
     "reached_entry": true,
     "stage": 3,
@@ -2550,8 +2552,8 @@
     "stage": 3,
     "stopped_out": false
   },
-  "_last_check|crypto": 1798523565.062439,
-  "_last_check|nse": 1798523565.062439,
+  "_last_check|crypto": 1798523836.478962,
+  "_last_check|nse": 1798523836.478962,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3736,6 +3738,7 @@
   "_level_ready|FORTIS.NS|1w|short|840.729|855.7": 1796275620.12999,
   "_level_ready|FORTIS.NS|1w|short|884.658|896.45": 1797997645.278105,
   "_level_ready|FORTIS.NS|1w|short|924.593|937.7": 1798516064.63577,
+  "_level_ready|FORTIS.NS|1w|short|930.427|941.9": 1798523836.478962,
   "_level_ready|FSL.NS|1M|long|274.115|264.8": 1796269607.084117,
   "_level_ready|FSL.NS|1d|long|278.945|245.719": 1792641484.218837,
   "_level_ready|FSL.NS|1d|long|294.334|275.098": 1794384095.232218,
@@ -4090,6 +4093,7 @@
   "_level_ready|IKS.NS|1d|short|1756.88|1806.28": 1793766402.305843,
   "_level_ready|IKS.NS|1w|long|1486.09|1460": 1797997645.278105,
   "_level_ready|IKS.NS|1w|long|1640.06|1465.93": 1795405599.683569,
+  "_level_ready|INDIANB.NS|1d|long|847.234|822.814": 1798523836.478962,
   "_level_ready|INDIANB.NS|1d|long|866.77|842.35": 1798516064.63577,
   "_level_ready|INDUSINDBK.NS|1d|long|924.905|902.325": 1796615229.576497,
   "_level_ready|INDUSINDBK.NS|1d|long|959.338|944.516": 1797480432.999969,
@@ -5750,7 +5754,7 @@
   "_ready|FORCEMOT.NS|1w": 1796701607.694319,
   "_ready|FORTIS.NS|1M": 1792727505.027921,
   "_ready|FORTIS.NS|1d": 1798519961.797937,
-  "_ready|FORTIS.NS|1w": 1798516064.63577,
+  "_ready|FORTIS.NS|1w": 1798523836.478962,
   "_ready|FSL.NS|1M": 1796269607.084117,
   "_ready|FSL.NS|1d": 1797997645.278105,
   "_ready|FSL.NS|1w": 1794992808.79601,
@@ -5847,7 +5851,7 @@
   "_ready|IKS.NS|1M": 1797997645.278105,
   "_ready|IKS.NS|1d": 1797392792.553949,
   "_ready|IKS.NS|1w": 1797997645.278105,
-  "_ready|INDIANB.NS|1d": 1798516064.63577,
+  "_ready|INDIANB.NS|1d": 1798523836.478962,
   "_ready|INDUSINDBK.NS|1d": 1797997645.278105,
   "_ready|INDUSINDBK.NS|1w": 1798091546.216828,
   "_ready|INDUSTOWER.NS|1d": 1798516064.63577,
