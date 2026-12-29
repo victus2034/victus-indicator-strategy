@@ -59,7 +59,7 @@ import fib_trendline_backtest as fbt  # noqa: E402
 import fib_trendline_trades as trades  # noqa: E402
 import scanner  # noqa: E402
 from fib_trendline_data import (  # noqa: E402
-    CRYPTO, HISTORY_START, IST, NSE, TF_SECONDS, bitunix_candles, candle_close_ts, closed_candles, delta_candles,
+    CRYPTO, HISTORY_START, IST, NSE, SPLIT_GAP_DAYS, TF_SECONDS, bitunix_candles, candle_close_ts, closed_candles, delta_candles,
     monthly_from_daily,
 )
 import tl_broken_alert_backtest as tlb  # noqa: E402
@@ -109,6 +109,32 @@ def cover(covered, market, base, evals, now):
             covered[key] = max(covered.get(key, 0), int(min(now, end)))
 
 
+DEMERGER_GAP = 0.25       # an overnight fall or rise this big in a daily chart is a split-off (or an unadjusted bonus)
+
+
+def demerger_days(daily):
+    """Opens (ts) of the sessions a stock's daily chart jumps overnight.
+
+    Lakky, 2026-12-29 ("make sure there's no flaw"): VEDL opened at 0.37x its close on 30 Apr 2026, TMPV, STLTECH and
+    TRENT the same way. No holder lost that, but the history had their lines "broken" that day, with stops 40-60% away.
+    Between Jan 2025 and Dec 2026 no Nifty 500 stock jumped 22%+ overnight for any other reason.
+    """
+    return [b[0] for a, b in zip(daily, daily[1:])
+            if a[4] > 0 and b[1] > 0 and min(b[1] / a[4], a[4] / b[1]) < 1 - DEMERGER_GAP]
+
+
+def over_demerger(t, days):
+    """Sent in the week after such a day (the live scanner holds the stock then too), or a trade open across one."""
+    res = t["result"]
+    for day in days:
+        if day <= t["alert_ts"] < day + SPLIT_GAP_DAYS * 86400:
+            return True
+        end = res.get("end_ts") if res.get("resolved") else None
+        if t["alert_ts"] < day and res.get("filled") and (res.get("fill_ts") or 0) < day and (end is None or end >= day):
+            return True
+    return False
+
+
 def replay_all(since, now, limit):
     got, opens, covered = [], {}, {}
     started = time.time()
@@ -146,10 +172,16 @@ def replay_all(since, now, limit):
     for symbol, (base, evals) in fbt.nse_data(nse_scanner.load_watchlist()[: limit or None]).items():
         keep(NSE, symbol, evals)
         cover(covered, NSE, base, evals, now)
+        found = []
         for tf in TIMEFRAMES:
-            got += fbt.replay(NSE, symbol, tf, base.get(tf, []), evals.get(trades.EVAL_RESOLUTION[NSE][tf], []), now)
-            got += tlb.breaks(NSE, symbol, tf, base.get(tf, []), evals.get(trades.EVAL_RESOLUTION[NSE][tf], []),
-                              now, since, BREAK_RULE)
+            found += fbt.replay(NSE, symbol, tf, base.get(tf, []), evals.get(trades.EVAL_RESOLUTION[NSE][tf], []), now)
+            found += tlb.breaks(NSE, symbol, tf, base.get(tf, []), evals.get(trades.EVAL_RESOLUTION[NSE][tf], []),
+                                now, since, BREAK_RULE)
+        days = demerger_days(evals.get("1d", []))
+        kept = [t for t in found if not over_demerger(t, days)] if days else found
+        if len(kept) < len(found):
+            print(f"{symbol}: {len(found) - len(kept)} alerts over a demerger left out")
+        got += kept
     print(f"replay done: {len(got)} alerts ({time.time() - started:.0f}s)")
     return [t for t in got if t["kind"] in ("fib", "trendline", "break") and t["alert_ts"] >= since], opens, covered
 
