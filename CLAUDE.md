@@ -827,6 +827,11 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   full stops. `fibtl_rebuild.over_demerger` leaves out NSE alerts sent within 7 days after a jump over `DEMERGER_GAP` (25%) and
   trades open across one: 21 of 85,915, all in the 2025 file. The live scan already holds such a stock (`split_gap`).
   `tests/test_history_demergers.py`.
+- **A rebuild keeps the old Indian alerts (2026-12-29).** Yahoo serves 1h candles for ~700 days, so each rebuild of the 2025 file
+  lost the oldest days: three days on, 1,300 good Indian alerts of Jan - Mar 2025 were gone. `fibtl_rebuild.carry` keeps published
+  Indian alerts older than `KEEP_BEFORE_DAYS` (500), and later 4H lines drawn from candles Yahoo dropped; demerger alerts still go,
+  a stock rescaled by a split takes the rebuild. Input `keep_from`: a commit of `scanner-runtime-state` (default the latest), `none`
+  after a rule change. After any rebuild compare ids with the published file. `tests/test_history_keeps_old_alerts.py`.
 - **A split does not alert (2026-12-24, lakky: fix the Bosch alerts).** BOSCHLTD split on 23 Dec 2026: Yahoo's older 1h
   candles stayed at 4x the new price, so the live 4H chart fell through every line (8 alerts, entry 10,594 at 2,795).
   `fib_trendline_data.nse_charts` (live) now puts the 1h candles on the daily chart's scale (`on_daily_scale`, as the

@@ -47,6 +47,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
+from statistics import median
 
 import pandas as pd
 
@@ -135,8 +136,71 @@ def over_demerger(t, days):
     return False
 
 
+# Yahoo serves 1h candles for the last ~700 days only, so each rebuild sees the start of 2025 with fewer of them.
+KEEP_BEFORE_DAYS = 500
+LINE_START_DAYS = 30      # swings this close to the first 1h candle move with it too
+
+
+def from_before(r, hours):
+    """A 4H line drawn from a candle Yahoo no longer serves: the rebuild cannot draw it, whenever it alerts."""
+    return (r["tf"] == "4h" and r["kind"] == "trendline" and bool(hours)
+            and int(r["key"].split("|")[4]) < hours[0] + LINE_START_DAYS * 86400)
+
+
+def same_scale(rows, daily):
+    """The kept alerts' prices still fit the stock's daily chart (a split since then moves the whole chart)."""
+    ts_list, open_list = daily
+    ratios = []
+    for r in rows:
+        k = bisect.bisect_right(ts_list, r["sent_ts"]) - 1
+        if k >= 0 and open_list[k] > 0:
+            ratios.append(r["price"] / open_list[k])
+    return bool(ratios) and abs(median(ratios) - 1) < 0.1
+
+
+def carry(prev, prev_results, recs, results, now, since, opens, jumps):
+    """Indian alerts older than KEEP_BEFORE_DAYS stay as published before; the rebuild gives the rest.
+
+    2026-12-29: a rebuild three days after the last one had lost 1,300 good Indian alerts of Jan - Mar 2025 (every one
+    of 28-30 Jan on 1D, 11-13 Feb on 4H) and shifted 450, only because Yahoo's 1h candles start that much later. A stock
+    with nothing published, or whose chart was rescaled by a split since, takes the rebuild's own.
+    """
+    edge = now - KEEP_BEFORE_DAYS * 86400
+    held, fresh = {}, {r["id"] for r in recs}
+    for r in prev:
+        if r["market"] != NSE or r["sent_ts"] < since or r["id"] not in prev_results:
+            continue
+        hours = opens.get((NSE, r["symbol"], trades.EVAL_RESOLUTION[NSE]["4h"]), ([], []))[0]
+        if r["sent_ts"] < edge or (r["id"] not in fresh and from_before(r, hours)):
+            held.setdefault(r["symbol"], []).append(r)
+    held = {s: rows for s, rows in held.items() if s in jumps and same_scale(rows, opens[(NSE, s, "1d")])}
+    out = [r for r in recs if not (r["market"] == NSE and r["sent_ts"] < edge and r["symbol"] in held)]
+    res = {r["id"]: results[r["id"]] for r in out}
+    for symbol, rows in held.items():
+        for r in rows:
+            result = prev_results[r["id"]]
+            if not result.get("resolved"):
+                result = results.get(r["id"], result)          # still open then: today's grade
+            if not over_demerger({"alert_ts": r["sent_ts"], "result": result}, jumps[symbol]):
+                out.append(r)
+                res[r["id"]] = result
+    print(f"kept Indian alerts before {stamp(edge)} from the published file ({len(held)} stocks): {len(out)} alerts in all, "
+          f"the rebuild alone {len(recs)}")
+    return out, res
+
+
+def published(state, name):
+    """The last published file's alerts and results, or nothing."""
+    path = Path(state) / f"{name}_records.jsonl"
+    if not state or not path.exists():
+        return [], {}
+    with path.open(encoding="utf-8") as fh:
+        rows = [json.loads(line) for line in fh if line.strip()]
+    return rows, json.loads((Path(state) / f"{name}_results.json").read_text(encoding="utf-8"))
+
+
 def replay_all(since, now, limit):
-    got, opens, covered = [], {}, {}
+    got, opens, covered, jumps = [], {}, {}, {}
     started = time.time()
 
     def keep(market, symbol, evals):
@@ -177,13 +241,13 @@ def replay_all(since, now, limit):
             found += fbt.replay(NSE, symbol, tf, base.get(tf, []), evals.get(trades.EVAL_RESOLUTION[NSE][tf], []), now)
             found += tlb.breaks(NSE, symbol, tf, base.get(tf, []), evals.get(trades.EVAL_RESOLUTION[NSE][tf], []),
                                 now, since, BREAK_RULE)
-        days = demerger_days(evals.get("1d", []))
+        days = jumps[symbol] = demerger_days(evals.get("1d", []))
         kept = [t for t in found if not over_demerger(t, days)] if days else found
         if len(kept) < len(found):
             print(f"{symbol}: {len(found) - len(kept)} alerts over a demerger left out")
         got += kept
     print(f"replay done: {len(got)} alerts ({time.time() - started:.0f}s)")
-    return [t for t in got if t["kind"] in ("fib", "trendline", "break") and t["alert_ts"] >= since], opens, covered
+    return [t for t in got if t["kind"] in ("fib", "trendline", "break") and t["alert_ts"] >= since], opens, covered, jumps
 
 
 def alert_price(t, opens):
@@ -294,6 +358,8 @@ def main() -> None:
     # own that ends where the 2025 one starts; its trades are still graded through today.
     parser.add_argument("--until", default="")
     parser.add_argument("--state", default="")
+    # Folder of the published file whose old Indian alerts stay (default: --state).
+    parser.add_argument("--keep", default="")
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -303,11 +369,13 @@ def main() -> None:
     since = int(pd.Timestamp(args.since, tz=IST).timestamp())
     now = int(time.time())
 
-    got, opens, covered = replay_all(since, now, args.limit)
+    got, opens, covered, jumps = replay_all(since, now, args.limit)
     if args.until:
         until = int(pd.Timestamp(args.until, tz=IST).timestamp())
         got = [t for t in got if t["alert_ts"] < until]
     recs, results = records(got, opens)
+    if not args.until:
+        recs, results = carry(*published(args.keep or args.state, args.name), recs, results, now, since, opens, jumps)
     with (OUT / f"{args.name}_records.jsonl").open("w", encoding="utf-8") as fh:
         for r in sorted(recs, key=lambda r: r["sent_ts"]):
             fh.write(json.dumps(r, sort_keys=True, default=str) + "\n")
