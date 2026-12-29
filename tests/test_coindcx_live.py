@@ -606,6 +606,8 @@ class DeltaVenue(unittest.TestCase):
         live.tick(s, r, [], NOW + 360, candles=lambda *a: [])
         self.assertEqual(o["status"], "open")
         live.tick(s, r, [], NOW + 480, candles=lambda *a: [])
+        self.assertEqual(o["status"], "open")       # no fill shows it closed (this fake has none): looked for 30 minutes
+        live.tick(s, r, [], NOW + 360 + live.OUTSIDE_WAIT_SECONDS, candles=lambda *a: [])
         self.assertEqual((o["status"], o["exit_why"]), ("closed", "SL"))
 
     def test_delta_refusal_falls_back_to_coindcx(self):

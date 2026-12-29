@@ -153,7 +153,12 @@ class CoinDCX:
         return self.pages("/exchange/v1/derivatives/futures/orders", {"status": "open", "side": "buy,sell"})
 
     def positions(self):
-        return {p["pair"]: p for p in self.pages("/exchange/v1/derivatives/futures/positions", {}) if p.get("pair")}
+        out = {}
+        for p in self.pages("/exchange/v1/derivatives/futures/positions", {}):
+            # an empty row of a pair never hides the one that is held
+            if p.get("pair") and (p["pair"] not in out or float(p.get("active_pos") or 0) != 0):
+                out[p["pair"]] = p
+        return out
 
     def exit(self, position_id):
         """Close the whole position at market."""
@@ -805,6 +810,19 @@ def apply_settings(state, now, path=None):
     return old
 
 
+def settings_lost(state, path=None):
+    """Why the journal's settings cannot be read this tick, or "". Audit 2026-12-30: a settings file cut short, broken or
+    gone put the bot on its own config, which has TL breaks, 1D fib and TL with BTC trend ON: strategies lakky had removed
+    would have traded real money. No new trade goes in now until the file reads again; open trades are still managed."""
+    path = path or SETTINGS_FILE
+    values, bad, _ = read_settings(path)
+    if not values and any(why.endswith("none used") for why in bad):
+        return bad[0]
+    if not path.exists() and (state.get("settings") or {}).get("at"):
+        return f"{path.name} is gone: none used"
+    return ""
+
+
 def fmt_value(v):
     if isinstance(v, tuple) and v and isinstance(v[0], dict):
         return json.loads(json.dumps(v))        # lists all the way down, as the state file gives them back
@@ -949,14 +967,14 @@ def step_round(value, step, up=False):
     return round(n * step, decimals + 2)
 
 
-def quantity(entry, sl, ins, risk=None):
-    """(qty, risk taken) or (0, reason)."""
+def quantity(entry, sl, ins, risk=None, least_gap=0.0):
+    """(qty, risk taken) or (0, reason). least_gap: the shortest stop distance the size is worked out from."""
     risk = config.COINDCX_LIVE_RISK if risk is None else risk
     cap = config.COINDCX_LIVE_MIN_ORDER_MAX_X
     per_unit = abs(entry - sl)
     step = float(ins.get("quantity_increment") or 0)
     least = float(ins.get("min_quantity") or 0)
-    qty = step_round(risk / per_unit, step)
+    qty = step_round(risk / max(per_unit, least_gap), step)
     if least and qty < least:
         if least * per_unit <= cap * risk:
             qty = least
@@ -1593,7 +1611,12 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
             note(state, f"⏭️ {head} skipped: {why}", now)
             return order
         if custom:
-            sl = custom_stop(order, daily(symbol, now), side)
+            from_candles = order["spec"]["sl"] in ("near", "body", "wick")
+            rows = daily(symbol, now) if from_candles else []
+            if from_candles and can_wait(order, now) and not daily_filters.up_to_date(
+                    daily_filters.closed_by(rows, order["sent_ts"]), order["sent_ts"]):
+                raise AccountUnread("yesterday's daily candle is not in yet, the stop is set from it")
+            sl = custom_stop(order, rows, side)
             if sl is None or (1 if side == "long" else -1) * (order["plan_entry"] - sl) <= 0:
                 order.update(status="skipped", reason=f"no {order['spec']['sl']} SL past the entry")
                 note(state, f"⏭️ {head} skipped: {order['reason']}", now)
@@ -1626,7 +1649,11 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
             note(state, f"⏭️ {head} skipped: {order['reason']}", now)
             return order
         ins = ex.instrument(pair)
-        qty, risk = quantity(entry, sl, ins, risk_now(state, order))
+        # Audit 2026-12-30: an added strategy's stop is set from the alert's price, but a break goes in at the price now. With
+        # that price just short of the stop, the size went up without end (0.05% left of a 3% stop: 60 times the usual position).
+        # The size is worked out from at least COINDCX_LIVE_SL_GAP_PCT, or the planned distance when that is shorter.
+        floor = min(abs(order["plan_entry"] - sl), entry * config.COINDCX_LIVE_SL_GAP_PCT / 100) if custom else 0.0
+        qty, risk = quantity(entry, sl, ins, risk_now(state, order), floor)
         if not qty:
             order.update(status="skipped", reason=risk)
             note(state, f"⏭️ {head} skipped: {risk}", now)
@@ -1674,6 +1701,11 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
             order.update(status="error", reason=f"no answer to the order ({str(error)[:120]}): check {venue}")
             note(state, f"⚠️ {head} order UNCONFIRMED: {order['reason']}", now, "warn")
             return order
+        if not sending and not order.get("line") and can_wait(order, now):
+            # Audit 2026-12-30: Bitunix or CoinDCX not answering for one tick lost the alert for good
+            state["orders"].pop(order["id"], None)
+            print(f"coindcx live: {head} waits: {str(error)[:120]}, asked again next tick")
+            return None
         not_sent(order)
         if pair.startswith(delta_live.PREFIX):
             # Delta refused (e.g. too little margin in the Delta wallet): the trade goes to CoinDCX instead
@@ -1916,8 +1948,18 @@ def part_size(order, ins, price):
 
 def turned(order, pos):
     """A position found the other way round from how it was before the Partial."""
-    part = order.get("part") or {}
-    return bool(part.get("from")) and float(pos.get("active_pos") or 0) * part["from"] < 0
+    part, size = order.get("part") or {}, float(pos.get("active_pos") or 0)
+    # Only while the Partial is not settled, and no bigger than it: anything else the other way round was opened by hand
+    # (audit 2026-12-30: it was closed at market as the bot's own).
+    return bool(part.get("from")) and not part.get("done") and size * part["from"] < 0 and abs(size) <= part["qty"] * 1.0001
+
+
+def holds(order, pos):
+    """Whether this position is the order's: there, and on its side. Audit 2026-12-30: when a stop closed a trade and
+    lakky opened the coin the other way before the next tick, the bot took that position for its own, put its stop on it or
+    closed it at market."""
+    size = float((pos or {}).get("active_pos") or 0)
+    return size != 0 and (size > 0) == (order["side"] == "long")
 
 
 def take_part(state, ex, order, pos, head, price, now):
@@ -2064,17 +2106,43 @@ def untouched(order, open_orders):
         return False
 
 
-def manage(state, ex, now, positions, open_ids, candles=minute_candles):
+def unproven(ex, order, now):
+    """A trade or order that is missing, with no fill on the exchange that shows it closed: looked for this long before it is
+    booked as gone. Audit 2026-12-30: two position answers without its row were enough, and an open trade was booked as
+    closed and left without its trailing stop."""
+    return hasattr(ex, "fills") and now - order.get("gone_since", now) < OUTSIDE_WAIT_SECONDS
+
+
+def closed_and_reopened(ex, state, order, pos, now):
+    """Whether the position on this coin is a new one: the stop the bot had put on it is not there, and the exchange's fills
+    show the whole trade closed since it went in. It was opened by hand after that, so it is left alone (audit 2026-12-30)."""
+    if order["status"] != "open" or order.get("stop_sent") is None or pos.get("stop_loss_trigger") or not hasattr(ex, "fills"):
+        return False
+    side = "buy" if order["side"] == "short" else "sell"
+    start = int(order.get("placed_ts") or order.get("fill_ts") or now)
+    closed = sum(f["qty"] for f in exchange_fills(ex, state, now)
+                 if f["pair"] == order["pair"] and f["side"] == side and start <= f["ts"] <= now)
+    return closed >= float(order.get("qty") or 0) * 0.999 > 0
+
+
+def drop_rest(ex, order, open_ids):
+    """Cancel what is left of the entry order of a trade that is over: a limit filled in part stayed on the book, and a
+    fill of the rest later was a new position with no stop that nobody managed (audit 2026-12-30)."""
+    if order["status"] == "open" and order.get("exchange_id") in open_ids:
+        ex.cancel(order["exchange_id"])
+
+
+def manage(state, ex, now, positions, open_ids, candles=minute_candles, only=None):
     p = scanner.price_text
-    for o in [o for o in state["orders"].values() if o["status"] in ACTIVE]:
+    for o in [o for o in state["orders"].values() if o["status"] in ACTIVE and (only is None or o["id"] in only)]:
         head = head_of(o)
         pos = positions.get(o["pair"])
-        held = pos is not None and float(pos.get("active_pos") or 0) != 0
+        held = pos is not None and (turned(o, pos) or holds(o, pos) and not closed_and_reopened(ex, state, o, pos, now))
         if held or (o["status"] == "pending" and o.get("exchange_id") in open_ids):
             o.pop("gone_since", None)
         try:
             if o["status"] == "pending":
-                if held and untouched(o, open_ids):
+                if pos is not None and float(pos.get("active_pos") or 0) != 0 and untouched(o, open_ids):
                     # Audit 2026-12-29: a position opened by hand while the bot's limit waited was taken for its fill
                     ex.cancel(o["exchange_id"])
                     o.update(status="cancelled", exit_ts=int(now), reason="you opened your own position on this coin")
@@ -2104,6 +2172,8 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                     if not seen_gone(o, now):
                         continue
                     trip = round_trip(ex, o, now)
+                    if trip is None and unproven(ex, o, now):
+                        continue
                     if trip is None:
                         o.update(status="closed", exit_ts=int(now), r=None, exit_why="order gone (filled and closed, or cancelled)")
                         note(state, f"❔ **{head}** order no longer open and no position: check CoinDCX", now, "warn")
@@ -2130,12 +2200,15 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                 if not o.get("round_trip"):
                     continue
             if not held:
+                drop_rest(ex, o, open_ids)
                 if not seen_gone(o, now):
                     continue
                 outside = None
                 filled = closing_price(o, exchange_fills(ex, state, now), now) if o.get("fill_ts") else None
                 if filled is not None:           # the exchange's own closing fill: the real exit, whatever closed it
                     o.update(exit_price=filled, booked="fill", stop_why=o.get("stop_why") or why_closed(o, filled))
+                elif unproven(ex, o, now):
+                    continue
                 if not o.get("exit_price"):
                     outside = closed_outside(o, now, candles)
                     if outside is False:
@@ -2163,8 +2236,13 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                 o.update(exit_sent=int(now), part=dict(o["part"], done=False, none="its stop closed the trade first"))
                 note(state, f"⚠️ **{head}** Partial landed after the stop: what it opened the other way is closed at market", now, "warn")
                 continue
-            before, last = o.get("stop_r"), None
-            for c in candles(o["symbol"], o["checked_until"], now):
+            before, last, unread = o.get("stop_r"), None, None
+            try:
+                rows = candles(o["symbol"], o["checked_until"], now)
+            except Exception as error:  # noqa: BLE001 - raised again below, once the stop is seen to
+                # Audit 2026-12-30: with Bitunix down, a stop missing on the exchange was not put back either
+                rows, unread = [], error
+            for c in rows:
                 if c[0] + 60 > now:
                     break
                 o["checked_until"] = int(c[0]) + 60
@@ -2220,6 +2298,8 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
                           else f"🔒 **{head}** stop set at {p(want)}", now)
                 else:
                     note(state, f"🔁 **{head}** stop re-placed at {p(want)}", now)
+            if unread:
+                raise unread
             take_part(state, ex, o, pos, head, last, now)
         except Exception as error:  # noqa: BLE001
             text = str(error)[:160]
@@ -2232,7 +2312,35 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles):
             o.pop("last_error", None)
 
 
-def tick(state, ex, records, now, **hooks):
+STOP_LOOKS = (2, 3, 5, 5)     # seconds before each look for the fill of a market order sent this tick
+
+
+def guard_new(state, ex, now, wait=time.sleep, candles=minute_candles):
+    """Put the stop on a market order in the tick that sent it. Audit 2026-12-30: the stop waited for the next tick, so every
+    trade of the records ran its first 2 to 3 minutes with no stop on the exchange, and for good if the run died there."""
+    new = {o["id"] for o in state["orders"].values() if o.get("placed_ts") == int(now) and not o.get("fill_ts")
+           and (o.get("broken") or o.get("line")) and (o["status"] == "pending" or o.get("unsure"))}
+    for seconds in STOP_LOOKS:
+        if not new:
+            return
+        wait(seconds)
+        try:
+            positions, open_orders = ex.positions(), ex.open_orders()
+        except Exception as error:  # noqa: BLE001 - looked for again, and by the next tick
+            print(f"coindcx live: account not read after the order: {str(error)[:120]}")
+            continue
+        find_unsure(state, positions, open_orders, now)
+        # only the ones that are there: a position list that lags is no reason to start counting an order as gone
+        there = {o["id"] for o in state["orders"].values()
+                 if o["id"] in new and o["status"] == "pending" and holds(o, positions.get(o["pair"]))}
+        if there:
+            manage(state, ex, now, positions, {o.get("id"): o for o in open_orders}, candles, only=there)
+            new -= there
+            if SAVE:
+                SAVE(state)
+
+
+def tick(state, ex, records, now, place_new=True, **hooks):
     manage_hooks = {k: v for k, v in hooks.items() if k == "candles"}
     place_hooks = {k: v for k, v in hooks.items() if k in ("daily", "price_now", "btc_move", "btc_at", "btc_4h", "btc_24h", "history")}
     confirm_hooks = {k: v for k, v in hooks.items() if k in ("hourly", "daily", "price_now", "btc_move")}
@@ -2252,6 +2360,8 @@ def tick(state, ex, records, now, **hooks):
         note(state, "✅ account read working again", now, "warn")
     find_unsure(state, positions, open_orders, now)
     manage(state, ex, now, positions, open_ids, **manage_hooks)
+    if not place_new:
+        return state
     confirm_waiting(state, ex, now, **confirm_hooks)
     fresh = {}
     for r in records:
@@ -2391,14 +2501,21 @@ def run_tick(now=None, dry_run=False, remote=False):
     fresh_state = state is None
     if fresh_state:
         state = new_state(now)
-    apply_settings(state, now)          # the journal's Settings → Auto trade, over config.py (2026-12-06)
+    lost = settings_lost(state)
+    if lost:
+        kept = state.setdefault("settings", {"at": None, "used": [], "bad": [], "own": {}})
+        if kept.get("bad") != [lost]:
+            note(state, f"⚠️ journal settings not readable ({lost}): no new trades until they are, open trades go on", now, "warn")
+            kept["bad"] = [lost]
+    else:
+        apply_settings(state, now)      # the journal's Settings → Auto trade, over config.py (2026-12-06)
     if fresh_state:
         until = state.get("until_ts")
         note(state, f"started: trades {rules_text()} "
                     + (f"until {datetime.fromtimestamp(until, scanner.IST):%d %b %H:%M IST}, " if until else "with no end date, ")
                     + f"risk {config.COINDCX_LIVE_RISK:g} USDT a trade"
                     + ("" if not dry_run else " (DRY RUN: no API key)"), now)
-    if state.get("rules") != rules_text():
+    if not lost and state.get("rules") != rules_text():
         if state.get("rules") is not None or state["orders"]:
             note(state, f"⚙️ rules now: {rules_text()} (realized {state['realized']:+.2f}, "
                         f"{drawdown(state):.2f} below the best point)", now)
@@ -2411,13 +2528,17 @@ def run_tick(now=None, dry_run=False, remote=False):
     global SAVE
     SAVE = None if dry_run else save_state
     try:
-        tick(state, ex, remote_records() if remote else demo.load_records(), now)
+        tick(state, ex, [] if lost else remote_records() if remote else demo.load_records(), now, place_new=not lost)
+        if not dry_run:
+            guard_new(state, ex, now)
     finally:
         SAVE = None
     rebook_closed(state, ex, now)       # past trades at the exchange's own closing price (2026-12-06)
-    note_kill(state)
-    note_step(state, now)
+    if not lost:
+        note_kill(state)
+        note_step(state, now)
     if not dry_run:
+        save_state(state)               # before Discord: a failure there must not cost the state of this tick
         post(state)
         save_state(state)
     return state
