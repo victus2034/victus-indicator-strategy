@@ -1032,10 +1032,22 @@ def load_state(path=None):
 
 
 def save_state(state, path=None):
+    """Also to VICTUS_COINDCX_LIVE_STATE_COPY (a path outside the runner's folder) when that is set. Audit 2026-12-30: each run
+    starts with an empty folder and the newest state GitHub has, so a run cut off right after an order (the server restarted
+    mid-run on 12 and 25 Dec) forgot it: a position with no stop, taken for one opened by hand. coindcx-live.yml picks the
+    copy up and removes it once GitHub has the state."""
     path = path or STATE_FILE
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
-    os.replace(tmp, path)
+    text = json.dumps(state, indent=1, sort_keys=True)
+    copy = os.getenv("VICTUS_COINDCX_LIVE_STATE_COPY", "")
+    for target in (path, *([Path(copy)] if copy and path == STATE_FILE else [])):
+        tmp = target.with_suffix(".tmp")
+        try:
+            tmp.write_text(text, encoding="utf-8")
+            os.replace(tmp, target)
+        except OSError as error:
+            if target == path:
+                raise
+            print(f"coindcx live: no copy of the state kept: {error}")
 
 
 def note(state, text, now, kind="info"):

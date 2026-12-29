@@ -269,5 +269,21 @@ class Settings(unittest.TestCase):
         self.assertTrue(self.run_with(None, state()))
 
 
+class StateCopy(unittest.TestCase):
+    def test_kept_outside_the_runners_folder(self):
+        with tempfile.TemporaryDirectory() as d:
+            main, copy = Path(d) / "state.json", Path(d) / "copy.json"
+            with patch.object(live, "STATE_FILE", main):
+                live.save_state({"orders": {}})
+                self.assertFalse(copy.exists())
+                with patch.dict("os.environ", {"VICTUS_COINDCX_LIVE_STATE_COPY": str(copy)}):
+                    live.save_state({"orders": {"a": {}}})
+                    self.assertEqual(copy.read_text(), main.read_text())
+                    self.assertEqual(sorted(p.name for p in Path(d).iterdir()), ["copy.json", "state.json"])
+                with patch.dict("os.environ", {"VICTUS_COINDCX_LIVE_STATE_COPY": str(Path(d) / "gone" / "copy.json")}):
+                    live.save_state({"orders": {"b": {}}})          # a copy that cannot be written never stops the bot
+                self.assertIn('"b"', main.read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

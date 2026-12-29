@@ -868,6 +868,7 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   (`unproven`). (5) Bitunix down no longer keeps a missing stop out. (6) Settings file unreadable or gone = no new trades
   (`settings_lost`), not the bot's own config with every built-in strategy on. (7) What is left of a part-filled limit is
   cancelled with its trade (`drop_rest`). (8) A price, instrument or daily candle not read = the alert is asked again next
-  tick. `tests/test_live_audit_2026_12_30.py`.
+  tick. (9) `save_state` keeps a copy at `VICTUS_COINDCX_LIVE_STATE_COPY` for a run that is cut off (trading-journal's
+  coindcx-live.yml). `tests/test_live_audit_2026_12_30.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
