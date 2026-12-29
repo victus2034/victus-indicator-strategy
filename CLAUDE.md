@@ -842,5 +842,13 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   live-bot candles were skipped for the pass. Now `bitunix_data._candle` / `coindcx_data._row` drop such a row; paging
   still reads the page's own length, so a full page with a bad row does not cut the history. Zero prices still go to
   `clean_candles`. `tests/test_weekly_audit_2026_12_27.py`.
+- **Live bot audit (2026-12-29, lakky: "find as much as bugs you can").** `coindcx_live.py`: (1) `submit` reads the
+  coin's position right before every order and skips when there is one (`position_of`): CoinDCX keeps one position a coin, so an
+  order on top of one opened by hand merged with it, and the bot's stop and exit took all of it. That read failing = asked again
+  next tick. A hand-opened position while the bot's limit waits with nothing filled (`untouched`) cancels the limit. (2) A
+  positions / orders answer that is not a list is a failed read (it read as "no positions": open trades booked closed after a
+  minute), and lists past 100 rows are paged. (3) An order is saved (`unsure`) before it goes out; after a timeout, an HTTP 5xx or a
+  killed run `find_unsure` looks for it for 30 min (same coin and side, at most its size) and the bot manages it, stop
+  included. A 5xx no longer goes to CoinDCX as well when Delta gave it. `tests/test_live_audit_2026_12_29.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
