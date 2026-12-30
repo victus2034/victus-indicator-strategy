@@ -50,12 +50,12 @@ FINE = load("nifty_5m.csv")
 ONE = load("nifty_1m.csv")
 
 
-def state(b15):
+def state(b15, back=.3):
     """The fib after these closed 15m candles: origin, extreme, fixed."""
     if len(b15) == 1:
         o, h, l, c = b15[0][1:]
         return (l, h, False) if c >= o else (h, l, False)
-    O, E, _, _, ft = run(b15, "pct", .3)
+    O, E, _, _, ft = run(b15, "pct", back)
     return O, E, ft is not None
 
 
@@ -86,19 +86,23 @@ def follow(bars, i, s, e, sl, tp):
     return bars[-1][0], bars[-1][4], "15:15"
 
 
-def backtest(way, sl_rule="next", tp_r=1.0, fine=None):
+def backtest(way, sl_rule="next", tp_r=1.0, fine=None, b15s=None, cost=COST, back=.3, name="NIFTY"):
     out = []
     for d, bars in (fine or FINE).items():
-        b15 = D[d]
+        b15 = (b15s or D).get(d, [])
+        if not b15 or b15[0][0] != "09:15":
+            continue
         done, busy = set(), {}
         O = E = None
         fixed = broken = False
+        slot = 0
         for i, (t, o, h, l, c) in enumerate(bars):
             m = int(t[:2]) * 60 + int(t[3:5]) - 555
             if t >= "15:15":
                 break
-            if m and m % 15 == 0 and len(t) == 5 and not fixed:
-                O, E, fixed = state([x for x in b15 if (int(x[0][:2]) * 60 + int(x[0][3:]) - 555) < m])
+            if m // 15 > slot and not fixed:         # a new 15m candle (Yahoo can leave out its first 5m one)
+                slot = m // 15
+                O, E, fixed = state([x for x in b15 if (int(x[0][:2]) * 60 + int(x[0][3:]) - 555) // 15 < slot], back)
                 broken = False
             if O is None or broken or O == E or (way == 1 and not fixed):
                 continue
@@ -112,10 +116,10 @@ def backtest(way, sl_rule="next", tp_r=1.0, fine=None):
                 busy[k] = xt
                 risk = abs(e - sl)
                 pts = s * (xp - e)
-                out.append(dict(way=way, day=d, level=k + 1, side="buy" if s > 0 else "sell", fixed=fixed, fill=t,
+                out.append(dict(symbol=name, way=way, day=d, level=k + 1, side="buy" if s > 0 else "sell", fixed=fixed, fill=t,
                                 entry=round(e, 2), sl=round(sl, 2), tp=round(tp, 2), out=xt, exit=round(xp, 2), why=why,
-                                risk=round(risk, 2), points=round(pts, 2), r=pts / risk, net=pts - e * COST / 100,
-                                net_r=(pts - e * COST / 100) / risk))
+                                risk=round(risk, 2), points=round(pts, 2), r=pts / risk, net=pts - e * cost / 100, net_pct=100 * pts / e - cost,
+                                net_r=(pts - e * cost / 100) / risk))
             if not fixed:                    # the running swing moves with this candle
                 s = 1 if E > O else -1
                 if s * ((l if s > 0 else h) - O) < 0:
