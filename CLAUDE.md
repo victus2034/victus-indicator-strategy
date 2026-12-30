@@ -870,5 +870,10 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   cancelled with its trade (`drop_rest`). (8) A price, instrument or daily candle not read = the alert is asked again next
   tick. (9) `save_state` keeps a copy at `VICTUS_COINDCX_LIVE_STATE_COPY` for a run that is cut off (trading-journal's
   coindcx-live.yml). `tests/test_live_audit_2026_12_30.py`.
+- **A coin opened again by hand (2026-12-30, Victus Journal's check of the audit above).** `closed_and_reopened` took any position
+  with a stop for the bot's, so a coin its stop had closed and lakky opened again the same way, with a stop of their own, before the
+  next tick was taken over (stop moved, or closed at market). Now only the bot's own stop at the bot's own fill price skips the
+  fills; else `went_flat` walks them. Fills not readable: looked at again next tick (`left_for_now`: 30 min with a stop, 5 min
+  without, then managed as before). `tests/test_live_reopened_2026_12_30.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
