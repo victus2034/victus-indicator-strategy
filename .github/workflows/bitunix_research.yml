@@ -582,6 +582,31 @@ jobs:
             fibtl_rebuild_l1_results.json \
             fibtl_rebuild_l1_meta.json
 
+  # Temporary, this branch only: the L1 replay's files to the branch, to be read by the journal's own code before anything is published.
+  l1-handover:
+    if: contains(format(' {0} ', inputs.parts), ' l1-handover ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: fibtl-rebuild-l1
+          run-id: 52741661613
+          github-token: ${{ github.token }}
+          path: /tmp/l1
+      - run: |
+          mkdir -p l1_handover
+          find /tmp/l1 -type f -exec gzip -9 {} +
+          find /tmp/l1 -type f -name '*.gz' -exec cp {} l1_handover/ \;
+          ls -la l1_handover
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add l1_handover && git commit -m "Temporary: L1 replay files for checking" && git push origin "HEAD:${GITHUB_REF_NAME}"
+
   signals-parity:
     if: contains(format(' {0} ', inputs.parts), ' signals-parity ')
     runs-on: ubuntu-latest
