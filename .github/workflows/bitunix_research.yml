@@ -41,7 +41,7 @@ jobs:
             tl-close nifty daily-fib daily-fib-break daily-fib-trace swing-fib chart-pattern fib-l1-void fib-broken fib-inner-sl
             fib-inner-sl-journal fib-nested-dump journal-sl journal-screen journal-tl-05 journal-fib-05 xstock-delta sideways-tl
             sideways-fib tl-breaks-only tl-verify tl-break-ideas trend-flip candle-compare funding tl-trail ema9-switch
-            ema9-switch-long loss-fix fib-kill-buffer live-filters nse-rank
+            ema9-switch-long loss-fix fib-kill-buffer live-filters nse-rank nifty-day-fib
         run: |
           picked=""
           for p in $PARTS; do
@@ -229,6 +229,7 @@ jobs:
             news-window-long) PYTHONPATH=research python research/news_window_backtest.py --since 2025-01-01 --out news_window_long ;;
             tl-break) PYTHONPATH=research python research/tl_break_candle_backtest.py --since 2026-09-01 ;;
             tl-close) PYTHONPATH=research python research/tl_close_stop_backtest.py --since 2026-06-01 ;;
+            nifty-day-fib) python research/nifty_day_fib_data.py ;;
             nifty) PYTHONPATH=research python research/nifty_fib_tl_backtest.py ;;
             daily-fib) PYTHONPATH=research python research/daily_fib_backtest.py --since 2026-09-01 ;;
             daily-fib-break) PYTHONPATH=research python research/daily_fib_breakout_backtest.py --since 2026-09-01 ;;
