@@ -14,8 +14,8 @@
     "stopped_out": true
   },
   "3MINDIA.NS|1d|long|26463.5|25971.2": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "AADHARHFC.NS|1M|long|419.813|413.847": {
@@ -400,6 +400,11 @@
     "stage": 3,
     "stopped_out": true
   },
+  "BHEL.NS|1d|long|434.424|429.116": {
+    "reached_entry": false,
+    "stage": 1,
+    "stopped_out": false
+  },
   "BHEL.NS|1d|long|444.664|438.75": {
     "reached_entry": true,
     "stage": 3,
@@ -529,6 +534,7 @@
   },
   "CDSL.NS|1d|long|1317.45|1269.07": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "CEMPRO.NS|1M|long|1097.36|533.353": {
@@ -1058,8 +1064,8 @@
     "stopped_out": false
   },
   "GMRAIRPORT.NS|1w|long|92.0502|88.8836": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "GODFRYPHLP.NS|1M|long|1893.53|1380.16": {
@@ -1417,8 +1423,8 @@
     "stopped_out": false
   },
   "IREDA.NS|1w|long|114.449|111.62": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "IREDA.NS|1w|long|117.931|113.491": {
@@ -2317,8 +2323,8 @@
     "stopped_out": false
   },
   "RECLTD.NS|1M|long|276.637|260.913": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "RECLTD.NS|1d|long|276.512|274.35": {
@@ -2472,7 +2478,7 @@
   "TATACOMM.NS|1w|long|1676.88|1654.4": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "TATACONSUM.NS|1M|long|1037.41|1026": {
     "reached_entry": false,
@@ -2609,10 +2615,12 @@
   },
   "WOCKPHARMA.NS|1d|long|2225.2|2120.14": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "WOCKPHARMA.NS|1w|long|2225.2|2185.5": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "XAGUSD|1d|short|41.8896|42.55": {
@@ -2654,8 +2662,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1798611718.541012,
-  "_last_check|nse": 1798611718.541012,
+  "_last_check|crypto": 1798612045.789682,
+  "_last_check|nse": 1798612045.789682,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3185,6 +3193,7 @@
   "_level_ready|BHARTIHEXA.NS|1w|long|1623.07|1610": 1795405599.683569,
   "_level_ready|BHARTIHEXA.NS|1w|short|1657.98|1678.7": 1794800793.028569,
   "_level_ready|BHARTIHEXA.NS|1w|short|1669.42|1695.4": 1792557094.347878,
+  "_level_ready|BHEL.NS|1d|long|434.424|429.116": 1798612045.789682,
   "_level_ready|BHEL.NS|1d|long|438.67|433.362": 1797922624.683112,
   "_level_ready|BHEL.NS|1d|long|442.53|437.608": 1798091808.391119,
   "_level_ready|BHEL.NS|1d|long|444.664|438.75": 1798606975.964744,
@@ -3362,7 +3371,7 @@
   "_level_ready|CASTROLIND.NS|1w|long|192.979|190.522": 1794455172.242815,
   "_level_ready|CDSL.NS|1d|long|1230.19|1210": 1792640801.869234,
   "_level_ready|CDSL.NS|1d|long|1242.85|1225.41": 1793606799.701028,
-  "_level_ready|CDSL.NS|1d|long|1317.45|1269.07": 1798536773.381595,
+  "_level_ready|CDSL.NS|1d|long|1317.45|1269.07": 1798612045.789682,
   "_level_ready|CDSL.NS|1d|long|1352.64|1307.78": 1796965326.574695,
   "_level_ready|CDSL.NS|1d|short|1209.22|1260.44": 1793159201.504703,
   "_level_ready|CDSL.NS|1d|short|1225.43|1260.44": 1793083312.250372,
@@ -5535,8 +5544,8 @@
   "_level_ready|WLDUSD|1d|long|0.366337|0.3623": 1793886682.09768,
   "_level_ready|WLDUSD|1d|long|0.422155|0.4061": 1793206332.815188,
   "_level_ready|WLDUSD|1d|long|0.43986|0.394925": 1792918920.285144,
-  "_level_ready|WOCKPHARMA.NS|1d|long|2225.2|2120.14": 1798534368.110414,
-  "_level_ready|WOCKPHARMA.NS|1w|long|2225.2|2185.5": 1798534368.110414,
+  "_level_ready|WOCKPHARMA.NS|1d|long|2225.2|2120.14": 1798612045.789682,
+  "_level_ready|WOCKPHARMA.NS|1w|long|2225.2|2185.5": 1798612045.789682,
   "_level_ready|XAGUSD|1d|short|41.8896|42.55": 1798610579.884205,
   "_level_ready|XAGUSD|1d|short|43.0767|43.44": 1798385821.947739,
   "_level_ready|XAUTUSD|1d|long|4063.63|4017.13": 1791993988.49853,
@@ -5764,7 +5773,7 @@
   "_ready|BHARTIHEXA.NS|1M": 1798086148.545042,
   "_ready|BHARTIHEXA.NS|1d": 1796887626.403158,
   "_ready|BHARTIHEXA.NS|1w": 1797997645.278105,
-  "_ready|BHEL.NS|1d": 1798606975.964744,
+  "_ready|BHEL.NS|1d": 1798612045.789682,
   "_ready|BIOCON.NS|1M": 1793159201.504703,
   "_ready|BIOCON.NS|1d": 1797306412.456764,
   "_ready|BIOCON.NS|1w": 1796960829.963871,
@@ -5804,7 +5813,7 @@
   "_ready|CARBORUNIV.NS|1w": 1796961755.163429,
   "_ready|CASTROLIND.NS|1d": 1797911254.793713,
   "_ready|CASTROLIND.NS|1w": 1794455172.242815,
-  "_ready|CDSL.NS|1d": 1798536773.381595,
+  "_ready|CDSL.NS|1d": 1798612045.789682,
   "_ready|CDSL.NS|1w": 1797222432.793804,
   "_ready|CEMPRO.NS|1M": 1792728404.281105,
   "_ready|CEMPRO.NS|1d": 1797997645.278105,
@@ -6342,8 +6351,8 @@
   "_ready|VMM.NS|1d": 1798603665.297616,
   "_ready|VVVUSD|1d": 1797420107.300227,
   "_ready|WLDUSD|1d": 1793886682.09768,
-  "_ready|WOCKPHARMA.NS|1d": 1798534368.110414,
-  "_ready|WOCKPHARMA.NS|1w": 1798534368.110414,
+  "_ready|WOCKPHARMA.NS|1d": 1798612045.789682,
+  "_ready|WOCKPHARMA.NS|1w": 1798612045.789682,
   "_ready|XAGUSD|1d": 1798610579.884205,
   "_ready|XAUTUSD|1d": 1792647704.938972,
   "_ready|XAUTUSD|30m": 1791353176.317073,
