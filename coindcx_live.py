@@ -167,9 +167,10 @@ class CoinDCX:
     def fills(self, since, until):
         """Every futures fill from `since` to `until` (epoch seconds) as {pair, side, price, qty, ts}: the
         endpoint and paging of the journal's CoinDCX import (tools/coindcx-import.mjs), 6-day windows
-        (to_date is read as the start of that day, so a window ends the day after)."""
+        (to_date is read as the start of that day, so a window ends the day after). The days read as UTC: from the IST date
+        on, a trade opened and closed between 00:00 and 05:30 IST was never found (10 Dec, 2026-12-30)."""
         out, day = [], timedelta(days=1)
-        start = datetime.fromtimestamp(since, scanner.IST).date()
+        start = datetime.fromtimestamp(since, timezone.utc).date()
         end = datetime.fromtimestamp(until, scanner.IST).date() + day
         while start < end:
             to = min(start + 6 * day, end)
@@ -1561,13 +1562,79 @@ class AccountUnread(RuntimeError):
     """The account could not be read right before an order: nothing was sent."""
 
 
-def position_of(ex, pair):
-    """The position held on `pair` right now, or None. AccountUnread when the exchange does not say."""
+# CoinDCX keeps one position a coin, so an order on a coin its list leaves out joins what is held there: the bot's stop then
+# covers all of it and its exit closes all of it (2026-12-30, lakky: "Yes, fix it"). So the size a coin was last shown with is
+# kept, and the exchange's fills since then say whether it closed.
+
+HELD_SECONDS = DAY      # a coin not shown for this long counts as flat, whatever the fills say
+LOOK_SECONDS = 60       # a tick's clock is set this long, at most, before it reads the positions
+FILLS_WAIT_SECONDS = 3600   # with the fills not readable for this long the position list is believed
+
+
+def note_held(state, positions, now):
+    """Keep what the exchange shows as held: {pair: [size, a time it had that size, last shown]}. A row that is missing or
+    empty changes nothing: still_held() asks the fills. With the size unchanged it is written every half hour only (each
+    change of the state is a commit), and that time stays half an hour behind, so a list that is slow to drop a closed
+    position does not pass for one opened after the close."""
+    held = state.setdefault("held", {})
+    for pair, pos in positions.items():
+        try:
+            size = float(pos.get("active_pos") or 0)
+        except (AttributeError, TypeError, ValueError):
+            continue
+        was = held.get(pair)
+        if size and was and was[0] == size:
+            if now - was[2] >= OUTSIDE_WAIT_SECONDS:
+                held[pair] = [size, was[2], int(now)]
+        elif size:
+            held[pair] = [size, int(now), int(now)]
+    for pair in [p for p, was in held.items() if now - was[2] > HELD_SECONDS]:
+        del held[pair]
+
+
+def still_held(state, venue, pair, now):
+    """The size held, by the exchange's own fills, on a coin its position list shows nothing on: the size it was last shown
+    with and every fill since. A coin not shown in the last day: the fills of the last half hour (opened by hand a moment
+    ago, and the list is behind). A fill in the first minute may be in that size already: it is counted both ways, and flat
+    either way is flat. AccountUnread when a coin that was shown cannot be checked."""
+    was = (state.get("held") or {}).get(pair)
+    size, since = (was[0], was[1]) if was else (0.0, int(now) - OUTSIDE_WAIT_SECONDS)
+    if not hasattr(venue, "fills"):
+        return 0.0
     try:
-        pos = (ex.venue(pair) if isinstance(ex, Router) else ex).positions().get(pair)
+        fills = venue.fills(since, int(now) + FILL_SLACK_SECONDS)
+    except Exception as error:  # noqa: BLE001
+        first, last = state.get("fills_down") or (now, now)
+        first = int(first if now - last < OUTSIDE_WAIT_SECONDS else now)
+        state["fills_down"] = [first, int(now)]
+        if was and now - first < FILLS_WAIT_SECONDS:
+            raise AccountUnread(f"held when last shown, fills not read: {str(error)[:120]}") from error
+        print(f"coindcx live: {pair} fills unavailable, going by the position list: {str(error)[:120]}")
+        return 0.0
+    state.pop("fills_down", None)
+    fills = sorted((f for f in fills if f["pair"] == pair and f["ts"] >= since), key=lambda f: f["ts"])
+    moves = [f["qty"] if f["side"] == "buy" else -f["qty"] for f in fills]
+    left = [size + sum(moves)]
+    for f, move in zip(fills, moves):
+        if f["ts"] < since + LOOK_SECONDS:
+            left.append(left[-1] - move)
+    dust = (abs(size) + sum(abs(m) for m in moves)) * 1e-6
+    return 0.0 if any(abs(x) <= dust for x in left) else left[0]
+
+
+def position_of(state, ex, pair, now):
+    """The position held on `pair` right now, or None. AccountUnread when the exchange does not say, or says two things."""
+    venue = ex.venue(pair) if isinstance(ex, Router) else ex
+    try:
+        pos = venue.positions().get(pair)
     except Exception as error:  # noqa: BLE001
         raise AccountUnread(f"positions not read: {str(error)[:120]}") from error
-    return pos if pos and float(pos.get("active_pos") or 0) != 0 else None
+    if pos and float(pos.get("active_pos") or 0) != 0:
+        return pos
+    left = still_held(state, venue, pair, now)
+    if left:
+        raise AccountUnread(f"the position list shows nothing on this coin, but by its fills {left:g} is still held")
+    return None
 
 
 UNSURE_SECONDS = 1800       # an order that got no answer is looked for on the exchange this long
@@ -1681,7 +1748,7 @@ def submit(state, ex, order, head, entry, market, now, daily=daily_candles, pric
         price = step_round(entry, tick_size, up=early and side == "long") if tick_size else entry
         # Audit 2026-12-29: CoinDCX keeps one position a coin, so an order on top of one opened by hand merged with
         # it: the bot's stop then covered all of it and its exit closed all of it.
-        if position_of(ex, pair):
+        if position_of(state, ex, pair, now):
             order.update(status="skipped", reason="this coin already has a position the bot did not open")
             note(state, f"⏭️ {head} skipped: {order['reason']}", now)
             return order
@@ -2420,6 +2487,7 @@ def tick(state, ex, records, now, place_new=True, **hooks):
         return state
     if state.pop("account_error", None):
         note(state, "✅ account read working again", now, "warn")
+    note_held(state, positions, now)
     find_unsure(state, positions, open_orders, now)
     manage(state, ex, now, positions, open_ids, **manage_hooks)
     if not place_new:
