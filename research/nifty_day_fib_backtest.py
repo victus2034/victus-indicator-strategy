@@ -6,8 +6,7 @@ level (+25% of a box; L4: one box past), TP 1R, whatever is open leaves at 15:15
   way 2  orders rest at the running fib's levels from the first closed 15m candle on; a new extreme moves them
 How orders fill: the levels known at the start of a 5m candle rest through it. A level the candle opens past is no
 touch (price must come from the trade's side). Way 1: once a level a day. Way 2: once a level per swing extreme, and
-never two open trades on one level. SL before TP inside a candle; a gap past the SL fills at the open; on the fill
-candle TP counts only when it closes past it.
+never two open trades on one level. A gap past the SL fills at the open. Inside a candle: see walked().
 Cost: 0.03% round trip (futures; the index itself cannot be traded). Yahoo ^NSEI, 60 days.
 
     python research/nifty_day_fib_backtest.py
@@ -24,9 +23,31 @@ from nifty_day_fib import D, run  # noqa: E402
 HERE = Path(__file__).resolve().parent / "out" / "nifty_day_fib"
 F = (.34, .45, .55, .66)
 COST = .03
-FINE = OrderedDict()
-for r in csv.DictReader(open(HERE / "nifty_5m.csv")):
-    FINE.setdefault(r["ist"][:10], []).append([r["ist"][11:]] + [float(r[k]) for k in "ohlc"])
+
+
+def load(name):
+    days = OrderedDict()
+    for r in csv.DictReader(open(HERE / name)):
+        days.setdefault(r["ist"][:10], []).append([r["ist"][11:]] + [float(r[k]) for k in "ohlc"])
+    return days
+
+
+def walked(days):
+    """Every candle as the three straight moves open -> nearer extreme -> other extreme -> close (TradingView's
+    own guess), so SL and TP never sit in one step. Stops here are ~20 points: with whole 5m candles half the
+    trades had both in one candle. Checked against real 1m candles in __main__."""
+    out = OrderedDict()
+    for d, bars in days.items():
+        out[d] = []
+        for t, o, h, l, c in bars:
+            a, b = (h, l) if h - o < o - l else (l, h)
+            for n, (x, y) in enumerate(((o, a), (a, b), (b, c))):
+                out[d].append([t + (f".{n}" if n else ""), x, max(x, y), min(x, y), y])
+    return out
+
+
+FINE = load("nifty_5m.csv")
+ONE = load("nifty_1m.csv")
 
 
 def state(b15):
@@ -65,18 +86,18 @@ def follow(bars, i, s, e, sl, tp):
     return bars[-1][0], bars[-1][4], "15:15"
 
 
-def backtest(way, sl_rule="next", tp_r=1.0):
+def backtest(way, sl_rule="next", tp_r=1.0, fine=None):
     out = []
-    for d, bars in FINE.items():
+    for d, bars in (fine or FINE).items():
         b15 = D[d]
         done, busy = set(), {}
         O = E = None
         fixed = broken = False
         for i, (t, o, h, l, c) in enumerate(bars):
-            m = int(t[:2]) * 60 + int(t[3:]) - 555
+            m = int(t[:2]) * 60 + int(t[3:5]) - 555
             if t >= "15:15":
                 break
-            if m and m % 15 == 0 and not fixed:
+            if m and m % 15 == 0 and len(t) == 5 and not fixed:
                 O, E, fixed = state([x for x in b15 if (int(x[0][:2]) * 60 + int(x[0][3:]) - 555) < m])
                 broken = False
             if O is None or broken or O == E or (way == 1 and not fixed):
@@ -129,12 +150,18 @@ def luck(tr, n=4000):
 
 
 if __name__ == "__main__":
+    walk5, walk1 = walked(FINE), walked(ONE)
     allr = []
+    print("Same 20 days (2-30 Dec), how the inside of a candle is read")
     for way in (1, 2):
-        tr = backtest(way)
+        for name, src in (("1m, walked", walk1), ("1m, SL first", ONE),
+                          ("5m, walked", {d: walk5[d] for d in ONE}), ("5m, SL first", {d: FINE[d] for d in ONE})):
+            print("  way", way, name, stat(backtest(way, fine=src)))
+    for way in (1, 2):
+        tr = backtest(way, fine=walk5)
         allr += tr
-        print(f"\nWAY {way}", stat(tr), "90% range of avg R", luck(tr), "median risk", sorted(t["risk"] for t in tr)[len(tr) // 2],
-              "days with a trade", len({t["day"] for t in tr}))
+        print(f"\nWAY {way}, 60 days, 5m walked", stat(tr), "90% range of avg R", luck(tr), "median risk",
+              sorted(t["risk"] for t in tr)[len(tr) // 2], "days with a trade", len({t["day"] for t in tr}))
         for name, f in (("level", lambda t: t["level"]), ("side", lambda t: t["side"]), ("month", lambda t: t["day"][:7]),
                         ("why", lambda t: t["why"]), ("fixed", lambda t: t["fixed"])):
             for v in sorted({f(t) for t in tr}):
@@ -143,7 +170,7 @@ if __name__ == "__main__":
     for way in (1, 2):
         for sl in ("next", "start"):
             for tp in (1, 1.5, 2, 3):
-                tr = backtest(way, sl, tp)
+                tr = backtest(way, sl, tp, walk5)
                 print("  way", way, "SL", sl, "TP", tp, stat(tr), luck(tr, 1000))
     with open(HERE / "trades.csv", "w", newline="") as f:
         w = csv.DictWriter(f, allr[0].keys())
