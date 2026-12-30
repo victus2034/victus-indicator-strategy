@@ -120,7 +120,9 @@ class Delta:
                 and (product_id is None or int(o["product_id"]) == int(product_id))]
 
     def positions(self):
-        got = self.call("GET", "/v2/positions/margined") or []
+        got = self.call("GET", "/v2/positions/margined")
+        if not isinstance(got, list):       # read as "nothing held" until 2026-12-30, like CoinDCX's until the day before
+            raise RuntimeError(f"Delta positions: not a list ({str(got)[:120]})")
         stops = {}
         for o in self.stop_orders():
             stops[int(o["product_id"])] = o.get("stop_price")

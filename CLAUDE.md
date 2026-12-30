@@ -875,5 +875,14 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   next tick was taken over (stop moved, or closed at market). Now only the bot's own stop at the bot's own fill price skips the
   fills; else `went_flat` walks them. Fills not readable: looked at again next tick (`left_for_now`: 30 min with a stop, 5 min
   without, then managed as before). `tests/test_live_reopened_2026_12_30.py`.
+- **A position the exchange's list leaves out (2026-12-30, lakky: "Yes, fix it").** `coindcx_live.position_of` read "nothing listed on
+  this coin" as "nothing held", so when CoinDCX's (or Delta's) answer left out a held coin, or was behind a trade opened by hand a
+  moment before, the bot's order joined that position and its stop and exit took all of it. `note_held` keeps the size each coin was
+  last shown with (`state["held"]`, written every half hour while the size stays the same); `still_held` adds the exchange's fills since
+  then (a coin not shown in the last day: the fills of the last 30 min). Something left = no order, the alert is asked again next tick
+  and booked "order not sent" when it ages out. Closed by the fills = traded at once. Fills not readable: a coin shown as held in the last
+  day waits, until they have been down for an hour (`FILLS_WAIT_SECONDS`); any other goes by the list as before. `CoinDCX.fills` asks from the UTC day on (it missed trades opened and closed between
+  00:00 and 05:30 IST) and `Delta.positions` raises on an answer that is not a list. Costs one more request an order.
+  `tests/test_live_unlisted_2026_12_30.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
