@@ -2143,7 +2143,7 @@ def went_flat(order, fills, now):
                      and f["ts"] >= start - (0 if f["side"] == side else 60)), key=lambda f: f["ts"]):
         if f["side"] == side:
             left -= f["qty"]
-            if left <= qty * 0.001:
+            if left <= qty * 1e-6:              # nothing but rounding: what is left of a trade closed in part is still the bot's
                 return qty > 0
         else:
             own = min(entry, f["qty"])

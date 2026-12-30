@@ -120,6 +120,17 @@ class StillTheBots(unittest.TestCase):
         later(s, ex, 4)
         self.assertEqual((o["status"], ex.stops), ("open", [("p", o["sl"])]))
 
+    def test_nearly_all_taken_off_by_hand(self):
+        ex, s = opened()
+        o = one(s)
+        o["qty"] = ex.rows[0]["qty"] = 1000                 # 1 of 1000 left, and the entry price reads a little different
+        fill(ex, "sell", 999, 2, 101)
+        ex.pos[PAIR].update(active_pos=1, avg_price=100.05)
+        ex.stops.clear()
+        later(s, ex, 4)
+        later(s, ex, 6, run_up(o, 1.2))
+        self.assertEqual((o["status"], len(ex.stops)), ("open", 1))
+
     def test_no_stop_and_no_fills_puts_it_back_at_once(self):
         ex, s = opened()
         ex.pos[PAIR]["stop_loss_trigger"] = None
