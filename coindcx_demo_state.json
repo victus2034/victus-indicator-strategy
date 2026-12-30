@@ -1,10 +1,10 @@
 {
- "balance": 495.7102,
+ "balance": 548.8956,
  "orders": {
   "fib|1000PEPEUSD|1d|-1|1793232000|0.0025036|1|L2@1797508564": {
    "best_r": 0.663654813268169,
    "capped": false,
-   "checked_until": 1798615080,
+   "checked_until": 1798615380,
    "entry": 0.003936175,
    "fill_ts": 1797637800,
    "id": "fib|1000PEPEUSD|1d|-1|1793232000|0.0025036|1|L2@1797508564",
@@ -271,10 +271,13 @@
    "tp": 62.57778375000001
   },
   "fib|HYPEUSD|1d|1|1796428800|70.964|1|L2@1798566822": {
+   "balance_after": 548.8956,
    "best_r": 1.2033503731970083,
    "capped": false,
-   "checked_until": 1798615080,
+   "checked_until": 1798615200,
    "entry": 63.611000000000004,
+   "exit_ts": 1798615140,
+   "exit_why": "SL shift",
    "fill_ts": 1798570860,
    "id": "fib|HYPEUSD|1d|1|1796428800|70.964|1|L2@1798566822",
    "level": "L2",
@@ -282,12 +285,14 @@
    "margin": 114.5,
    "pair": "B-HYPE_USDT",
    "placed_ts": 1798566822,
+   "pnl": 53.1854,
    "position": 2289.98,
+   "r": 0.7091,
    "risk": 75.0,
    "sent_ts": 1798566822,
    "side": "long",
    "sl": 61.52765,
-   "status": "open",
+   "status": "won",
    "stop_pct": 3.27514109194951,
    "stop_r": 0.75,
    "stop_why": "SL shift",
@@ -361,7 +366,7 @@
   "fib|LITUSD|1d|1|1796342400|2.7346|2@1798571384": {
    "best_r": 0.6760844274555415,
    "capped": false,
-   "checked_until": 1798615080,
+   "checked_until": 1798615380,
    "entry": 2.19307,
    "fill_ts": 1798571820,
    "id": "fib|LITUSD|1d|1|1796342400|2.7346|2@1798571384",
