@@ -40,6 +40,9 @@ Closed without bringing files in (the script and report stay on the PR):
 
 `zone-rebuild` / `zone-rebuild-apply` ([#67](https://github.com/victus2034/victus-indicator-strategy/pull/67)) redo the S/R zone history for the journal.
 
+`fibtl-rebuild-l1`, 30 Dec 2026: every L1 fib alert under today's rules, for the journal's backtest (`fibtl_rebuild/SUMMARY_fibtl_rebuild_l1.md`).
+With the scanner's own exits L1 makes nothing: crypto 1D +0.01R (2020-23) and -0.01R (since), 4H -0.13R, 1W +0.02R; NSE 1D -0.13R, 4H -0.18R.
+
 `fill50`, 26 Dec 2026: BONK ATOM JUP CRV TIA failed and left the scanner. Good coins at each year end since 2020 (same
 rules, Binance futures): 18, 70, 44, 90, 104, 39, and 43 in Nov 2026; about 41 of the 70 of 2021 later lost 90%.
 `dcx-feed`: CoinDCX's own candles are as clean as Bitunix's (0.02-0.06% apart on the median candle), so they feed PUMP and
