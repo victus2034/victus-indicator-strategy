@@ -2091,7 +2091,7 @@ def closed_outside(order, now, candles=None):
     return None if hit else float(bars[-1][4])
 
 
-_FILLS = {"ex": None, "now": None, "rows": []}
+_FILLS = {"ex": None, "now": None, "rows": [], "failed": False}
 
 
 def exchange_fills(ex, state, now):
@@ -2101,11 +2101,11 @@ def exchange_fills(ex, state, now):
         since = min((int(o["fill_ts"]) for o in state["orders"].values() if o["status"] == "open" and o.get("fill_ts")),
                     default=int(now) - DAY)
         try:
-            rows = ex.fills(since - 120, int(now)) if hasattr(ex, "fills") else []
+            rows, failed = ex.fills(since - 120, int(now)) if hasattr(ex, "fills") else [], False
         except Exception as error:  # noqa: BLE001 - no fills: the 1m candles / stop, as before
             print(f"coindcx live: fills unavailable: {str(error)[:120]}")
-            rows = []
-        _FILLS.update(ex=ex, now=int(now), rows=rows)
+            rows, failed = [], True
+        _FILLS.update(ex=ex, now=int(now), rows=rows, failed=failed)
     return _FILLS["rows"]
 
 
@@ -2125,16 +2125,61 @@ def unproven(ex, order, now):
     return hasattr(ex, "fills") and now - order.get("gone_since", now) < OUTSIDE_WAIT_SECONDS
 
 
-def closed_and_reopened(ex, state, order, pos, now):
-    """Whether the position on this coin is a new one: the stop the bot had put on it is not there, and the exchange's fills
-    show the whole trade closed since it went in. It was opened by hand after that, so it is left alone (audit 2026-12-30)."""
-    if order["status"] != "open" or order.get("stop_sent") is None or pos.get("stop_loss_trigger") or not hasattr(ex, "fills"):
+def same_price(a, b):
+    try:
+        return abs(float(a) - float(b)) <= abs(float(b)) * 1e-6
+    except (TypeError, ValueError):
         return False
+
+
+def went_flat(order, fills, now):
+    """Whether the fills since this trade went in show its position closed down to nothing at some point. Counted fill by
+    fill: what you add or take off by hand while it runs does not make it a new position. None: a market order whose own
+    entry is not in the list, so the list is not whole (one venue's history did not answer)."""
     side = "buy" if order["side"] == "short" else "sell"
-    start = int(order.get("placed_ts") or order.get("fill_ts") or now)
-    closed = sum(f["qty"] for f in exchange_fills(ex, state, now)
-                 if f["pair"] == order["pair"] and f["side"] == side and start <= f["ts"] <= now)
-    return closed >= float(order.get("qty") or 0) * 0.999 > 0
+    start, qty = int(order.get("placed_ts") or order.get("fill_ts") or now), float(order.get("qty") or 0)
+    left, entry = qty, qty                      # the entry's own fills are in the list too: not counted twice
+    for f in sorted((f for f in fills if f["pair"] == order["pair"] and f["ts"] <= now
+                     and f["ts"] >= start - (0 if f["side"] == side else 60)), key=lambda f: f["ts"]):
+        if f["side"] == side:
+            left -= f["qty"]
+            if left <= qty * 0.001:
+                return qty > 0
+        else:
+            own = min(entry, f["qty"])
+            entry, left = entry - own, left + f["qty"] - own
+    at_once = int(order.get("fill_ts") or 0) - start < 100
+    return None if at_once and entry > qty * 0.5 else False
+
+
+def closed_and_reopened(ex, state, order, pos, now):
+    """Whether the position on this coin is a new one, opened by hand after the bot's trade closed: left alone (audit
+    2026-12-30). The bot's own has the stop it sent and the price it went in at. With another stop, no stop or another
+    price, the exchange's fills say whether the trade closed in between. Until 30 Dec any stop at all passed for the bot's,
+    so a coin opened again with a stop of your own was taken over: its stop moved, or closed at market.
+    None: the fills cannot be read, so it cannot be told now."""
+    if order["status"] != "open" or order.get("stop_sent") is None or not hasattr(ex, "fills"):
+        return False
+    if same_price(pos.get("stop_loss_trigger"), order["stop_sent"]) and (
+            not pos.get("avg_price") or not order.get("fill_price") or same_price(pos["avg_price"], order["fill_price"])):
+        return False
+    fills = exchange_fills(ex, state, now)
+    return None if _FILLS["failed"] else went_flat(order, fills, now)
+
+
+DOUBT_SECONDS = 300          # a position with no stop that may not be the bot's waits this long for readable fills
+
+
+def left_for_now(order, pos, reopened, now):
+    """Fills unreadable and a position that may not be the bot's: asked again on the next look, for up to 30 minutes when it
+    has a stop. With none, 5 minutes, and only when it went in at another price than the bot's trade. After that it is
+    managed as before, so a trade of the bot's is never left alone for long."""
+    if reopened is not None:
+        order.pop("doubt_since", None)
+        return False
+    wait = OUTSIDE_WAIT_SECONDS if pos.get("stop_loss_trigger") else 0 if same_price(
+        pos.get("avg_price"), order.get("fill_price")) else DOUBT_SECONDS
+    return now - order.setdefault("doubt_since", int(now)) < wait
 
 
 def drop_rest(ex, order, open_ids):
@@ -2149,9 +2194,14 @@ def manage(state, ex, now, positions, open_ids, candles=minute_candles, only=Non
     for o in [o for o in state["orders"].values() if o["status"] in ACTIVE and (only is None or o["id"] in only)]:
         head = head_of(o)
         pos = positions.get(o["pair"])
-        held = pos is not None and (turned(o, pos) or holds(o, pos) and not closed_and_reopened(ex, state, o, pos, now))
+        turn = pos is not None and turned(o, pos)
+        reopened = closed_and_reopened(ex, state, o, pos, now) if not turn and holds(o, pos) else False
+        held = turn or holds(o, pos) and not reopened
         if held or (o["status"] == "pending" and o.get("exchange_id") in open_ids):
             o.pop("gone_since", None)
+        if left_for_now(o, pos, reopened, now):
+            print(f"coindcx live: {head} may be a position opened by hand and the fills are not readable: asked again next tick")
+            continue
         try:
             if o["status"] == "pending":
                 if pos is not None and float(pos.get("active_pos") or 0) != 0 and untouched(o, open_ids):
