@@ -450,11 +450,6 @@
     "reached_entry": false,
     "stopped_out": false
   },
-  "BLUESTARCO.NS|1d|long|1620.18|1562.77": {
-    "reached_entry": true,
-    "stage": 2,
-    "stopped_out": false
-  },
   "BNBUSD|1M|long|719.149|555.317": {
     "reached_entry": true,
     "stage": 3,
@@ -853,6 +848,7 @@
   },
   "EIHOTEL.NS|1w|long|343.868|334.15": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "EMCURE.NS|1M|long|1688.72|1267.66": {
@@ -1295,6 +1291,10 @@
     "stage": 2,
     "stopped_out": false
   },
+  "HSCL.NS|1d|long|536.935|515.588": {
+    "reached_entry": false,
+    "stopped_out": false
+  },
   "HSCL.NS|1w|short|635.057|654.4": {
     "reached_entry": false,
     "stopped_out": false
@@ -1723,7 +1723,7 @@
   },
   "LICI.NS|1d|long|396.36|390.475": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "LICI.NS|1d|long|400.64|395.183": {
@@ -1911,6 +1911,7 @@
   },
   "MRPL.NS|1M|long|141.944|136.02": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "MRPL.NS|1M|short|184.568|196.65": {
@@ -2130,7 +2131,7 @@
   "ONESOURCE.NS|1M|long|1444.36|1326": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "ONESOURCE.NS|1M|long|1530.44|1480.7": {
     "reached_entry": true,
@@ -2711,8 +2712,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1798614789.499212,
-  "_last_check|nse": 1798614789.499212,
+  "_last_check|crypto": 1798615065.684467,
+  "_last_check|nse": 1798615065.684467,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3757,7 +3758,7 @@
   "_level_ready|EIHOTEL.NS|1w|long|288.81|286.45": 1791952313.055178,
   "_level_ready|EIHOTEL.NS|1w|long|290.315|286.45": 1793331989.35983,
   "_level_ready|EIHOTEL.NS|1w|long|308.683|297.85": 1795146417.323549,
-  "_level_ready|EIHOTEL.NS|1w|long|343.868|334.15": 1798516663.241338,
+  "_level_ready|EIHOTEL.NS|1w|long|343.868|334.15": 1798615065.684467,
   "_level_ready|EIHOTEL.NS|1w|short|320.312|327.55": 1795162010.708327,
   "_level_ready|ELGIEQUIP.NS|1d|long|566.104|560.15": 1792122403.256656,
   "_level_ready|ELGIEQUIP.NS|1d|long|566.161|560.15": 1792381599.217228,
@@ -4798,6 +4799,7 @@
   "_level_ready|MRF.NS|1w|long|119243|117544": 1793850405.511611,
   "_level_ready|MRF.NS|1w|long|122429|119368": 1791517599.357562,
   "_level_ready|MRF.NS|1w|short|127683|129600": 1796788027.533318,
+  "_level_ready|MRPL.NS|1M|long|141.944|136.02": 1798615065.684467,
   "_level_ready|MRPL.NS|1M|short|184.568|196.65": 1793850405.511611,
   "_level_ready|MRPL.NS|1d|long|148.233|146.4": 1797395190.554387,
   "_level_ready|MRPL.NS|1d|long|148.376|146.4": 1798105040.899307,
@@ -5955,7 +5957,7 @@
   "_ready|DOSUSD|1d": 1792120004.566349,
   "_ready|DRREDDY.NS|1w": 1797997645.278105,
   "_ready|EIHOTEL.NS|1d": 1798429643.982463,
-  "_ready|EIHOTEL.NS|1w": 1798516663.241338,
+  "_ready|EIHOTEL.NS|1w": 1798615065.684467,
   "_ready|ELGIEQUIP.NS|1d": 1794973902.387805,
   "_ready|ELGIEQUIP.NS|1w": 1794973600.547603,
   "_ready|EMCURE.NS|1d": 1793678202.474602,
@@ -6220,7 +6222,7 @@
   "_ready|MRF.NS|1M": 1791517599.357562,
   "_ready|MRF.NS|1d": 1798602424.442607,
   "_ready|MRF.NS|1w": 1796788027.533318,
-  "_ready|MRPL.NS|1M": 1793850405.511611,
+  "_ready|MRPL.NS|1M": 1798615065.684467,
   "_ready|MRPL.NS|1d": 1798170443.620668,
   "_ready|MRPL.NS|1w": 1798516064.63577,
   "_ready|MRVL/USDT:USDT|1d": 1792636308.608434,
