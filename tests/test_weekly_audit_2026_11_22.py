@@ -150,6 +150,9 @@ class NoAnswer(unittest.TestCase):
         def down(sym):
             raise requests.ConnectionError("bitunix down")
         live.tick(s, FakeExchange(), [record(broken=True)], NOW, **dict(HOOKS, price_now=down))
+        self.assertEqual(s["orders"], {})                      # asked again next tick (audit 2026-12-30)
+        s["started_ts"] = 0
+        live.tick(s, FakeExchange(), [record(broken=True, sent=NOW - 6 * 3600 + 60)], NOW, **dict(HOOKS, price_now=down))
         o = next(iter(s["orders"].values()))
         self.assertEqual(o["status"], "error")
         self.assertIn("FAILED", s["events"][-1]["text"])

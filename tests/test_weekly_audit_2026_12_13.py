@@ -60,6 +60,8 @@ class FilledAndClosedBetweenTicks(unittest.TestCase):
         s, ex, o = placed_limit()
         ex.fill_rows = [fill(o["pair"], "buy", o["entry"], o["qty"] * 0.3, NOW + 60)]   # under half its size
         gone(s, ex, o)
+        self.assertEqual(o["status"], "pending")             # looked for this long first (audit 2026-12-30)
+        live.tick(s, ex, [], o["gone_since"] + live.OUTSIDE_WAIT_SECONDS, candles=lambda *a: [])
         self.assertEqual((o["status"], o["r"]), ("closed", None))
         self.assertIn("order gone", o["exit_why"])
         self.assertEqual(s["realized"], 0)
@@ -68,6 +70,8 @@ class FilledAndClosedBetweenTicks(unittest.TestCase):
         s, ex, o = placed_limit()
         ex.fail = True
         gone(s, ex, o)
+        self.assertEqual(o["status"], "pending")             # looked for this long first (audit 2026-12-30)
+        live.tick(s, ex, [], o["gone_since"] + live.OUTSIDE_WAIT_SECONDS, candles=lambda *a: [])
         self.assertEqual((o["status"], o["r"]), ("closed", None))
 
 

@@ -700,7 +700,7 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   trading-journal; `coindcx-live.yml` copies it next to the state and `coindcx_live.apply_settings` puts each value over
   config.py **and the GitHub variables** for that tick. `coindcx_live.SETTINGS` = journal key -> config name + limits
   (mirrored in the journal as `BOT_LIMITS`: change both). A value outside its limits, of the wrong kind or unknown is not
-  used (`state["settings"]["bad"]`, one warn line); an unreadable file is used for nothing; a setup's exits that do not
+  used (`state["settings"]["bad"]`, one warn line); an unreadable file stops new trades (2026-12-30); a setup's exits that do not
   fit (shift-to < shift-at < target) keep the bot's own. Exits are stored on every order when placed (TL trades too now,
   `tl_rules`, the demo's by default), so a change never touches an open trade. The state carries what the bot runs
   with (`config`), what came from the file (`settings`) and the kill switch (`kill`: down / limit / from / tripped).
@@ -860,5 +860,15 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   minute), and lists past 100 rows are paged. (3) An order is saved (`unsure`) before it goes out; after a timeout, an HTTP 5xx or a
   killed run `find_unsure` looks for it for 30 min (same coin and side, at most its size) and the bot manages it, stop
   included. A 5xx no longer goes to CoinDCX as well when Delta gave it. `tests/test_live_audit_2026_12_29.py`.
+- **Live bot audit 2 (2026-12-30, lakky: "make sure there is no bug").** `coindcx_live.py`: (1) `guard_new` puts the stop on a
+  market order in the tick that sent it (it waited for the next tick: 2-3 min with no stop on every trade so far). (2) An added
+  strategy's size counts on at least `COINDCX_LIVE_SL_GAP_PCT` of stop distance (`quantity(..., least_gap)`): a break entered just
+  short of its stop got up to 60x the size. (3) `holds` / `closed_and_reopened` / `turned`: a position opened by hand after the
+  bot's stop hit is never taken for the bot's. (4) A missing position with no closing fill is looked for 30 min before it is booked
+  (`unproven`). (5) Bitunix down no longer keeps a missing stop out. (6) Settings file unreadable or gone = no new trades
+  (`settings_lost`), not the bot's own config with every built-in strategy on. (7) What is left of a part-filled limit is
+  cancelled with its trade (`drop_rest`). (8) A price, instrument or daily candle not read = the alert is asked again next
+  tick. (9) `save_state` keeps a copy at `VICTUS_COINDCX_LIVE_STATE_COPY` for a run that is cut off (trading-journal's
+  coindcx-live.yml). `tests/test_live_audit_2026_12_30.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
