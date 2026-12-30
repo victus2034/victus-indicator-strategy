@@ -34,6 +34,9 @@ for tf in ("5m", "15m"):
     got = fdata.nse_download(SYMBOLS, tf)
     for s in SYMBOLS:
         save(s, tf, got.get(s, []))
+got = fdata.nse_download(SYMBOLS, "1d", period="2y")         # for the daily trend filters
+for s in SYMBOLS:
+    save(s, "1d", got.get(s, []))
 end = pd.Timestamp.now(tz="UTC").ceil("D")
 one = {s: {} for s in SYMBOLS}
 for n in range(5):
