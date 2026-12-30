@@ -86,7 +86,7 @@ def follow(bars, i, s, e, sl, tp):
     return bars[-1][0], bars[-1][4], "15:15"
 
 
-def backtest(way, sl_rule="next", tp_r=1.0, fine=None, b15s=None, cost=COST, back=.3, name="NIFTY"):
+def backtest(way, sl_rule="next", tp_r=1.0, fine=None, b15s=None, cost=COST, back=.3, name="NIFTY", size=15):
     out = []
     for d, bars in (fine or FINE).items():
         b15 = (b15s or D).get(d, [])
@@ -100,9 +100,9 @@ def backtest(way, sl_rule="next", tp_r=1.0, fine=None, b15s=None, cost=COST, bac
             m = int(t[:2]) * 60 + int(t[3:5]) - 555
             if t >= "15:15":
                 break
-            if m // 15 > slot and not fixed:         # a new 15m candle (Yahoo can leave out its first 5m one)
-                slot = m // 15
-                O, E, fixed = state([x for x in b15 if (int(x[0][:2]) * 60 + int(x[0][3:]) - 555) // 15 < slot], back)
+            if m // size > slot and not fixed:         # a new 15m candle (Yahoo can leave out its first 5m one)
+                slot = m // size
+                O, E, fixed = state([x for x in b15 if (int(x[0][:2]) * 60 + int(x[0][3:]) - 555) // size < slot], back)
                 broken = False
             if O is None or broken or O == E or (way == 1 and not fixed):
                 continue

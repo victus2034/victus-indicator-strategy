@@ -22,6 +22,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 def save(symbol, tf, rows):
     name = "nifty" if symbol == "^NSEI" else symbol.removesuffix(".NS")
+    if not rows:                              # Yahoo lost SUNPHARMA 5m on 31 Dec: keep the copy we have
+        print(name, tf, "NOTHING CAME, old file kept")
+        return
     with open(OUT / f"{name}_{tf}.csv", "w") as f:
         f.write("ts,ist,o,h,l,c\n")
         for c in rows:
