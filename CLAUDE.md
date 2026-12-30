@@ -843,6 +843,13 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   Bitunix starts Apr 2022) and writes `fibtl_rebuild_2020_*` for the journal's Signals > Realistic. **Never pick a setting on
   those dates**: they are the only ones no setting has seen. Jan 2020 - Mar 2023 R/trade: breaks +0.04, fibs -0.05, touches -0.48.
   75 faded coins (much traded in 2020-23, not on today's list) did no worse under the live strategy: +0.31R vs +0.27R.
+- **L1 history for the journal's backtest (2026-12-30, lakky: "when i switch to l4 or l1 it shows no data").** No L1 alert is sent
+  since 10 Nov, so the rebuilt histories hold none. `research/fibtl_rebuild_l1.py` (part `fibtl-rebuild-l1`, `-apply` to publish)
+  replays only them under today's rules into `fibtl_rebuild_l1_*` (crypto 1D from 2020, crypto from Apr 2023, NSE from Jan 2025);
+  the journal reads them only while L1 is picked in Signals. **Backtest only**: `FIB_ALERT_LEVELS` is unchanged, and neither the
+  scanner nor the live bot reads them. Of the L1 alerts really sent 20 Oct - 11 Nov that can be compared it sends 155 of 173
+  (L2 - L4 in the published history match about as often). It ends where it was built: run the part again for newer L1 alerts, after
+  every other rebuild and rule change (there is no `carry`, so each run loses the oldest Indian days). `tests/test_history_l1.py`.
 - **Research index (2026-12-22): `research/README.md`** lists the studies brought in from the open research PRs (question,
   result, workflow part) and the ones closed without files. Check it before testing an idea again. `zone_rebuild.py` runs
   again too (it stopped on `KeyError: 'band'`; its hook and its part `zone-rebuild` had stayed on PR #67). The research

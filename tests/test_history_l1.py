@@ -64,6 +64,18 @@ class L1History(unittest.TestCase):
             self.assertEqual((r["kind"], r["level"], r["zone"], r["rebuild"]), ("fib", "L1", 1, True))
             self.assertIn(r["id"], results)
 
+    def test_the_check_against_the_alerts_really_sent(self):
+        """Only what can be compared counts: not a symbol gone from the list, nor a level reached before L1 alerts began."""
+        day = 86400
+        def rec(symbol, start, sent, level="L1"):
+            return {"kind": "fib", "market": CRYPTO, "tf": "1d", "symbol": symbol, "sent_ts": sent * day,
+                    "key": f"fib|{symbol}|1d|1|{start}|1.0|1|{level}"}
+        recs = [rec("AUSD", 1, 101), rec("AUSD", 2, 50), rec("AUSD", 3, 130)]
+        live = [rec("AUSD", 1, 100), rec("AUSD", 2, 103), rec("AUSD", 3, 110), rec("AUSD", 4, 111), rec("GONEUSD", 1, 105),
+                rec("AUSD", 1, 100, "L2")]
+        self.assertEqual(l1.live_match(live, recs), ({"crypto 1d": [1, 3]}, 1, 1))
+        self.assertEqual(l1.live_match([], recs), ({}, 0, 0))
+
     def test_the_replay_is_put_back(self):
         """Another study in the same run still gets every level, the trendlines and the breaks."""
         before = fbt.TIMEFRAMES, fbt.FIB_LEVELS, fbt.EARLY_BAND, fbt.build_trendlines, tlb.breaks

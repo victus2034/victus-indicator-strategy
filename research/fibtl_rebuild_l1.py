@@ -83,27 +83,44 @@ def years_2020(limit):
     return recs, results
 
 
+def live_match(live, recs):
+    """How many L1 alerts really sent the replay sends too, by market and timeframe: {group: [the same within 3 days, all
+    that can be compared]}, and how many can't be: a symbol no longer watched, or a level the fib had reached before L1
+    alerts began (20 Oct 2026: the first ones were for old fibs too, the replay alerts a level once, when first reached)."""
+    replay, symbols = {}, {r["symbol"] for r in recs}
+    for r in recs:
+        replay.setdefault(r["key"], []).append(float(r["sent_ts"]))
+    live = [r for r in live if r.get("kind") == "fib" and str(r.get("key", "")).endswith("|L1")]
+    began = min((float(r["sent_ts"]) for r in live), default=0)
+    groups, gone, before = {}, 0, 0
+    for r in live:
+        at = replay.get(r["key"], [])
+        same = any(abs(float(r["sent_ts"]) - x) <= 3 * 86400 for x in at)
+        if r["symbol"] not in symbols:
+            gone += 1
+        elif not same and at and min(at) < began:
+            before += 1
+        else:
+            count = groups.setdefault(f"{r['market']} {r['tf']}", [0, 0])
+            count[0] += same
+            count[1] += 1
+    return groups, gone, before
+
+
 def live_check(state, recs):
-    """How many of the L1 alerts really sent (21 Oct to 11 Nov 2026) the replay sends too: same level, within 3 days."""
     path = Path(state) / "fib_trendline_alert_records.jsonl"
     if not state or not path.exists():
         return []
-    replay = {}
-    for r in recs:
-        replay.setdefault(r["key"], []).append(r["sent_ts"])
-    hit, total = Counter(), Counter()
+    live = []
     for line in path.read_text(encoding="utf-8").splitlines():
         try:
-            r = json.loads(line)
+            live.append(json.loads(line))
         except ValueError:
             continue
-        if r.get("kind") != "fib" or not str(r.get("key", "")).endswith("|L1"):
-            continue
-        group = f"{r['market']} {r['tf']}"
-        total[group] += 1
-        hit[group] += any(abs(float(r["sent_ts"]) - x) <= 3 * 86400 for x in replay.get(r["key"], []))
-    return ["", "Check: the L1 alerts really sent, 20 Oct to 11 Nov 2026, that the replay sends too (same fib and level, "
-            "within 3 days): " + ", ".join(f"{g} {hit[g]}/{total[g]}" for g in sorted(total))]
+    groups, gone, before = live_match(live, recs)
+    return ["", "Check against the L1 alerts really sent, 20 Oct to 11 Nov 2026 (same fib and level, within 3 days): "
+            + ", ".join(f"{g} {hit} of {n}" for g, (hit, n) in sorted(groups.items()))
+            + f". Not compared: {gone} on symbols no longer watched, {before} at levels reached before L1 alerts began."]
 
 
 def main() -> None:
