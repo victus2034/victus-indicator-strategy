@@ -834,7 +834,7 @@
   },
   "DALBHARAT.NS|1M|long|1368.26|1283.65": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "DATAPATTNS.NS|1M|long|3759.39|2491.42": {
@@ -1145,6 +1145,7 @@
   },
   "GODREJPROP.NS|1d|long|1727.87|1648.59": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "GODREJPROP.NS|1w|short|2105.03|2125": {
@@ -2413,6 +2414,7 @@
   },
   "PTCIL.NS|1d|long|25102.5|24471.4": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "PTCIL.NS|1w|long|21770.5|20629": {
@@ -2696,6 +2698,11 @@
     "reached_entry": false,
     "stopped_out": false
   },
+  "TORNTPOWER.NS|1d|short|1231.56|1252.36": {
+    "reached_entry": false,
+    "stage": 1,
+    "stopped_out": false
+  },
   "TRXUSD|1M|long|0.267932|0.25456": {
     "reached_entry": true,
     "stage": 3,
@@ -2821,8 +2828,8 @@
     "stage": 3,
     "stopped_out": true
   },
-  "_last_check|crypto": 1798693642.994128,
-  "_last_check|nse": 1798693642.994128,
+  "_last_check|crypto": 1798693927.195626,
+  "_last_check|nse": 1798693927.195626,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -4145,7 +4152,7 @@
   "_level_ready|GODREJIND.NS|1M|long|1058.66|962.575": 1798170443.620668,
   "_level_ready|GODREJIND.NS|1w|long|1058.66|962.575": 1791776795.761218,
   "_level_ready|GODREJIND.NS|1w|long|981.792|962.575": 1793853400.175844,
-  "_level_ready|GODREJPROP.NS|1d|long|1727.87|1648.59": 1798535241.958899,
+  "_level_ready|GODREJPROP.NS|1d|long|1727.87|1648.59": 1798693927.195626,
   "_level_ready|GODREJPROP.NS|1d|long|1785.53|1712.01": 1798170443.620668,
   "_level_ready|GODREJPROP.NS|1d|short|1668.42|1749.31": 1793764008.797417,
   "_level_ready|GODREJPROP.NS|1d|short|1733.13|1808.14": 1793769711.735714,
@@ -5401,7 +5408,7 @@
   "_level_ready|PTCIL.NS|1d|long|24026.2|22939.7": 1793245588.963685,
   "_level_ready|PTCIL.NS|1d|long|24218.6|24000": 1794541608.650168,
   "_level_ready|PTCIL.NS|1d|long|24529.5|22939.7": 1792727806.136961,
-  "_level_ready|PTCIL.NS|1d|long|25102.5|24471.4": 1798430845.682471,
+  "_level_ready|PTCIL.NS|1d|long|25102.5|24471.4": 1798693927.195626,
   "_level_ready|PTCIL.NS|1d|short|26016.6|26774.2": 1797565633.865271,
   "_level_ready|PWL.NS|1d|long|121.133|111.559": 1792641998.644804,
   "_level_ready|PWL.NS|1d|long|128.096|119.219": 1793764008.797417,
@@ -5645,6 +5652,7 @@
   "_level_ready|TITAN.NS|1w|long|4675.18|4620": 1798690042.171174,
   "_level_ready|TMCV.NS|1d|long|389.276|386.15": 1798521167.606687,
   "_level_ready|TMCV.NS|1d|long|389.753|386.15": 1798609347.228217,
+  "_level_ready|TORNTPOWER.NS|1d|short|1231.56|1252.36": 1798693927.195626,
   "_level_ready|TRUMP/USDT|30m|long|2.001|1.99225": 1791306383.632732,
   "_level_ready|TRUMP/USDT|30m|long|2.012|2.00075": 1790751391.074625,
   "_level_ready|TRUMP/USDT|30m|long|2.021|2.011": 1789798567.609192,
@@ -6186,7 +6194,7 @@
   "_ready|GODREJCP.NS|1d": 1795595178.525765,
   "_ready|GODREJIND.NS|1M": 1798170443.620668,
   "_ready|GODREJIND.NS|1w": 1793853400.175844,
-  "_ready|GODREJPROP.NS|1d": 1798535241.958899,
+  "_ready|GODREJPROP.NS|1d": 1798693927.195626,
   "_ready|GODREJPROP.NS|1w": 1792734683.84565,
   "_ready|GRANULES.NS|1d": 1798516064.63577,
   "_ready|GRASIM.NS|1d": 1798429643.982463,
@@ -6484,7 +6492,7 @@
   "_ready|PREMIERENE.NS|1w": 1795664811.011496,
   "_ready|PRESTIGE.NS|1d": 1798170443.620668,
   "_ready|PRESTIGE.NS|1w": 1798516064.63577,
-  "_ready|PTCIL.NS|1d": 1798430845.682471,
+  "_ready|PTCIL.NS|1d": 1798693927.195626,
   "_ready|PWL.NS|1d": 1795665982.660831,
   "_ready|QNTUSD|1M": 1792032698.871294,
   "_ready|QNTUSD|1d": 1792166200.634449,
@@ -6560,6 +6568,7 @@
   "_ready|TITAN.NS|1d": 1798690369.845186,
   "_ready|TITAN.NS|1w": 1798690042.171174,
   "_ready|TMCV.NS|1d": 1798609347.228217,
+  "_ready|TORNTPOWER.NS|1d": 1798693927.195626,
   "_ready|TRUMP/USDT|30m": 1791306383.632732,
   "_ready|TRUMP/USDT|4h": 1790607384.010239,
   "_ready|TRXUSD|1d": 1796371018.266964,
