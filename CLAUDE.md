@@ -783,6 +783,9 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   or to PCT % of the step reached, down again under it, never under `COINDCX_LIVE_RISK` nor over 25 USDT (`stepped`). A strategy with its
   own risk moves by the same share (`risk_now`); the kill switch counts in the risk of the moment. `state["step"]` shows it to the journal
   (`demoUpRisk` there: change both together). `tests/test_live_step_up_risk.py`.
+  **By growth (2026-12-31, lakky: "if capital increase by certain percentage then how much to increase like in number as well %").**
+  `upMode` "growadd" / "growpct" with `upGrow` / `upRise` (`COINDCX_LIVE_UP_GROW` / `_RISE`): each time the capital has grown GROW %
+  over the last step (compounded: 10,000, 12,500, 15,625 at 25%), the risk goes up by ADD USDT or by RISE %. Same limits, still off by default.
 - **Live bot audit (weekly audit, 2026-12-13).** `coindcx_live.py`: a limit that filled and closed between two ticks
   (the order gone, no position) was booked `r=None`, so its loss reached neither `realized` nor the kill switch
   (leftover since 15 Nov). Now `round_trip` reads the exchange's fills: a fill of half its size or more = it opened

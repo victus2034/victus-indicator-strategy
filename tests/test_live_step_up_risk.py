@@ -8,9 +8,11 @@ from tests.test_coindcx_live import NOW, FakeExchange, record, state
 from tests.test_live_fib_v210 import HOOKS, fib
 
 
-def rule(mode="add", start=100.0, step=50.0, add=0.5, pct=2.0, since=NOW - 10000, risk=2.0, **kw):
+def rule(mode="add", start=100.0, step=50.0, add=0.5, pct=2.0, since=NOW - 10000, risk=2.0, grow=25.0,
+         rise=25.0, **kw):
     return patch.multiple(config, COINDCX_LIVE_RISK=risk, COINDCX_LIVE_UP_MODE=mode, COINDCX_LIVE_UP_START=start,
-                          COINDCX_LIVE_UP_STEP=step, COINDCX_LIVE_UP_ADD=add, COINDCX_LIVE_UP_PCT=pct, COINDCX_LIVE_UP_FROM=since, **kw)
+                          COINDCX_LIVE_UP_STEP=step, COINDCX_LIVE_UP_ADD=add, COINDCX_LIVE_UP_PCT=pct, COINDCX_LIVE_UP_FROM=since,
+                          COINDCX_LIVE_UP_GROW=grow, COINDCX_LIVE_UP_RISE=rise, **kw)
 
 
 def made(*pnls, ts=NOW - 5000):
@@ -29,6 +31,28 @@ class Steps(unittest.TestCase):
             with rule(mode, 10000.0, 5000.0, 50.0, 2.0, risk=200.0), patch.object(live, "RISK_MOST", 1e9):
                 got = [live.stepped(made(x))[0] for x in (0, 4999, 5000, 9999, 10000, 15000)]
             self.assertEqual(tuple(got), want, mode)
+
+    def test_by_growth(self):
+        # 10,000 at 200, every 25% more: steps at 12,500, 15,625, 19,531.25; +50 each, or +25% each
+        made_up = (-3000, 0, 2499, 2500, 5624, 5625, 9531.25)
+        for mode, want in (("growadd", (200, 200, 200, 250, 250, 300, 350)),
+                           ("growpct", (200, 200, 200, 250, 250, 312.5, 390.625))):
+            with rule(mode, 10000.0, 0.0, 50.0, 0.0, risk=200.0), patch.object(live, "RISK_MOST", 1e9):
+                got = [live.stepped(made(x))[0] for x in made_up]
+            for g, w in zip(got, want):
+                self.assertAlmostEqual(g, w, places=6, msg=mode)
+
+    def test_by_growth_edges(self):
+        with rule("growpct", start=100.0, grow=1.0, rise=100.0):    # hundreds of steps: the limit, never an overflow
+            self.assertEqual(live.stepped(made(1e9))[0], 25.0)
+            self.assertEqual(live.stepped(made(-500))[:2], (2.0, 0))    # under zero: the starting risk
+        for grow in (0.0, 0.5):
+            with rule("growpct", grow=grow):
+                self.assertEqual(live.stepped(made(500)), (2.0, 0, None))
+        with rule("growpct", start=100.0):
+            self.assertEqual(live.stepped(made(30))[0], 2.5)
+            self.assertEqual(live.stepped(made(30, -10))[0], 2.0)       # back under the step: down again
+            self.assertEqual(live.stepped({"orders": {}})[:2], (2.0, 0))
 
     def test_off_and_unset(self):
         with rule("off"):
@@ -74,10 +98,14 @@ class Steps(unittest.TestCase):
 
     def test_from_the_journal(self):
         s = state()
-        good = {"upMode": "add", "upStart": 24.7, "upStep": 12.0, "upAdd": 0.5, "upPct": 0, "upFrom": NOW - 60}
+        good = {"upMode": "add", "upStart": 24.7, "upStep": 12.0, "upAdd": 0.5, "upPct": 0, "upFrom": NOW - 60,
+                "upGrow": 25, "upRise": 12.5}
         for k, v in good.items():
             self.assertIsNone(live.setting_value(k, v, NOW)[1], k)
-        for k, v in (("upMode", "double"), ("upMode", []), ("upStep", -1), ("upAdd", 26), ("upPct", 101), ("upFrom", 5)):
+        for mode in ("growadd", "growpct"):
+            self.assertEqual(live.setting_value("upMode", mode, NOW), (mode, None))
+        for k, v in (("upMode", "double"), ("upMode", []), ("upStep", -1), ("upAdd", 26), ("upPct", 101), ("upFrom", 5),
+                     ("upGrow", 1001), ("upGrow", -1), ("upRise", 101)):
             self.assertIsNone(live.setting_value(k, v, NOW)[0], k)
         with rule():
             s = made(60)

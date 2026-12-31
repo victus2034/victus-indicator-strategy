@@ -332,11 +332,13 @@ SETTINGS = {
     "fibRisk": ("COINDCX_LIVE_FIB_RISK", NUM, 0.0, 25.0),
     "trendRisk": ("COINDCX_LIVE_TREND_RISK", NUM, 0.0, 25.0),
     # Step up risk (2026-12-25): the risk grows with the capital, coindcx_live.stepped
-    "upMode": ("COINDCX_LIVE_UP_MODE", ("off", "add", "pct")),
+    "upMode": ("COINDCX_LIVE_UP_MODE", ("off", "add", "pct", "growadd", "growpct")),
     "upStart": ("COINDCX_LIVE_UP_START", NUM, 0.0, 1e6),            # capital when it was turned on, USDT
     "upStep": ("COINDCX_LIVE_UP_STEP", NUM, 0.0, 1e6),
     "upAdd": ("COINDCX_LIVE_UP_ADD", NUM, 0.0, 25.0),
     "upPct": ("COINDCX_LIVE_UP_PCT", NUM, 0.0, 100.0),
+    "upGrow": ("COINDCX_LIVE_UP_GROW", NUM, 0.0, 1000.0),            # growadd / growpct: % the capital grows for each step
+    "upRise": ("COINDCX_LIVE_UP_RISE", NUM, 0.0, 100.0),             # growpct: % the risk goes up at each step
     "upFrom": ("COINDCX_LIVE_UP_FROM", TS, 0, 0),                   # trades closed since then count
     # setups
     "breaks": ("COINDCX_LIVE_BREAKS", BOOL),
@@ -1413,15 +1415,24 @@ def stepped(state):
     """(risk now, steps up, capital) under Step up risk: the journal's demoUpRisk on START + the money of the trades closed
     since FROM. Off, or a number missing: (COINDCX_LIVE_RISK, 0, None)."""
     base, mode = config.COINDCX_LIVE_RISK, config.COINDCX_LIVE_UP_MODE
-    start, step = config.COINDCX_LIVE_UP_START, config.COINDCX_LIVE_UP_STEP
-    if mode not in ("add", "pct") or not (start > 0 and step > 0):
+    start, step, grow = config.COINDCX_LIVE_UP_START, config.COINDCX_LIVE_UP_STEP, config.COINDCX_LIVE_UP_GROW
+    by_growth = mode in ("growadd", "growpct")
+    if not (by_growth or mode in ("add", "pct")) or not (start > 0 and (grow >= 1 if by_growth else step > 0)):
         return base, 0, None
     capital = start + sum(o["pnl"] for o in state["orders"].values() if isinstance(o.get("pnl"), (int, float))
                           and o.get("exit_ts") and o["exit_ts"] >= (config.COINDCX_LIVE_UP_FROM or 0))
-    k = max(0, math.floor((capital - start) / step + 1e-9))
+    if by_growth:       # each step is GROW % over the one before: 10,000, 12,500, 15,625 at 25%
+        k = math.floor(math.log(capital / start) / math.log(1 + grow / 100) + 1e-9) if capital > start else 0
+    else:
+        k = max(0, math.floor((capital - start) / step + 1e-9))
     risk = base
     if k > 0:
-        risk = base + k * config.COINDCX_LIVE_UP_ADD if mode == "add" else (start + k * step) * config.COINDCX_LIVE_UP_PCT / 100
+        if mode in ("add", "growadd"):
+            risk = base + k * config.COINDCX_LIVE_UP_ADD
+        elif mode == "pct":
+            risk = (start + k * step) * config.COINDCX_LIVE_UP_PCT / 100
+        else:           # through the log, so no number of steps can overflow
+            risk = base * math.exp(min(50.0, k * math.log(1 + config.COINDCX_LIVE_UP_RISE / 100)))
     return max(base, min(risk, RISK_MOST)), k, round(capital, 4)
 
 
