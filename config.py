@@ -844,6 +844,10 @@ COINDCX_LIVE_UP_STEP = 0.0
 COINDCX_LIVE_UP_ADD = 0.0
 COINDCX_LIVE_UP_PCT = 0.0
 COINDCX_LIVE_UP_FROM = 0
+# By growth (lakky, 2026-12-31: "if capital increase by certain percentage then how much to increase like in number as well %"):
+# "growadd" / "growpct" = each time the capital has grown GROW % over the last step, the risk goes up by ADD USDT / by RISE %.
+COINDCX_LIVE_UP_GROW = 0.0
+COINDCX_LIVE_UP_RISE = 0.0
 # Delta-listed coins trade on Delta India (lakky, 2026-11-15: lower fees) once DELTA_API_KEY /
 # DELTA_API_SECRET reach the bot; VICTUS_LIVE_DELTA=0 keeps everything on CoinDCX.
 # Off by default since 2026-12-10 (lakky: "for now only coindcx", Delta API issue): new trades go to CoinDCX,
