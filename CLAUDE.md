@@ -894,5 +894,9 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   day waits, until they have been down for an hour (`FILLS_WAIT_SECONDS`); any other goes by the list as before. `CoinDCX.fills` asks from the UTC day on (it missed trades opened and closed between
   00:00 and 05:30 IST) and `Delta.positions` raises on an answer that is not a list. Costs one more request an order.
   `tests/test_live_unlisted_2026_12_30.py`.
+- **CoinDCX prices for the journal (2026-12-31, lakky: "Also work on 4").** The journal's Open positions showed Delta's price
+  (CoinDCX refuses web pages). `coindcx_live.note_prices` now ends each tick by writing `state["px"]` = `{at, prices: {pair:
+  price}}`, CoinDCX's newest 1m close of every open trade and waiting order. Display only: nothing trades on it, one try a
+  coin, the first failure ends it. `tests/test_live_note_prices.py`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.

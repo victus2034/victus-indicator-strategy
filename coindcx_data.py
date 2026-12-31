@@ -30,12 +30,12 @@ def uses_coindcx(pair):
     return pair in COINDCX_CANDLE_STARTS
 
 
-def _request(pair, resolution, start, end, attempts=3):
+def _request(pair, resolution, start, end, attempts=3, timeout=20):
     last_error = None
     for attempt in range(attempts):
         try:
             response = requests.get(URL, params={"pair": f"B-{pair[:-4]}_USDT", "from": int(start), "to": int(end),
-                                                 "resolution": resolution, "pcode": "f"}, timeout=20)
+                                                 "resolution": resolution, "pcode": "f"}, timeout=timeout)
             response.raise_for_status()
             payload = response.json()
             rows = payload if isinstance(payload, list) else payload.get("data")
@@ -89,10 +89,10 @@ def klines(pair, interval, start, end):
     return [out[ts] for ts in sorted(out)]
 
 
-def last_price(pair):
+def last_price(pair, **request):
     """The latest trade price: the close of the newest 1m candle, the forming one included."""
     now = int(time.time())
-    rows = [row for row in map(_row, _request(pair, "1", now - 600, now + 60)) if row]
+    rows = [row for row in map(_row, _request(pair, "1", now - 600, now + 60, **request)) if row]
     if not rows:
         raise RuntimeError(f"CoinDCX returned no 1m candle for {pair}")
     price = max(rows)[4]
