@@ -78,6 +78,7 @@ from pathlib import Path
 import requests
 
 import bitunix_data
+import coindcx_data
 import coindcx_demo as demo
 import config
 import daily_filters
@@ -2617,6 +2618,24 @@ def drop_dead_delta(state, ex, now):
     return ex
 
 
+def note_prices(state, now, read=coindcx_data.last_price):
+    """state["px"] = {"at", "prices": {pair: price}}: CoinDCX's own price of every open trade and waiting order, for the
+    journal's Open positions (lakky, 2026-12-31: a web page may not ask CoinDCX itself, so it showed Delta's). Only shown:
+    nothing here trades on it. Read last, one try a coin, and the first failure ends it, so it cannot hold the bot up."""
+    pairs = sorted({o["pair"] for o in state["orders"].values()
+                    if o.get("status") in ACTIVE and str(o.get("pair", "")).startswith("B-") and str(o["pair"]).endswith("_USDT")})
+    prices = {}
+    try:
+        for pair in pairs[:20]:
+            prices[pair] = read(pair[2:].replace("_", ""), attempts=1, timeout=5)
+    except Exception as error:      # noqa: BLE001 - only a price to look at
+        print(f"coindcx live: no CoinDCX price for the journal: {str(error)[:120]}")
+    if prices:
+        state["px"] = {"at": int(now), "prices": prices}
+    elif not pairs:
+        state.pop("px", None)
+
+
 def run_tick(now=None, dry_run=False, remote=False):
     now = int(time.time()) if now is None else int(now)
     if not config.COINDCX_LIVE_ENABLED:
@@ -2681,6 +2700,8 @@ def run_tick(now=None, dry_run=False, remote=False):
     if not dry_run:
         save_state(state)               # before Discord: a failure there must not cost the state of this tick
         post(state)
+        save_state(state)
+        note_prices(state, time.time())     # after everything that matters
         save_state(state)
     return state
 
