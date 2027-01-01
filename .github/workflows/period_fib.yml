@@ -39,11 +39,13 @@ jobs:
         run: pip install --prefer-binary -r requirements.txt
 
       # The alerts file keeps each touch's 15m moment, so only new touches are read from Bitunix again.
-      - name: Restore the last alerts file
+      - name: Restore runtime state
+        id: restore
         run: bash .github/scripts/restore_runtime_state.sh period_fib_alerts.json
 
       - name: Rebuild the period fib trades (backtest + forward test)
         run: python period_fib_forward.py
 
       - name: Persist runtime state
+        if: ${{ always() && steps.restore.outcome == 'success' }}
         run: bash .github/scripts/persist_runtime_state.sh period_fib_trades.json period_fib_alerts.json
