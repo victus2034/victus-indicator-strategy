@@ -75,6 +75,49 @@ class Periods(unittest.TestCase):
         self.assertEqual(w[0], [ts("2026-12-21"), 10, 17, 9 - 0.6, 16])
 
 
+class SignalsAlerts(unittest.TestCase):
+    def row(self):
+        return pf.evaluate(BTC, (0, len(BTC)), pf.fib(BTC, 5.0), ts("2024-04-01"), True) | {
+            "c": "BTCUSD", "tf": "1w", "p": "2024Q1", "done": True}
+
+    def test_touch_at_its_15m_candle_and_close_at_the_candle_close(self):
+        row, line = self.row(), self.row()["line"]
+        week = ts("2024-02-05")
+        # 15m candles: under the line, then the one that trades it (opens under it)
+        fake = [[week + i * 900, line - 300, line - 100, line - 400, line - 200, 0] for i in range(10)]
+        fake.append([week + 10 * 900, line - 50, line + 80, line - 60, line + 40, 0])
+        calls = []
+
+        def read(pair, interval, s, e):
+            calls.append((pair, interval, s, e))
+            return fake
+
+        alerts = pf.alerts_of(row, "BTCUSDT", {}, read)
+        touch, close = [a for a in alerts if a["mode"] == "touch"][0], [a for a in alerts if a["mode"] == "close"][0]
+        self.assertEqual(calls, [("BTCUSDT", "15m", week, week + 7 * DAY)])
+        self.assertEqual((touch["ts"], touch["entry"], touch["side"]), (week + 10 * 900, pf.sig(line), "long"))
+        box = 0.11 * (48969 - 38555)
+        self.assertAlmostEqual(touch["sl"], line - 2 * box, delta=0.5)
+        self.assertEqual((touch["out"], touch["id"]), ("+2R", "pfib|BTCUSD|1w|2024Q1|touch|br"))
+        self.assertLess(touch["r"], 2.0)        # after the taker cost
+        # close entry: the 5 Feb week closed at 48300, sent at that close (12 Feb 00:00 UTC)
+        self.assertEqual((close["ts"], close["entry"]), (ts("2024-02-12"), 48300.0))
+        self.assertAlmostEqual(close["sl"], 48300 - 2 * box, delta=0.5)
+
+    def test_gap_past_the_line_enters_at_the_open_and_kept_touch_is_not_read_again(self):
+        row, line = self.row(), self.row()["line"]
+        week = ts("2024-02-05")
+        alerts = pf.alerts_of(row, "BTCUSDT", {}, lambda *a: [[week, line + 30, line + 90, line + 10, line + 50, 0]])
+        touch = alerts[0]
+        self.assertEqual(touch["entry"], pf.sig(line + 30))
+        again = pf.alerts_of(row, "BTCUSDT", {touch["id"]: touch}, lambda *a: self.fail("read again"))
+        self.assertEqual(again[0]["ts"], touch["ts"])
+
+    def test_no_15m_candles_no_touch_alert(self):
+        alerts = pf.alerts_of(self.row(), "BTCUSDT", {}, lambda *a: [])
+        self.assertEqual([a["mode"] for a in alerts], ["close"])
+
+
 class Run(unittest.TestCase):
     def test_run_offline_shape_and_no_network(self):
         start = ts("2022-01-03")
