@@ -256,6 +256,92 @@ def fetch(pair, tf, now):
     return weekly(rows) if tf == "1w" else rows
 
 
+# ---- Alerts for the journal's Signals tab (lakky, 2027-01-01: "i want to test all these settings on it") ----
+# Each fib gives up to two alerts, one per entry: touch (the 0.66 line traded) and close (the first candle closing past
+# it). Signals plays an alert as entered at market when it is sent, like a TL BROKEN alert, so an alert is sent at the
+# moment it is entered: a close alert when its candle closes, at that close; a touch alert on the 15m candle the line
+# was first traded in (read from Bitunix), at the line, or at that candle's open when it opened past the line. Its stop
+# is 2 boxes (0.22 of the fib) from the line (touch) or the fill (close), the best SL of the research; Signals' own
+# SL choices (Fixed %, Wick, Body) replace it there. r / out are the research's result (2R target, closed at the
+# period's end), for Signals' "Scanner" exit, after the taker cost.
+OUT_ALERTS = "period_fib_alerts.json"
+TF_SECONDS = {"4h": 4 * 3600, "1d": DAY, "1w": 7 * DAY}
+ALERT_SL, ALERT_TARGET = "box2", "2R"
+
+
+def touch_moment(pair, tf, candle_ts, side, line, read=None):
+    """(ts, entry) of the first 15m candle inside this chart candle that traded the line; None if none was read."""
+    read = read or bitunix_data.klines
+    for r in read(pair, "15m", candle_ts, candle_ts + TF_SECONDS[tf]):
+        if (r[2] >= line) if side == 1 else (r[3] <= line):
+            past = r[1] > line if side == 1 else r[1] < line
+            return int(r[0]), float(r[1]) if past else line
+    return None
+
+
+def alerts_of(fib_row, pair, kept, read=None):
+    """The Signals alerts of one fib row. kept: id -> earlier alert (its touch time is reused, it never changes)."""
+    out = []
+    side = 1 if fib_row["side"] == "BUY" else -1
+    r = abs(fib_row["s"] - fib_row["e"])
+    box, line = 0.11 * r, fib_row["line"]
+    base = f"pfib|{fib_row['c']}|{fib_row['tf']}|{fib_row['p']}"
+    for mode in ("touch", "close"):
+        ent = fib_row["t"] if mode == "touch" else fib_row["k"]
+        if not ent:
+            continue
+        aid = f"{base}|{mode}|br"
+        if mode == "touch":
+            old = kept.get(aid)
+            if old and old.get("cts") == ent[0]:
+                ts, entry = old["ts"], old["entry"]
+            else:
+                got = touch_moment(pair, fib_row["tf"], ent[0], side, line, read)
+                if not got:
+                    continue            # no 15m candles there: the moment is not known
+                ts, entry = got
+            anchor = line
+        else:
+            ts, entry, anchor = ent[0] + TF_SECONDS[fib_row["tf"]], ent[1], ent[1]
+        stop = anchor - side * 2 * box
+        if (entry - stop) * side <= 0:
+            continue
+        vi = VARIANTS.index(f"{mode}|{ALERT_SL}|{ALERT_TARGET}")
+        v = fib_row["v"][vi]
+        risk_pct = fib_row["risk"][vi // len(TARGETS)]
+        res, rr, end = "open", None, None
+        if v and risk_pct:
+            st, gross, end = v
+            if st != "o":
+                rr = round(gross - COST_TAKER * 100 / risk_pct, 4)
+                res = "timeout" if st == "t" else ("+2R" if gross > 0 else "SL")
+        a = {"id": aid, "sym": fib_row["c"], "tf": fib_row["tf"], "p": fib_row["p"], "mode": mode,
+             "side": "long" if side == 1 else "short", "ts": ts, "entry": sig(entry), "sl": sig(stop),
+             "out": res, "r": rr, "end": end, "s": fib_row["s"], "e": fib_row["e"], "line": line}
+        if mode == "touch":
+            a["cts"] = ent[0]
+        out.append(a)
+    return out
+
+
+def read_kept(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return {a["id"]: a for a in json.load(fh).get("alerts", []) if a.get("id")}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return {}
+
+
+def build_alerts(fibs, kept, read=None):
+    alerts, errors = [], []
+    for f in fibs:
+        try:
+            alerts += alerts_of(f, bitunix_data.pair_for(f["c"], f["c"]), kept, read)
+        except Exception as err:      # noqa: BLE001 - one coin must not stop the rest
+            errors.append(f"{f['c']} {f['tf']} {f['p']} alert: {type(err).__name__}: {err}"[:200])
+    return alerts, errors
+
+
 def run(symbols, now=None):
     now = int(now or time.time())
     fibs, errors, daily_cache = [], [], {}
@@ -286,6 +372,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--coins", nargs="*", help="symbols (default: the crypto watchlist)")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--alerts-out", default=OUT_ALERTS)
     ap.add_argument("--dry-run", action="store_true", help="print a summary, write nothing")
     args = ap.parse_args(argv)
     data = run(args.coins or CRYPTO_WATCHLIST)
@@ -294,10 +381,19 @@ def main(argv=None):
     print(f"{n} fibs ({live} since the forward test began), {len(data['errors'])} errors")
     for e in data["errors"][:10]:
         print("  ", e)
+    kept = read_kept(args.alerts_out)
+    alerts, aerr = build_alerts(data["fibs"], kept)
+    print(f"{len(alerts)} Signals alerts ({len(kept)} kept from the last run), {len(aerr)} errors")
+    for e in aerr[:10]:
+        print("  ", e)
     if not args.dry_run:
         with open(args.out, "w", encoding="utf-8") as fh:
             json.dump(data, fh, separators=(",", ":"))
-        print("wrote", args.out)
+        with open(args.alerts_out, "w", encoding="utf-8") as fh:
+            json.dump({"version": 1, "rules": RULES_VERSION, "generated": data["generated"], "live_from": LIVE_FROM,
+                       "sl": ALERT_SL, "target": ALERT_TARGET, "cost": COST_TAKER, "alerts": alerts,
+                       "errors": aerr[:50]}, fh, separators=(",", ":"))
+        print("wrote", args.out, args.alerts_out)
     return 0 if n or not data["errors"] else 1
 
 

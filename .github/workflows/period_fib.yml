@@ -1,8 +1,8 @@
 name: Victus Period Fib Forward Test
 
 # lakky, 2027-01-01: a test strategy kept apart from the live setup. It reads Bitunix
-# candles and writes one file, period_fib_trades.json, to the runtime-state branch for
-# the journal's separate Period fib page. No Discord post, no order, no other file:
+# candles and writes two files to the runtime-state branch: period_fib_trades.json for the journal's
+# separate Period fib page, period_fib_alerts.json for its Signals tab (Period fib alerts). No Discord post, no order, no other file:
 # the fib / trendline / zone alerts and the live bot never read it.
 # Every 4 hours, 10 minutes after the 4h candle closes. GitHub's scheduler skips some
 # slots; a skipped run only makes the page a few hours older (it rebuilds everything).
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   forward-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -38,8 +38,14 @@ jobs:
       - name: Install dependencies
         run: pip install --prefer-binary -r requirements.txt
 
+      # The alerts file keeps each touch's 15m moment, so only new touches are read from Bitunix again.
+      - name: Restore runtime state
+        id: restore
+        run: bash .github/scripts/restore_runtime_state.sh period_fib_alerts.json
+
       - name: Rebuild the period fib trades (backtest + forward test)
         run: python period_fib_forward.py
 
       - name: Persist runtime state
-        run: bash .github/scripts/persist_runtime_state.sh period_fib_trades.json
+        if: ${{ always() && steps.restore.outcome == 'success' }}
+        run: bash .github/scripts/persist_runtime_state.sh period_fib_trades.json period_fib_alerts.json
