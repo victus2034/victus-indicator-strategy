@@ -113,6 +113,14 @@ class SignalsAlerts(unittest.TestCase):
         again = pf.alerts_of(row, "BTCUSDT", {touch["id"]: touch}, lambda *a: self.fail("read again"))
         self.assertEqual(again[0]["ts"], touch["ts"])
 
+    def test_read_budget_keeps_close_alerts_and_says_so(self):
+        row = self.row()
+        ticks = iter([0, 100])         # start, then past the budget before the first fib
+        alerts, errors = pf.build_alerts([row], {}, lambda *a: self.fail("read past the budget"), budget=50,
+                                         clock=lambda: next(ticks))
+        self.assertEqual([a["mode"] for a in alerts], ["close"])
+        self.assertIn("next run goes on", errors[-1])
+
     def test_no_15m_candles_no_touch_alert(self):
         alerts = pf.alerts_of(self.row(), "BTCUSDT", {}, lambda *a: [])
         self.assertEqual([a["mode"] for a in alerts], ["close"])

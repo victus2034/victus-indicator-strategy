@@ -332,14 +332,31 @@ def read_kept(path):
         return {}
 
 
-def build_alerts(fibs, kept, read=None):
-    alerts, errors = [], []
-    for f in fibs:
+# New 15m reads stop after this many seconds a run: the first run has ~7,000 touches to look up, more than one job's
+# time. Newest fibs go first; the rest are looked up by the next runs (each keeps what the last one found).
+READ_BUDGET_SECONDS = 20 * 60
+
+
+def build_alerts(fibs, kept, read=None, budget=READ_BUDGET_SECONDS, clock=time.monotonic):
+    alerts, errors, left = [], [], 0
+    stop_at = clock() + budget
+    for f in sorted(fibs, key=lambda x: x["ok"], reverse=True):
         try:
-            alerts += alerts_of(f, bitunix_data.pair_for(f["c"], f["c"]), kept, read)
+            if clock() < stop_at:
+                alerts += alerts_of(f, bitunix_data.pair_for(f["c"], f["c"]), kept, read)
+            else:                       # out of time: kept touches and close alerts only (no read needed)
+                alerts += alerts_of(f, None, kept, _no_read)
+                left += 1
         except Exception as err:      # noqa: BLE001 - one coin must not stop the rest
             errors.append(f"{f['c']} {f['tf']} {f['p']} alert: {type(err).__name__}: {err}"[:200])
+    if left:
+        errors.append(f"15m reads stopped after {budget // 60} min: {left} older fibs keep only what is known; the next run goes on")
+    alerts.sort(key=lambda a: a["ts"])
     return alerts, errors
+
+
+def _no_read(*_):
+    return []
 
 
 def run(symbols, now=None):
