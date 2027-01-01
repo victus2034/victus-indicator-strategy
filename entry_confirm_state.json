@@ -212,6 +212,7 @@
   },
   "APOLLOTYRE.NS|1w|short|430.486|439.8": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "APTUSD|1d|long|0.3283|0.3201": {
@@ -1174,6 +1175,7 @@
   },
   "HDFCAMC.NS|1d|short|2683.7|2707.28": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "HDFCAMC.NS|1d|short|2702.19|2727.62": {
@@ -1666,7 +1668,8 @@
     "stopped_out": false
   },
   "KEI.NS|1d|short|3720.68|3802.97": {
-    "reached_entry": false,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "KEI.NS|1d|short|3779.18|3817.8": {
@@ -1943,8 +1946,8 @@
     "stopped_out": true
   },
   "MRF.NS|1d|short|135019|137195": {
-    "reached_entry": false,
-    "stage": 1,
+    "reached_entry": true,
+    "stage": 2,
     "stopped_out": false
   },
   "MRF.NS|1w|short|136974|138780": {
@@ -2195,6 +2198,7 @@
   },
   "PERSISTENT.NS|1d|short|6217.35|6284.03": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "PERSISTENT.NS|1d|short|6269.65|6341.56": {
@@ -2520,6 +2524,7 @@
   },
   "SWIGGY.NS|1d|long|198.618|191.752": {
     "reached_entry": false,
+    "stage": 1,
     "stopped_out": false
   },
   "SYRMA.NS|1d|long|1552.95|1506.18": {
@@ -2642,11 +2647,11 @@
   "TORNTPOWER.NS|1d|short|1231.56|1252.36": {
     "reached_entry": true,
     "stage": 3,
-    "stopped_out": false
+    "stopped_out": true
   },
   "TORNTPOWER.NS|1d|short|1241.47|1268.7": {
     "reached_entry": true,
-    "stage": 2,
+    "stage": 3,
     "stopped_out": false
   },
   "TRENT.NS|1d|short|3388.72|3439.9": {
@@ -2784,8 +2789,8 @@
     "reached_entry": false,
     "stopped_out": false
   },
-  "_last_check|crypto": 1798775236.932032,
-  "_last_check|nse": 1798775236.932032,
+  "_last_check|crypto": 1798775554.839502,
+  "_last_check|nse": 1798775554.839502,
   "_level_ready|1000BONKUSD|1w|short|0.00194535|0.002062": 1797519419.64642,
   "_level_ready|1000PEPEUSD|1d|long|0.00324062|0.0032083": 1796282527.306596,
   "_level_ready|1000PEPEUSD|1d|long|0.00324836|0.0032083": 1796278919.888766,
@@ -3086,7 +3091,7 @@
   "_level_ready|APOLLOTYRE.NS|1d|short|437.51|442.7": 1795598786.975357,
   "_level_ready|APOLLOTYRE.NS|1d|short|441.788|447.111": 1798440432.891748,
   "_level_ready|APOLLOTYRE.NS|1w|long|396.058|296.391": 1793764008.797417,
-  "_level_ready|APOLLOTYRE.NS|1w|short|430.486|439.8": 1798699047.126606,
+  "_level_ready|APOLLOTYRE.NS|1w|short|430.486|439.8": 1798775554.839502,
   "_level_ready|APOLLOTYRE.NS|1w|short|435.1|438.45": 1796011017.314466,
   "_level_ready|APTUSD|1d|long|0.3283|0.3201": 1798438944.149502,
   "_level_ready|APTUSD|1d|short|0.86766|0.89725": 1792135595.111276,
@@ -4193,7 +4198,7 @@
   "_level_ready|HDBFS.NS|1d|short|568.253|598.221": 1794973600.547603,
   "_level_ready|HDFCAMC.NS|1d|long|2647.06|2618.24": 1798516064.63577,
   "_level_ready|HDFCAMC.NS|1d|long|2691.08|2664.36": 1797912162.394739,
-  "_level_ready|HDFCAMC.NS|1d|short|2683.7|2707.28": 1798698779.349786,
+  "_level_ready|HDFCAMC.NS|1d|short|2683.7|2707.28": 1798775554.839502,
   "_level_ready|HDFCAMC.NS|1d|short|2722.53|2747.96": 1798605124.539483,
   "_level_ready|HDFCLIFE.NS|1d|long|567.808|553.955": 1798694541.947636,
   "_level_ready|HEXT.NS|1d|long|474.904|471.1": 1798084035.865902,
@@ -5203,7 +5208,7 @@
   "_level_ready|PERSISTENT.NS|1d|long|6177.94|6120": 1798084358.361825,
   "_level_ready|PERSISTENT.NS|1d|short|5776.91|5852.5": 1792381599.217228,
   "_level_ready|PERSISTENT.NS|1d|short|6047.48|6400": 1793764008.797417,
-  "_level_ready|PERSISTENT.NS|1d|short|6217.35|6284.03": 1798605124.539483,
+  "_level_ready|PERSISTENT.NS|1d|short|6217.35|6284.03": 1798775554.839502,
   "_level_ready|PERSISTENT.NS|1d|short|6269.65|6341.56": 1798622821.020908,
   "_level_ready|PERSISTENT.NS|1w|short|5891.32|5963.92": 1795146417.323549,
   "_level_ready|PERSISTENT.NS|1w|short|6419.85|6551": 1797824836.876796,
@@ -5579,7 +5584,7 @@
   "_level_ready|SUIUSD|1w|long|0.656168|0.635": 1795188117.381653,
   "_level_ready|SUZLON.NS|1M|long|30.2838|25.8": 1798688841.869211,
   "_level_ready|SWIGGY.NS|1d|long|193.233|185.828": 1798690919.94568,
-  "_level_ready|SWIGGY.NS|1d|long|198.618|191.752": 1798688841.869211,
+  "_level_ready|SWIGGY.NS|1d|long|198.618|191.752": 1798775554.839502,
   "_level_ready|SYRMA.NS|1d|long|1552.95|1506.18": 1798432638.472708,
   "_level_ready|SYRMA.NS|1d|long|1586.96|1543.59": 1798607870.522582,
   "_level_ready|TACUSD|30m|long|0.00148075|0.00146606": 1790566580.565131,
@@ -5902,7 +5907,7 @@
   "_ready|APLAPOLLO.NS|1w": 1795772200.523641,
   "_ready|APOLLOTYRE.NS|1M": 1793168791.057776,
   "_ready|APOLLOTYRE.NS|1d": 1798516951.37681,
-  "_ready|APOLLOTYRE.NS|1w": 1798699047.126606,
+  "_ready|APOLLOTYRE.NS|1w": 1798775554.839502,
   "_ready|APTUSD|1d": 1798438944.149502,
   "_ready|ASAHIINDIA.NS|1d": 1793775109.881829,
   "_ready|ASAHIINDIA.NS|1w": 1793331989.35983,
@@ -6179,7 +6184,7 @@
   "_ready|HBLENGINE.NS|1w": 1795060016.749852,
   "_ready|HCLTECH.NS|1d": 1798084035.865902,
   "_ready|HDBFS.NS|1d": 1797999769.848405,
-  "_ready|HDFCAMC.NS|1d": 1798698779.349786,
+  "_ready|HDFCAMC.NS|1d": 1798775554.839502,
   "_ready|HDFCLIFE.NS|1d": 1798694541.947636,
   "_ready|HEXT.NS|1d": 1798084035.865902,
   "_ready|HEXT.NS|1w": 1793245588.963685,
@@ -6427,7 +6432,7 @@
   "_ready|PATANJALI.NS|1d": 1796979993.513761,
   "_ready|PATANJALI.NS|1w": 1797313924.303453,
   "_ready|PERSISTENT.NS|1M": 1797824836.876796,
-  "_ready|PERSISTENT.NS|1d": 1798696358.728729,
+  "_ready|PERSISTENT.NS|1d": 1798775554.839502,
   "_ready|PERSISTENT.NS|1w": 1797824836.876796,
   "_ready|PETRONET.NS|1M": 1798775236.932032,
   "_ready|PETRONET.NS|1d": 1797220610.507972,
@@ -6520,7 +6525,7 @@
   "_ready|SUIUSD|1d": 1798684354.045827,
   "_ready|SUIUSD|1w": 1795188117.381653,
   "_ready|SUZLON.NS|1M": 1798688841.869211,
-  "_ready|SWIGGY.NS|1d": 1798690919.94568,
+  "_ready|SWIGGY.NS|1d": 1798775554.839502,
   "_ready|SYRMA.NS|1d": 1798607870.522582,
   "_ready|TACUSD|30m": 1791167791.577911,
   "_ready|TACUSD|4h": 1790566885.398299,
