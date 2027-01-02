@@ -91,6 +91,10 @@ BASE = "https://api.coindcx.com"
 STATE_FILE = Path(__file__).with_name(os.getenv("VICTUS_COINDCX_LIVE_STATE_FILE", "coindcx_live_state.json"))
 DAY = 86400
 ACTIVE = ("pending", "open")
+# A second CoinDCX account (lakky, 2027-01-02: "i want bot to trade on that account with another strategy"), a friend's.
+# Set to its name, this run is that account: trading-journal's coindcx-live.yml starts it as a process of its own, with its own
+# key, state file and settings file. Empty = lakky's own account, and nothing below that asks for ACCOUNT does anything.
+ACCOUNT = os.getenv("VICTUS_COINDCX_LIVE_ACCOUNT", "").strip()[:40]
 
 
 # ---------------------------------------------------------------- the exchange
@@ -159,6 +163,23 @@ class CoinDCX:
             # an empty row of a pair never hides the one that is held
             if p.get("pair") and (p["pair"] not in out or float(p.get("active_pos") or 0) != 0):
                 out[p["pair"]] = p
+        return out
+
+    def wallet(self):
+        """{"INR": total, "USD": total} of the futures wallets, free plus locked (the journal import's readWallets). A GET
+        that carries the signed body."""
+        raw = json.dumps({"timestamp": int(time.time() * 1000)}, separators=(",", ":"))
+        sig = hmac.new(self.secret, raw.encode(), hashlib.sha256).hexdigest()
+        r = self.http.get(BASE + "/exchange/v1/derivatives/futures/wallets", data=raw, timeout=20, headers={
+            "Content-Type": "application/json", "X-AUTH-APIKEY": self.key, "X-AUTH-SIGNATURE": sig})
+        if r.status_code >= 400:
+            raise RuntimeError(f"CoinDCX wallets: HTTP {r.status_code} {r.text[:200]}")
+        rows, out = r.json(), {}
+        for x in rows if isinstance(rows, list) else []:
+            name = {"INR": "INR", "USDT": "USD"}.get(str(x.get("currency_short_name", "")).upper())
+            if name:
+                out[name] = round(sum(float(x.get(k) or 0) for k in (
+                    "balance", "locked_balance", "cross_order_margin", "cross_user_margin")), 2)
         return out
 
     def exit(self, position_id):
@@ -825,6 +846,73 @@ def settings_lost(state, path=None):
     if not path.exists() and (state.get("settings") or {}).get("at"):
         return f"{path.name} is gone: none used"
     return ""
+
+
+def account_setup():
+    """A second account never runs the bot's own strategies by default: only what its settings file names."""
+    for name in ("COINDCX_LIVE_BREAKS", "COINDCX_LIVE_TOUCHES", "COINDCX_LIVE_FIB", "COINDCX_LIVE_TREND_TL"):
+        setattr(config, name, False)
+
+
+def account_off(state, now, path=None):
+    """Why the second account may take no new trade this tick, or "". It trades only when its settings file says "on": true
+    (the switch on the journal's Second account page; no file, or no "on" = off) and names a risk a trade. Keeps
+    state["account"] = {"name", "on", "since", "why"}; since = when it was turned on: alerts sent before that are not traded.
+    Off, its open trades are still managed."""
+    path = path or SETTINGS_FILE
+    was = state.get("account") or {}
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        doc = {}
+    except (OSError, ValueError):
+        doc = None
+    if not isinstance(doc, dict):       # not readable is not "off": settings_lost stops new trades, the switch stays as it was
+        return f"{path.name} unreadable"
+    on = doc.get("on") is True
+    risk = (doc.get("settings") if isinstance(doc.get("settings"), dict) else {}).get("risk")
+    why = "turned off" if not on else "no risk a trade set" if setting_value("risk", risk, now)[1] else ""
+    since = was.get("since") if on and was.get("on") and was.get("since") else int(now) if on else None
+    if was and bool(was.get("on")) != on:
+        note(state, f"{ACCOUNT}: " + ("turned on, trades alerts from now on" if on else "turned off: no new trades, open ones go on"), now)
+    state["account"] = {"name": ACCOUNT, "on": on, "since": since, "why": why}
+    return why
+
+
+def drop_waiting(state, ex, positions, open_orders, now):
+    """The second account was turned off: its limit orders that have not filled at all are taken back, and alerts that wait for
+    a candle are let go (a fill would be a new trade). An order counts as cancelled only on a later tick, when the exchange
+    shows neither it nor a position: one that filled just as the cancel went out is managed, stop included."""
+    open_ids = {o.get("id"): o for o in open_orders}
+    for o in state["orders"].values():
+        if o["status"] == "waiting":
+            o.update(status="cancelled", exit_ts=int(now), reason="the account was turned off")
+            continue
+        if o["status"] != "pending" or float((positions.get(o["pair"]) or {}).get("active_pos") or 0) != 0:
+            continue
+        if o.get("exchange_id") in open_ids:
+            if untouched(o, open_ids):
+                try:
+                    ex.cancel(o["exchange_id"])
+                    o["off_cancel"] = int(now)
+                except Exception as error:  # noqa: BLE001 - asked again next tick
+                    print(f"coindcx live: {head_of(o)} order not cancelled yet: {str(error)[:120]}")
+        elif o.get("off_cancel") and now - o["off_cancel"] >= config.LIVE_GONE_GRACE_SECONDS:
+            o.update(status="cancelled", exit_ts=int(now), reason="the account was turned off")
+            note(state, f"⏭️ **{head_of(o)}** order cancelled: {o['reason']}", now)
+
+
+def note_wallet(state, ex, now):
+    """state["wallet"] = {"at", "INR", "USD"} of the second account for the journal (lakky's own comes with the import).
+    Written when it moved, else every half hour: each change is a commit."""
+    try:
+        got = getattr(ex, "dcx", ex).wallet()
+    except Exception as error:  # noqa: BLE001 - only a number to look at
+        print(f"coindcx live: wallet not read: {str(error)[:120]}")
+        return
+    was = state.get("wallet") or {}
+    if got and ({k: v for k, v in was.items() if k != "at"} != got or now - int(was.get("at") or 0) >= 1800):
+        state["wallet"] = dict(got, at=int(now))
 
 
 def fmt_value(v):
@@ -2501,6 +2589,8 @@ def tick(state, ex, records, now, place_new=True, **hooks):
         note(state, "✅ account read working again", now, "warn")
     note_held(state, positions, now)
     find_unsure(state, positions, open_orders, now)
+    if hooks.get("off"):
+        drop_waiting(state, ex, positions, open_orders, now)
     manage(state, ex, now, positions, open_ids, **manage_hooks)
     if not place_new:
         return state
@@ -2521,7 +2611,8 @@ def tick(state, ex, records, now, place_new=True, **hooks):
     return state
 
 
-POST_HEADER = "**CoinDCX LIVE · 1D TL breaks + TL with BTC trend + fibs · REAL orders**"
+POST_HEADER = ("**CoinDCX LIVE · 1D TL breaks + TL with BTC trend + fibs · REAL orders**" if not ACCOUNT
+               else f"**CoinDCX LIVE · {ACCOUNT} · REAL orders**")
 MAX_EVENTS = 200            # Discord down for days: keep the newest lines, not an ever-growing state
 
 
@@ -2661,6 +2752,10 @@ def run_tick(now=None, dry_run=False, remote=False):
     fresh_state = state is None
     if fresh_state:
         state = new_state(now)
+    off = ""
+    if ACCOUNT:
+        account_setup()
+        off = account_off(state, now)
     lost = settings_lost(state)
     if lost:
         kept = state.setdefault("settings", {"at": None, "used": [], "bad": [], "own": {}})
@@ -2688,7 +2783,11 @@ def run_tick(now=None, dry_run=False, remote=False):
     global SAVE
     SAVE = None if dry_run else save_state
     try:
-        tick(state, ex, [] if lost else remote_records() if remote else demo.load_records(), now, place_new=not lost)
+        records = [] if lost or off else remote_records() if remote else demo.load_records()
+        if ACCOUNT:
+            since = (state.get("account") or {}).get("since") or 0
+            records = [r for r in records if isinstance(r.get("sent_ts"), (int, float)) and r["sent_ts"] >= since]
+        tick(state, ex, records, now, place_new=not (lost or off), **({"off": True} if off == "turned off" else {}))
         if not dry_run:
             guard_new(state, ex, now)
     finally:
@@ -2697,6 +2796,8 @@ def run_tick(now=None, dry_run=False, remote=False):
     if not lost:
         note_kill(state)
         note_step(state, now)
+    if ACCOUNT and not dry_run:
+        note_wallet(state, ex, now)
     if not dry_run:
         save_state(state)               # before Discord: a failure there must not cost the state of this tick
         post(state)
