@@ -898,5 +898,12 @@ significant figures (`price_text`); nothing parses the text - records carry the 
   (CoinDCX refuses web pages). `coindcx_live.note_prices` now ends each tick by writing `state["px"]` = `{at, prices: {pair:
   price}}`, CoinDCX's newest 1m close of every open trade and waiting order. Display only: nothing trades on it, one try a
   coin, the first failure ends it. `tests/test_live_note_prices.py`.
+- **A second CoinDCX account (2027-01-02, lakky: "i have another account of my friend ... i want bot to trade on that account with
+  another strategy").** `VICTUS_COINDCX_LIVE_ACCOUNT` = its name makes a run that account; empty = lakky's own, unchanged. trading-journal's
+  `coindcx-live.yml` starts it beside its loop as a process of its own (`tick2`), with its own key (secrets `COINDCX_API_KEY_2` /
+  `COINDCX_API_SECRET_2`), `bot_settings_2.json` and `coindcx_live_state_2.json`, and none of the repository variables. It trades only while
+  that file says `"on": true` and has a risk (`account_off`), only the strategies the file adds (`account_setup` turns the built-ins off) and
+  only alerts sent after it was turned on. Off: nothing new, unfilled orders taken back (`drop_waiting`), open trades still managed; the wallet
+  is read either way (`state["wallet"]`). `tests/test_live_second_account.py`; the workflow: part 6 of trading-journal's `tools/test-live-run.sh`.
 - There is an astrology component (`astrology_engine.js`, `ASTROLOGY_SETUP.md`) with its
   own agent branches.
