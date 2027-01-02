@@ -69,14 +69,15 @@ def go(rows,W,sig,T,name):
         out.append(g/((e-sl)/e))
         free=next(n for n,w in enumerate(W) if w[4]<=i<=w[5]) if px else 10**9
     return out
-tot={}
-for f in sorted(glob.glob(D+'*.NS.csv.gz')):
-    n=os.path.basename(f)[:-10]
-    if n=='NIFTYBEES': continue
-    r=load(f)
-    if n=='TMPV': scale(r,'2025-10-14',None)
-    if n=='TRENT': scale(r,'2026-01-01',2/3)
-    W=weeks(r); S=dict(zip(('break','near','now'),signals(W)))
-    for k in S:
-        for T in(2,5,6): tot.setdefault((k,T),[]).extend(go(r,W,S[k],T,n))
-for k,v in tot.items(): print(k,len(v),round(sum(v),1),round(sum(v)/len(v),2))
+if __name__=='__main__':
+    tot={}
+    for f in sorted(glob.glob(D+'*.NS.csv.gz')):
+        n=os.path.basename(f)[:-10]
+        if n=='NIFTYBEES': continue
+        r=load(f)
+        if n=='TMPV': scale(r,'2025-10-14',None)
+        if n=='TRENT': scale(r,'2026-01-01',2/3)
+        W=weeks(r); S=dict(zip(('break','near','now'),signals(W)))
+        for k in S:
+            for T in(2,5,6): tot.setdefault((k,T),[]).extend(go(r,W,S[k],T,n))
+    for k,v in tot.items(): print(k,len(v),round(sum(v),1),round(sum(v)/len(v),2))
